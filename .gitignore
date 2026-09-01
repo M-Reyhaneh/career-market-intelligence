@@ -1,0 +1,38 @@
+__pycache__/
+*.py[cod]
+*.egg-info/
+.eggs/
+.venv/
+venv/
+env/
+.env
+.env.local
+
+# Databases
+*.db
+*.sqlite
+*.sqlite3
+data/dev.db
+
+# Test / coverage
+.pytest_cache/
+.coverage
+htmlcov/
+.mypy_cache/
+.ruff_cache/
+
+# OS / editor
+.DS_Store
+.vscode/
+.idea/
+*.swp
+
+# Streamlit
+.streamlit/secrets.toml
+
+# Output artifacts (generated, not committed)
+data/output/
+*.log
+
+# Live API responses (may contain scraped content, not for repo)
+data/live_captures/

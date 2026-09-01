@@ -1,0 +1,123 @@
+# ============================================================================
+# Portfolio Gap Solver — project templates
+#
+# Each template is a REUSABLE project idea targeting a recurring bundle of
+# market-demanded skills (not a one-off per job). `trigger_skills` are the
+# skill ids that must show up as recurring missing/preferred-but-absent
+# skills (from src/analysis/skill_gap.py) for this template to be
+# recommended; `min_trigger_overlap` is the fraction of trigger_skills that
+# must actually be present as gaps before it's surfaced — see
+# src/recommendations/portfolio_gap_solver.py.
+# ============================================================================
+
+- id: analytical_sql_project
+  title: "Analytical SQL + Query Performance Portfolio"
+  rationale: >
+    SQL (joins, subqueries, CTEs, window functions) recurs across nearly every
+    Data/BI/Analytics-family posting in the current sample. A focused,
+    well-documented SQL portfolio directly closes the single most recurring
+    gap for that family.
+  trigger_skills: [sql, sql_window_functions, sql_cte]
+  min_trigger_overlap: 0.34
+  skills_demonstrated: [sql, sql_window_functions, sql_cte, postgresql]
+  effort: micro_project
+  estimated_hours_range: "1-3 days"
+  target_career_family_ids: [data_analytics, data_science, data_engineering_adjacent]
+  suggested_deliverables:
+    - "A public dataset loaded into PostgreSQL with a documented schema"
+    - "A set of analytical queries demonstrating JOINs, subqueries, CTEs, ROW_NUMBER/RANK, and LAG/LEAD"
+    - "A short write-up explaining a query-optimization decision (index/EXPLAIN)"
+  recommended_github_artifacts: ["sql/ folder with numbered .sql files", "README with query explanations and sample output tables"]
+
+- id: power_bi_star_schema_dashboard
+  title: "Power BI Star-Schema Sales/Ops Dashboard"
+  rationale: >
+    Power BI + DAX + dimensional modeling recurs across BI Analyst / Data
+    Analyst postings. A star-schema dashboard with real DAX measures (not
+    just drag-and-drop visuals) demonstrates the specific growth areas
+    called out for this candidate.
+  trigger_skills: [power_bi, dax, dimensional_modeling]
+  min_trigger_overlap: 0.34
+  skills_demonstrated: [power_bi, dax, dimensional_modeling, data_visualization]
+  effort: micro_project
+  estimated_hours_range: "2-3 days"
+  target_career_family_ids: [data_analytics, marketing_commercial_analytics]
+  suggested_deliverables:
+    - "A fact/dimension star-schema model built from a public dataset"
+    - "DAX measures using CALCULATE, time intelligence, and filter-context examples"
+    - "A short recorded walkthrough or annotated screenshots (see dashboard/README.md)"
+  recommended_github_artifacts: ["dashboard/ folder with .pbix if buildable, plus screenshots and a written measure catalog"]
+
+- id: llm_service_fastapi_docker
+  title: "Production-Style LLM Classification Service (FastAPI + Docker)"
+  rationale: >
+    FastAPI + Docker + LLM API integration + structured output recurs across
+    AI Engineer / Generative AI / ML Engineer postings — and is a direct,
+    demonstrable answer to this candidate's Docker/FastAPI growth areas.
+  trigger_skills: [fastapi, docker, llm_api_integration]
+  min_trigger_overlap: 0.34
+  skills_demonstrated: [fastapi, docker, llm_api_integration, rest_api, ci_cd]
+  effort: flagship_project
+  estimated_hours_range: "1-2 weeks"
+  target_career_family_ids: [ai_engineering, generative_ai, machine_learning_eng]
+  suggested_deliverables:
+    - "A FastAPI service exposing a structured-output classification/extraction endpoint backed by an LLM API"
+    - "A Dockerfile + docker-compose for local reproducibility"
+    - "Request logging, basic auth, and pytest coverage for the API layer"
+    - "A short deployment note (even a local/minimal deployment) and a cost-awareness section"
+  recommended_github_artifacts: ["Dockerfile", "docker-compose.yml", "tests/ for the API", "a short architecture diagram in the README"]
+
+- id: mlops_deployment_pipeline
+  title: "MLOps Model Deployment Pipeline (CI/CD + Containerized Serving)"
+  rationale: >
+    Kubernetes/MLOps/CI-CD recur in more senior ML Engineer postings. This
+    is a longer-horizon flagship project that demonstrates the deployment
+    side of ML, not just modeling.
+  trigger_skills: [mlops, ci_cd, kubernetes]
+  min_trigger_overlap: 0.34
+  skills_demonstrated: [mlops, ci_cd, docker, kubernetes, git]
+  effort: flagship_project
+  estimated_hours_range: "1-2 weeks"
+  target_career_family_ids: [machine_learning_eng, ai_engineering]
+  suggested_deliverables:
+    - "A trained model wrapped in a served API with versioning"
+    - "A CI/CD pipeline (GitHub Actions) that lints, tests, and builds a container image on push"
+    - "A minimal Kubernetes manifest (even for local/minikube) demonstrating a deployable service"
+  recommended_github_artifacts: [".github/workflows/ci.yml", "k8s/ manifests", "README documenting the pipeline"]
+
+- id: healthcare_ai_explainability_extension
+  title: "Explainable Healthcare AI — Extended Clinical Decision-Support Demo"
+  rationale: >
+    Directly builds on the candidate's existing Explainable AI (chest X-ray)
+    and bioinformatics background to target Healthcare AI / Bioinformatics
+    postings, adding a lightweight served API to make it demo-able rather
+    than notebook-only.
+  trigger_skills: [explainable_ai, fastapi, docker]
+  min_trigger_overlap: 0.34
+  skills_demonstrated: [explainable_ai, deep_learning, fastapi, docker, computer_vision]
+  effort: micro_project
+  estimated_hours_range: "2-3 days"
+  target_career_family_ids: [healthcare_ai, bioinformatics, research]
+  suggested_deliverables:
+    - "Wrap an existing explainable-AI model behind a small FastAPI endpoint"
+    - "Add a Dockerfile so it runs anywhere with one command"
+    - "A written note on interpretability trade-offs (SHAP/Grad-CAM) for a clinical audience"
+  recommended_github_artifacts: ["app/ FastAPI service", "Dockerfile", "an updated README section positioning the demo for a healthcare-AI audience"]
+
+- id: analytics_engineering_pipeline
+  title: "Analytics Engineering Pipeline (Airflow + PostgreSQL + dbt-style modeling)"
+  rationale: >
+    ETL/Airflow/PostgreSQL recur in Analytics Engineer / Data Engineering
+    adjacent postings. A small but real pipeline (not just a script) shows
+    the candidate can operate one step upstream of pure analysis.
+  trigger_skills: [etl, airflow, postgresql]
+  min_trigger_overlap: 0.34
+  skills_demonstrated: [etl, airflow, postgresql, sql, python]
+  effort: flagship_project
+  estimated_hours_range: "1-2 weeks"
+  target_career_family_ids: [data_engineering_adjacent, data_analytics]
+  suggested_deliverables:
+    - "An Airflow DAG that extracts, transforms, and loads a public dataset into PostgreSQL"
+    - "Data-quality checks between pipeline stages"
+    - "A small set of analytical SQL views/marts on top of the loaded data"
+  recommended_github_artifacts: ["dags/ folder", "sql/ views", "README documenting the DAG and data model"]

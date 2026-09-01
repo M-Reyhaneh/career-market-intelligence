@@ -1,0 +1,96 @@
+# ============================================================================
+# Discovery query taxonomy
+#
+# Centralizes the search queries used by discovery providers instead of
+# scattering literal strings through code (see src/collection). Each entry
+# ties a query to a career family, language, and (optionally) a target
+# source/domain. `max_uses_hint` documents how many times this query is
+# expected to be run per live discovery pass; the live provider still
+# enforces the hard MAX_WEB_SEARCH_USES budget guard regardless.
+# ============================================================================
+
+sources:
+  - id: jobinja
+    name: Jobinja
+    domain: jobinja.ir
+    country: Iran
+  - id: jobvision
+    name: Jobvision
+    domain: jobvision.ir
+    country: Iran
+
+queries:
+  - id: data_scientist_en
+    career_family: data_science
+    language: en
+    text: "Data Scientist"
+    target_sources: [jobinja, jobvision]
+
+  - id: data_scientist_fa
+    career_family: data_science
+    language: fa
+    text: "دانشمند داده"
+    target_sources: [jobinja, jobvision]
+
+  - id: ai_engineer_en
+    career_family: ai_engineering
+    language: en
+    text: "AI Engineer OR AI Specialist"
+    target_sources: [jobinja, jobvision]
+
+  - id: ai_engineer_fa
+    career_family: ai_engineering
+    language: fa
+    text: "مهندس هوش مصنوعی"
+    target_sources: [jobinja, jobvision]
+
+  - id: data_analyst_en
+    career_family: data_analytics
+    language: en
+    text: "Data Analyst"
+    target_sources: [jobinja, jobvision]
+
+  - id: data_analyst_fa
+    career_family: data_analytics
+    language: fa
+    text: "تحلیلگر داده"
+    target_sources: [jobinja, jobvision]
+
+  - id: ml_engineer_en
+    career_family: machine_learning_eng
+    language: en
+    text: "Machine Learning Engineer"
+    target_sources: [jobinja, jobvision]
+
+  - id: genai_engineer_en
+    career_family: generative_ai
+    language: en
+    text: "LLM Engineer OR Generative AI Engineer"
+    target_sources: [jobinja, jobvision]
+
+  - id: bi_analyst_fa
+    career_family: data_analytics
+    language: fa
+    text: "کارشناس هوش تجاری Power BI"
+    target_sources: [jobinja, jobvision]
+
+  - id: bioinformatics_en
+    career_family: bioinformatics
+    language: en
+    text: "Bioinformatics OR Computational Biology"
+    target_sources: [jobinja, jobvision]
+
+  - id: marketing_analyst_fa
+    career_family: marketing_commercial_analytics
+    language: fa
+    text: "تحلیلگر بازاریابی داده"
+    target_sources: [jobinja, jobvision]
+
+# First-live-test subset (see scripts/test_live_discovery.py): keep this to
+# 2-3 queries total to respect the ~$3 project budget. This list is the
+# authoritative "first live milestone" query set — do not expand it without
+# updating PROJECT_API_BUDGET_USD reasoning in docs/decisions.md.
+first_live_test_query_ids:
+  - data_scientist_en
+  - ai_engineer_en
+  - data_analyst_en

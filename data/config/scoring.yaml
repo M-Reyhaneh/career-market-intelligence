@@ -1,0 +1,122 @@
+# ============================================================================
+# Scoring configuration
+#
+# All weights/thresholds live here (not hard-coded in src/scoring) so they
+# can be tuned without touching code. See docs/scoring.md for rationale.
+# ============================================================================
+
+# ---------------------------------------------------------------------------
+# Discovery Relevance Score
+# "Is this discovered result relevant enough to investigate further?"
+# Deterministic, explainable, 0-100. Completely separate from Job Fit.
+# ---------------------------------------------------------------------------
+discovery_relevance:
+  weights:
+    title_relevance: 0.35
+    family_match: 0.25
+    skill_keyword_overlap: 0.20
+    domain_relevance: 0.10
+    location_relevance: 0.10
+  negative_terms_penalty: 25        # points subtracted per matched negative/irrelevant term (capped)
+  max_negative_penalty: 50
+  negative_terms:
+    - internship unrelated
+    - سرباز امریه غیر مرتبط
+    - فروش حضوری
+    - بازاریاب حضوری
+    - ویزیتور
+  target_locations:
+    - iran
+    - tehran
+    - remote
+    - تهران
+    - ایران
+    - دورکاری
+
+# ---------------------------------------------------------------------------
+# Data completeness -> Fit confidence gating
+# ---------------------------------------------------------------------------
+completeness_confidence:
+  # Current Job Fit is only computed with a precise score when completeness
+  # is at least this level; below it, we surface relevance only.
+  min_completeness_for_fit: partially_enriched
+  confidence_by_completeness:
+    discovery_only: low
+    partially_enriched: low
+    substantially_enriched: medium
+    full_requirements_available: high
+  # An extraction with fewer than this many structured requirement rows is
+  # downgraded one confidence notch regardless of its completeness label.
+  min_requirements_for_medium_confidence: 3
+  min_requirements_for_high_confidence: 6
+
+# ---------------------------------------------------------------------------
+# Current Job Fit component weights (sum to 1.0)
+# ---------------------------------------------------------------------------
+job_fit:
+  weights:
+    required_competencies: 0.45
+    preferred_competencies: 0.15
+    experience_alignment: 0.15
+    education_alignment: 0.05
+    domain_alignment: 0.10
+    location_work_mode: 0.10
+  thresholds:
+    realistic_current_match: 70
+    possible_with_gap: 50
+  # Proficiency levels mapped to a 0-1 strength scale used when comparing
+  # candidate proficiency against a job's (optional) required_level.
+  proficiency_scale:
+    none: 0.0
+    basic: 0.35
+    working: 0.6
+    proficient: 0.85
+    advanced: 1.0
+  evidence_strength_scale:
+    weak: 0.4
+    moderate: 0.7
+    strong: 1.0
+
+# ---------------------------------------------------------------------------
+# Near-Term Achievable Fit (1-3 month horizon)
+# ---------------------------------------------------------------------------
+achievable_fit:
+  horizon_months: 3
+  # Max points a single missing-but-learnable skill can add to fit when
+  # simulated as acquired at "working" proficiency within the horizon.
+  max_gain_per_learnable_skill: 12
+  # Skills/requirement phrases implying multi-year professional experience
+  # cannot be closed in 1-3 months; matching these marks a hard blocker
+  # for achievable (not just current) fit.
+  unrealistic_experience_years_threshold: 3
+  seniority_blockers: [senior, lead, principal, head, manager, director, ارشد, مدیر]
+  confidence_penalty_per_missing_required: 4
+  max_confidence_penalty: 40
+
+# ---------------------------------------------------------------------------
+# Skill Unlock simulation
+# ---------------------------------------------------------------------------
+skill_unlock:
+  simulated_target_proficiency: working
+  # A job "crosses the target threshold" if simulated fit passes this bar.
+  target_fit_threshold: 70
+  top_n_skills_reported: 12
+
+# ---------------------------------------------------------------------------
+# Career Path Snapshot
+# ---------------------------------------------------------------------------
+career_snapshot:
+  high_fit_threshold: 70
+  min_jobs_for_medium_sample_confidence: 8
+  min_jobs_for_high_sample_confidence: 20
+
+# ---------------------------------------------------------------------------
+# Apply-Now vs Build-First classification
+# ---------------------------------------------------------------------------
+apply_build_logic:
+  apply_now_min_fit: 70
+  apply_now_max_important_gaps: 1
+  apply_build_concurrent_min_fit: 55
+  build_quick_proof_min_fit: 40
+  # A gap is "important" if the missing skill appears as a required
+  # (not merely preferred) requirement.

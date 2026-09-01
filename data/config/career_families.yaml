@@ -1,0 +1,142 @@
+# ============================================================================
+# Career family taxonomy
+#
+# A job can belong to MORE THAN ONE family (many-to-many, see
+# src/models/career.py JobCareerFamily). `title_keywords` and `skill_hints`
+# are deterministic, explainable evidence used by the discovery relevance
+# scorer and the (heuristic) career-family classifier — not a hard whitelist.
+# New adjacent families can be appended here without code changes.
+# ============================================================================
+
+- id: data_analytics
+  name: Data / Analytics
+  description: Data Analyst, BI Analyst, Reporting Analyst, Product Data Analyst
+  title_keywords:
+    - data analyst
+    - bi analyst
+    - business intelligence analyst
+    - reporting analyst
+    - product data analyst
+    - business analyst
+    - تحلیلگر داده
+    - کارشناس داده
+    - تحلیلگر کسب و کار
+    - هوش تجاری
+    - کارشناس هوش تجاری
+  skill_hints: [sql, power_bi, excel, tableau, data_visualization, statistics]
+
+- id: data_science
+  name: Data Science
+  description: Data Scientist, Applied Data Scientist, Decision Scientist
+  title_keywords:
+    - data scientist
+    - applied data scientist
+    - decision scientist
+    - دانشمند داده
+    - علم داده
+  skill_hints: [python, machine_learning, statistics, pandas, sql]
+
+- id: ai_engineering
+  name: AI
+  description: AI Engineer, AI Specialist, Applied AI, AI Developer, AI Solutions
+  title_keywords:
+    - ai engineer
+    - ai specialist
+    - applied ai
+    - ai developer
+    - ai solutions
+    - مهندس هوش مصنوعی
+    - متخصص هوش مصنوعی
+  skill_hints: [python, machine_learning, deep_learning, fastapi]
+
+- id: generative_ai
+  name: Generative AI
+  description: LLM Engineer, Generative AI Engineer, AI Application Engineer, RAG/LLM app roles
+  title_keywords:
+    - llm engineer
+    - generative ai engineer
+    - genai engineer
+    - ai application engineer
+    - rag engineer
+    - مهندس هوش مصنوعی مولد
+  skill_hints: [llm, generative_ai, rag, prompt_engineering, llm_api_integration]
+
+- id: machine_learning_eng
+  name: Machine Learning
+  description: Machine Learning Engineer, Applied ML roles
+  title_keywords:
+    - machine learning engineer
+    - ml engineer
+    - applied ml
+    - مهندس یادگیری ماشین
+  skill_hints: [machine_learning, python, mlops, deep_learning]
+
+- id: python_automation
+  name: Python / Automation
+  description: Python Automation, AI Automation, backend/data automation roles
+  title_keywords:
+    - python developer
+    - automation engineer
+    - ai automation
+    - python automation
+    - برنامه نویس پایتون
+    - اتوماسیون
+  skill_hints: [python, fastapi, rest_api, etl]
+
+- id: data_engineering_adjacent
+  name: Data Engineering (adjacent)
+  description: Analytics Engineer, junior/adjacent Data Engineering roles
+  title_keywords:
+    - analytics engineer
+    - data engineer
+    - مهندس داده
+  skill_hints: [sql, etl, airflow, spark, postgresql]
+
+- id: marketing_commercial_analytics
+  name: Marketing / Commercial Analytics
+  description: Marketing Analyst, Growth Analyst, Performance Analyst, Commercial Analytics
+  title_keywords:
+    - marketing analyst
+    - growth analyst
+    - performance analyst
+    - commercial analytics
+    - marketing data analyst
+    - تحلیلگر بازاریابی
+    - تحلیلگر رشد
+  skill_hints: [marketing_analytics, ab_testing, sql, excel, power_bi]
+
+- id: healthcare_ai
+  name: Healthcare AI
+  description: Healthcare AI, Medical AI, clinical/biomedical AI roles
+  title_keywords:
+    - healthcare ai
+    - medical ai
+    - clinical ai
+    - biomedical ai
+    - هوش مصنوعی پزشکی
+    - هوش مصنوعی سلامت
+  skill_hints: [bioinformatics, machine_learning, deep_learning, explainable_ai]
+
+- id: bioinformatics
+  name: Bioinformatics
+  description: Bioinformatics, Computational Biology, Computational Genomics, biomedical data science
+  title_keywords:
+    - bioinformatics
+    - computational biology
+    - computational genomics
+    - biomedical data scientist
+    - بیوانفورماتیک
+    - زیست شناسی محاسباتی
+  skill_hints: [bioinformatics, genomics, python, machine_learning, statistics]
+
+- id: research
+  name: Research
+  description: research-oriented AI, data science research, computational biology research, applied ML research
+  title_keywords:
+    - research scientist
+    - research assistant
+    - applied researcher
+    - research associate
+    - پژوهشگر
+    - محقق
+  skill_hints: [research, machine_learning, statistics, deep_learning]

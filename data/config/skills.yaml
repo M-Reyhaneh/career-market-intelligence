@@ -1,0 +1,264 @@
+# ============================================================================
+# Skill taxonomy
+#
+# Each skill has a stable `id`, a human `name`, one `category` (used ONLY for
+# analysis/grouping — never combined with the skill itself as double-counted
+# fit evidence, see docs/scoring.md), and a list of normalized `aliases`
+# (Persian + English + common misspellings/variants) that the normalization
+# layer (src/normalization) maps back onto this skill id.
+#
+# Aliases are matched AFTER text normalization (case folding, ZWNJ/half-space
+# collapsing, Persian character unification, punctuation stripping), so list
+# aliases in a simple lowercase/plain form — normalize_text() will be applied
+# to both sides before comparison.
+# ============================================================================
+
+- id: python
+  name: Python
+  category: programming
+  aliases: [python, پایتون]
+
+- id: sql
+  name: SQL
+  category: sql_database
+  aliases: [sql, structured query language, اس کیو ال, زبان پرس و جوی ساختاریافته]
+
+- id: sql_window_functions
+  name: SQL Window Functions
+  category: sql_database
+  aliases: [window functions, row_number, rank, lag lead, analytic functions, توابع پنجره ای]
+
+- id: sql_cte
+  name: SQL CTEs
+  category: sql_database
+  aliases: [cte, common table expression, with clause]
+
+- id: postgresql
+  name: PostgreSQL
+  category: sql_database
+  aliases: [postgresql, postgres, پست گرس, پستگرس]
+
+- id: mysql
+  name: MySQL
+  category: sql_database
+  aliases: [mysql, مای اس کیو ال]
+
+- id: power_bi
+  name: Power BI
+  category: bi_analytics
+  aliases: [power bi, powerbi, پاور بی آی, پی بی آی, پاوربی‌آی]
+
+- id: dax
+  name: DAX
+  category: bi_analytics
+  aliases: [dax, data analysis expressions, calculate function]
+
+- id: dimensional_modeling
+  name: Dimensional Modeling / Star Schema
+  category: bi_analytics
+  aliases: [star schema, dimensional modeling, fact dimension, snowflake schema, مدل سازی ابعادی]
+
+- id: tableau
+  name: Tableau
+  category: bi_analytics
+  aliases: [tableau, تبلو]
+
+- id: excel
+  name: Excel
+  category: bi_analytics
+  aliases: [excel, اکسل, microsoft excel]
+
+- id: machine_learning
+  name: Machine Learning
+  category: machine_learning
+  aliases: [machine learning, ml, یادگیری ماشین, یادگیری‌ماشین, ماشین لرنینگ, یادگیری ماشینی]
+
+- id: deep_learning
+  name: Deep Learning
+  category: deep_learning
+  aliases: [deep learning, dl, یادگیری عمیق, دیپ لرنینگ]
+
+- id: scikit_learn
+  name: scikit-learn
+  category: machine_learning
+  aliases: [scikit learn, scikit-learn, sklearn]
+
+- id: pytorch
+  name: PyTorch
+  category: deep_learning
+  aliases: [pytorch, torch, پای تورچ]
+
+- id: tensorflow
+  name: TensorFlow
+  category: deep_learning
+  aliases: [tensorflow, tensor flow, keras, تنسورفلو]
+
+- id: nlp
+  name: Natural Language Processing
+  category: deep_learning
+  aliases: [nlp, natural language processing, پردازش زبان طبیعی]
+
+- id: computer_vision
+  name: Computer Vision
+  category: deep_learning
+  aliases: [computer vision, cv, بینایی ماشین]
+
+- id: gnn
+  name: Graph Neural Networks
+  category: deep_learning
+  aliases: [gnn, graph neural network, graph neural networks, شبکه عصبی گرافی]
+
+- id: generative_ai
+  name: Generative AI
+  category: generative_ai
+  aliases: [generative ai, genai, gen ai, هوش مصنوعی مولد]
+
+- id: llm
+  name: Large Language Models
+  category: generative_ai
+  aliases: [llm, large language model, large language models, مدل زبانی بزرگ]
+
+- id: rag
+  name: Retrieval-Augmented Generation (RAG)
+  category: generative_ai
+  aliases: [rag, retrieval augmented generation]
+
+- id: prompt_engineering
+  name: Prompt Engineering
+  category: generative_ai
+  aliases: [prompt engineering, prompt design, مهندسی پرامپت]
+
+- id: llm_api_integration
+  name: LLM API Integration
+  category: generative_ai
+  aliases: [llm api, openai api, anthropic api, claude api, llm integration]
+
+- id: statistics
+  name: Statistics / Probability
+  category: statistics_math
+  aliases: [statistics, probability, آمار و احتمال, آمار, احتمال, statistics and probability]
+
+- id: linear_algebra
+  name: Linear Algebra
+  category: statistics_math
+  aliases: [linear algebra, جبر خطی]
+
+- id: pandas
+  name: Pandas
+  category: programming
+  aliases: [pandas]
+
+- id: numpy
+  name: NumPy
+  category: programming
+  aliases: [numpy]
+
+- id: fastapi
+  name: FastAPI
+  category: backend_api
+  aliases: [fastapi, fast api]
+
+- id: rest_api
+  name: REST API Design
+  category: backend_api
+  aliases: [rest api, restful api, api design, وب سرویس]
+
+- id: docker
+  name: Docker
+  category: devops
+  aliases: [docker, داکر, containerization, containerisation]
+
+- id: kubernetes
+  name: Kubernetes
+  category: devops
+  aliases: [kubernetes, k8s, کوبرنتیز]
+
+- id: git
+  name: Git / Version Control
+  category: devops
+  aliases: [git, github, gitlab, version control, گیت]
+
+- id: ci_cd
+  name: CI/CD
+  category: devops
+  aliases: [ci cd, ci/cd, continuous integration, continuous deployment, continuous delivery]
+
+- id: cloud_aws
+  name: AWS
+  category: cloud
+  aliases: [aws, amazon web services]
+
+- id: cloud_gcp
+  name: Google Cloud Platform
+  category: cloud
+  aliases: [gcp, google cloud, google cloud platform]
+
+- id: cloud_azure
+  name: Microsoft Azure
+  category: cloud
+  aliases: [azure, microsoft azure]
+
+- id: etl
+  name: ETL / Data Pipelines
+  category: data_engineering
+  aliases: [etl, elt, data pipeline, data pipelines, استخراج تبدیل بارگذاری]
+
+- id: airflow
+  name: Apache Airflow
+  category: data_engineering
+  aliases: [airflow, apache airflow]
+
+- id: spark
+  name: Apache Spark
+  category: data_engineering
+  aliases: [spark, apache spark, pyspark]
+
+- id: data_visualization
+  name: Data Visualization
+  category: bi_analytics
+  aliases: [data visualization, dataviz, visualization, تجسم داده, بصری سازی داده]
+
+- id: ab_testing
+  name: A/B Testing / Experimentation
+  category: statistics_math
+  aliases: [a/b testing, ab testing, experimentation, hypothesis testing, آزمون ای بی]
+
+- id: marketing_analytics
+  name: Marketing / Commercial Analytics
+  category: marketing_analytics
+  aliases: [marketing analytics, growth analytics, commercial analytics, performance marketing, تحلیل بازاریابی]
+
+- id: bioinformatics
+  name: Bioinformatics
+  category: domain_bioinformatics
+  aliases: [bioinformatics, computational biology, بیوانفورماتیک, زیست‌شناسی محاسباتی]
+
+- id: genomics
+  name: Genomics / Transcriptomics
+  category: domain_bioinformatics
+  aliases: [genomics, transcriptomics, ژنومیک, ترنسکریپتومیک]
+
+- id: explainable_ai
+  name: Explainable AI (XAI)
+  category: machine_learning
+  aliases: [explainable ai, xai, interpretability, shap, lime, هوش مصنوعی قابل تفسیر]
+
+- id: research
+  name: Research / Scientific Writing
+  category: research
+  aliases: [research, publication, scientific writing, تحقیق, پژوهش]
+
+- id: time_series
+  name: Time Series Forecasting
+  category: machine_learning
+  aliases: [time series, forecasting, lstm forecasting, سری زمانی]
+
+- id: mlops
+  name: MLOps / Model Deployment
+  category: devops
+  aliases: [mlops, model deployment, model serving, ام ال آپس]
+
+- id: english_communication
+  name: English Communication
+  category: soft_professional
+  aliases: [english, english communication, زبان انگلیسی]
