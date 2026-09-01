@@ -1,0 +1,236 @@
+# AI Career Market Intelligence & Job Fit Engine
+
+> An AI-driven career preparation engine that turns job-market demand into
+> personalized job matching, skill priorities, near-term career targets,
+> and portfolio project recommendations. **Not another job scraper** — the
+> value is market data → personalization → skill prioritization → career
+> decision support → portfolio action.
+
+Runs entirely offline against sample/fixture data by default — **$0 cost,
+no API key required.** Live discovery via the Anthropic API is implemented
+and ready, but has not yet been validated against a real response (see
+[Live API status](#live-api-status) below).
+
+## The problem
+
+Job search for a technically strong, career-transitioning candidate is
+usually a manual, unstructured slog: browse a few job boards, skim
+postings, guess whether you're competitive, guess what to learn next. This
+project turns that into a repeatable pipeline that answers nine concrete
+questions:
+
+1. What relevant jobs currently exist?
+2. Which roles fit the candidate right now?
+3. What skills are repeatedly missing?
+4. Which missing skills would unlock the largest number of relevant opportunities?
+5. Which career paths currently have the strongest combination of fit, availability, and accessibility?
+6. What could the candidate realistically become competitive for within ~1-3 months of focused preparation?
+7. What should the candidate learn next?
+8. What portfolio project would demonstrate the highest-value missing skills?
+9. Which specific jobs should be prioritized?
+
+## Screenshots
+
+*(Genuinely captured from the running Streamlit app against the shipped sample data — not mockups.)*
+
+| Home | Job Detail | Career Path Comparison |
+|---|---|---|
+| ![Home](docs/screenshots/market_overview_home.png) | ![Job Detail](docs/screenshots/job_detail.png) | ![Career Path Comparison](docs/screenshots/career_path_comparison.png) |
+
+## Architecture
+
+```mermaid
+flowchart LR
+    Q[Query taxonomy<br/>data/config/queries.yaml] --> P{Discovery Provider}
+    P -->|fixture $0| J1[DiscoveredJob]
+    P -->|mock $0| J1
+    P -->|live, budget-guarded| J1
+    J1 --> N[Normalize + classify<br/>Persian/English, career family]
+    N --> D[Dedup → vacancy groups]
+    N --> X[Extract requirements<br/>deterministic, optional LLM]
+    X --> C{Completeness sufficient?}
+    C -->|no| R0[Discovery Relevance only]
+    C -->|yes| F[Current Job Fit]
+    F --> G[Skill Gap]
+    F --> U[Skill Unlock simulation]
+    F --> A[Near-Term Achievable Fit]
+    F --> AP[Apply-Now / Build-First]
+    G --> PR[Portfolio Gap Solver]
+    N --> S[Career Path Snapshot]
+    A --> S
+    F --> DB[(SQLite dev DB /<br/>Postgres-ready schema)]
+```
+
+Full detail in [`docs/architecture.md`](docs/architecture.md). Key design
+decisions and why, in [`docs/decisions.md`](docs/decisions.md).
+
+## Scoring concepts (kept deliberately distinct)
+
+- **Discovery Relevance Score** — is this discovered result worth
+  investigating? Deterministic, explainable, separate from Fit.
+- **Current Job Fit** — how competitive is the candidate *right now*?
+  Component-weighted (required/preferred skills, experience, education,
+  domain, location/work-mode), never a bare LLM 0-100 rating, and only
+  computed when data completeness is actually sufficient.
+- **Near-Term Achievable Fit** — how competitive could the candidate
+  become in ~1-3 months of focused preparation? An explainable estimate,
+  not a prediction — multi-year experience and senior-level requirements
+  are treated as real blockers a short project can't remove.
+- **Skill Unlock** — a *simulation*: what happens to fit across the
+  sample if the candidate acquires one specific missing skill? Used to
+  prioritize learning, never presented as causal certainty.
+- **Career Path Snapshot** — a current-*sample* comparison across career
+  families, always shown with sample size and confidence — never framed
+  as a market-size claim.
+
+Full detail: [`docs/scoring.md`](docs/scoring.md) ·
+[`docs/data-quality.md`](docs/data-quality.md).
+
+## Portfolio Gap Solver
+
+Turns recurring market gaps into a small number of *reusable* project
+recommendations (never one project per job): `JOB REQUIREMENTS → recurring
+skill bundles → candidate gaps → project idea → skills demonstrated → jobs
+potentially unlocked`. Six curated templates in
+[`data/config/project_templates.yaml`](data/config/project_templates.yaml),
+each tagged Quick Proof (~4-8h) / Micro Project (~1-3 days) / Flagship
+(~1-2 weeks) with concrete suggested deliverables and GitHub artifacts.
+
+## Technology stack
+
+Python · Pydantic (typed domain models) · PyYAML (config-driven weights/
+taxonomies) · pandas · Streamlit (UI) · SQLite (dev persistence, mirrors a
+PostgreSQL-target schema) · Anthropic SDK (Web Search + structured
+extraction, live-ready) · pytest.
+
+## Installation
+
+```bash
+git clone <this-repo>
+cd career-market-intelligence
+python -m venv .venv && source .venv/bin/activate
+pip install -r requirements.txt
+cp .env.example .env   # optional — defaults already work with $0 cost
+```
+
+## Run the sample pipeline (offline, $0 cost)
+
+```bash
+python scripts/run_sample_pipeline.py
+```
+
+Runs the full discovery → normalization → dedup → relevance → extraction →
+fit → skill gap → skill unlock → career snapshot → project recommendations
+→ SQLite persistence flow against shipped fixtures and prints a report.
+
+## Run the Streamlit app
+
+```bash
+streamlit run app/streamlit_app.py
+```
+
+Pages: **Market Overview** · **Job Explorer** · **My Best Matches** ·
+**Job Detail** · **Career Path Comparison** · **Skill Gap** · **Skill
+Unlock** · **Project Recommendations** · **Data Quality / About**.
+
+## Live API status
+
+**LIVE WEB SEARCH: NOT YET VALIDATED WITH A REAL API RESPONSE.** No
+`ANTHROPIC_API_KEY` was available during development. The live adapter
+(`src/collection/anthropic_provider.py`) is fully implemented against
+Anthropic's *documented* Web Search tool response shape, and its parser is
+unit-tested offline against a hand-built fixture
+(`data/fixtures/anthropic_web_search_response_sample.json`) — but this has
+never been exercised against a real response.
+
+**When you have an API key**, run the smallest possible live validation:
+
+```bash
+# 1. Add your key
+cp .env.example .env
+echo 'ANTHROPIC_API_KEY=sk-ant-...' >> .env
+
+# 2. Run the first live milestone (2-3 queries only, budget-guarded)
+python scripts/test_live_discovery.py
+```
+
+This runs only the 3-query `first_live_test_query_ids` set (Data
+Scientist, AI Engineer/Specialist, Data Analyst) against Jobinja/Jobvision,
+enforces `MAX_WEB_SEARCH_USES` and `PROJECT_API_BUDGET_USD` (~$3 total
+project budget), scores relevance, and saves a sanitized capture to the
+gitignored `data/live_captures/` — it does **not** automatically trigger
+LLM extraction or any other downstream processing. If the real response
+shape differs from what the parser assumes, `parse_web_search_response()`
+in `src/collection/anthropic_provider.py` (and its fixture) is the one
+place to update.
+
+## Cost-aware design
+
+- Total project budget target: **~$3**.
+- `src/utils/cost_guard.py` enforces `MAX_WEB_SEARCH_USES`,
+  `MAX_LLM_CALLS_PER_RUN`, and `MAX_JOBS_FOR_LLM_EXTRACTION`, and raises
+  *before* a call that would exceed `PROJECT_API_BUDGET_USD` — never after.
+- Development workflow: live search once → save a sanitized result →
+  develop entirely offline → live-validate again only when necessary.
+- When token/search usage is genuinely unavailable (fixture/mock mode),
+  cost is reported as `unavailable`, never fabricated as `$0.00` unless it
+  actually is zero.
+
+## Testing
+
+```bash
+python -m pytest -q
+```
+
+~100 tests covering: Persian/ZWNJ/alias normalization, skill-taxonomy
+matching, career-family classification, Discovery Relevance components,
+data-completeness gating, Current Job Fit (incl. hard requirements, never
+inventing a required level), Skill Gap aggregation, Skill Unlock
+simulation, Near-Term Achievable Fit assumptions/blockers, deduplication,
+Portfolio Gap Solver bundle logic, Apply-Now/Build-First classification,
+fixture parsing (deterministic extraction + Anthropic response shape + LLM
+extraction response shape), the budget guard, SQLite persistence
+(including a live `RANK() OVER (...)` window-function query), and a full
+offline end-to-end pipeline run.
+
+## Limitations
+
+- Sample-mode data is synthetic — see [`docs/data-quality.md`](docs/data-quality.md).
+- Live discovery is unvalidated (above).
+- Discovery, even live, is a sample of a search index, not a census of the
+  Iranian job market — no number here should be read as a market-size claim.
+- Current/Achievable Fit are explainable estimates over structured data,
+  not a guarantee of interview or hiring outcomes.
+- Career-family classification and requirement extraction are
+  deterministic heuristics; they will occasionally miscategorize or miss
+  a nuance a human reader would catch.
+
+## Ethical / data-source considerations
+
+No direct scraping of Jobinja/Jobvision. Discovery is designed around
+public indexed search (Anthropic Web Search) and permitted sources — see
+[`docs/data-sources.md`](docs/data-sources.md). No real job-posting text
+is committed to this repository; sample data is synthetic and clearly
+labeled. Secrets are never committed (`.env` is gitignored;
+`Settings.safe_repr()` never prints the raw API key).
+
+## Roadmap
+
+- Validate the live Web Search adapter against a real response; update
+  the parser/fixture if the documented shape differs.
+- Add company career-page enrichment for shortlisted jobs.
+- Add more sources beyond Jobinja/Jobvision via the existing provider
+  interface.
+- Expand the career-family taxonomy from recurring discovered patterns
+  (the architecture already supports this — see `data/config/career_families.yaml`).
+- Build the Power BI dashboard from the documented star schema (`dashboard/README.md`).
+
+## Documentation index
+
+- [`docs/architecture.md`](docs/architecture.md) — module map, pipeline diagram, why this shape
+- [`docs/decisions.md`](docs/decisions.md) — architecture decisions and alternatives considered
+- [`docs/scoring.md`](docs/scoring.md) — every score explained
+- [`docs/data-quality.md`](docs/data-quality.md) — completeness tiers, confidence, sample-not-census
+- [`docs/data-sources.md`](docs/data-sources.md) — discovery approach, provenance, ethics
+- [`dashboard/README.md`](dashboard/README.md) — Power BI star schema + DAX (secondary artifact)
+- [`CLAUDE.md`](CLAUDE.md) — stable project rules for future Claude Code sessions
