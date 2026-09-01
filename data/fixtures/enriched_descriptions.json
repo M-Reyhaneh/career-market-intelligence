@@ -1,0 +1,26 @@
+{
+  "_comment": "Synthetic full-text job descriptions for a subset of discovery_results.json entries, simulating an enrichment step (e.g. fetching the full posting). Fabricated/minimized for portfolio use, not copied from real ads. Deliberately written with a consistent Required/Preferred/Experience/Education pattern (English or Persian labels) so src/extraction/deterministic.py can parse them into structured JobSkillRequirement rows without an LLM.",
+  "descriptions": {
+    "fx_001": "شرکت نوین‌دیتا برای تیم علم داده خود، دیتا ساینتیست استخدام می‌کند.\n\nوظایف: تحلیل داده‌های مشتریان، ساخت مدل‌های یادگیری ماشین، و ارائه گزارش به تیم محصول.\n\nنیازمندی‌های الزامی: Python، یادگیری ماشین، SQL، Pandas، آمار و احتمال.\nمزیت محسوب می‌شود: Power BI، Docker.\nسابقه کار: حداقل ۱ سال.\nتحصیلات: کارشناسی ارشد در رشته مرتبط.",
+
+    "fx_002": "PayNova is hiring a Data Scientist for our fintech analytics team.\n\nResponsibilities: build fraud/risk models, analyze transaction data, and collaborate with engineering to ship models to production.\n\nRequired: Python, SQL, scikit-learn, Statistics.\nPreferred: Docker, FastAPI.\nExperience: 2+ years professional experience.\nEducation: Bachelor's degree in Computer Science, Statistics, or a related field.",
+
+    "fx_005": "هوش‌وار برای تیم تحقیق و توسعه خود مهندس هوش مصنوعی استخدام می‌کند.\n\nوظایف: توسعه و آموزش مدل‌های یادگیری عمیق و همکاری با تیم مهندسی برای استقرار مدل‌ها.\n\nنیازمندی‌های الزامی: Python، یادگیری عمیق، PyTorch.\nمزیت محسوب می‌شود: Docker، FastAPI.\nسابقه کار: حداقل ۲ سال.\nتحصیلات: کارشناسی ارشد.",
+
+    "fx_009": "Tejarat Analytics is hiring a Data Analyst.\n\nResponsibilities: build and maintain dashboards, write analytical SQL queries, and present insights to stakeholders.\n\nRequired: SQL, Power BI, DAX, Excel.\nPreferred: Tableau.\nExperience: 1+ years experience preferred but strong portfolio projects considered.\nEducation: Bachelor's degree in a quantitative field.",
+
+    "fx_011": "شرکت پایا سیستم به دنبال تحلیلگر داده است.\n\nوظایف: طراحی داشبورد Power BI، نوشتن کوئری‌های تحلیلی SQL، و پشتیبانی از تصمیم‌گیری تجاری.\n\nنیازمندی‌های الزامی: SQL، Power BI، DAX.\nمزیت محسوب می‌شود: مدل‌سازی ابعادی (Star Schema)، Tableau.\nسابقه کار: حداقل ۱ سال.\nتحصیلات: کارشناسی.",
+
+    "fx_013": "Mabna AI is hiring a Machine Learning Engineer.\n\nResponsibilities: build, evaluate, and deploy ML models into production services with proper CI/CD.\n\nRequired: Python, scikit-learn, Docker, FastAPI, CI/CD.\nPreferred: Kubernetes, MLOps.\nExperience: 3+ years professional experience required.\nEducation: Bachelor's or Master's degree in Computer Science or related field.",
+
+    "fx_014": "CloudRasa is hiring a Senior Machine Learning Engineer.\n\nResponsibilities: lead distributed model training initiatives and own production MLOps pipelines at scale.\n\nRequired: Python, Kubernetes, MLOps, Cloud (AWS or GCP).\nPreferred: Spark.\nExperience: 5+ years professional experience required, including leading technical projects.\nEducation: Master's degree preferred.",
+
+    "fx_015": "Gooyeshgar is hiring a Generative AI Engineer.\n\nResponsibilities: design RAG pipelines, integrate LLM APIs, and ship FastAPI services in Docker containers.\n\nRequired: Python, Large Language Models, Retrieval-Augmented Generation (RAG), Prompt Engineering, FastAPI, Docker.\nPreferred: LLM API Integration, Git.\nExperience: 1+ years experience, strong portfolio projects welcome.\nEducation: Bachelor's degree in Computer Science or related field.",
+
+    "fx_017": "اندیشه تجاری برای تیم هوش تجاری خود کارشناس Power BI استخدام می‌کند.\n\nوظایف: طراحی داشبوردهای مدیریتی و مدل‌سازی داده‌های تجاری.\n\nنیازمندی‌های الزامی: Power BI، DAX، مدل‌سازی ابعادی (Star Schema)، SQL.\nمزیت محسوب می‌شود: Tableau.\nسابقه کار: حداقل ۲ سال.\nتحصیلات: کارشناسی.",
+
+    "fx_019": "Zist Fanavar Genomics is hiring a Bioinformatics Scientist.\n\nResponsibilities: analyze transcriptomic and genomic datasets, build ML models on biomedical data, and contribute to publications.\n\nRequired: Python, Statistics, Machine Learning, Bioinformatics.\nPreferred: Genomics / Transcriptomics, Deep Learning.\nExperience: 1+ years research or applied experience.\nEducation: Master's or PhD in Bioinformatics, Computational Biology, or a related quantitative field.",
+
+    "fx_026": "Baazar Data is hiring an Analytics Engineer.\n\nResponsibilities: build SQL data models, maintain ETL pipelines, and support BI dashboards with reliable data.\n\nRequired: SQL, ETL / Data Pipelines, Apache Airflow, PostgreSQL.\nPreferred: Python.\nExperience: 2+ years experience required.\nEducation: Bachelor's degree in Computer Science, Engineering, or related field."
+  }
+}

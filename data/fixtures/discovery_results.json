@@ -1,0 +1,198 @@
+{
+  "_comment": "Synthetic sample discovery results modeled on the shape of Jobinja/Jobvision search-result listings. Company names, snippets, and identifiers are fabricated for portfolio/demo use — this is NOT a scrape or mirror of real postings. See docs/data-sources.md.",
+  "generated_at": "2026-08-20T09:00:00Z",
+  "results": [
+    {
+      "id": "fx_001", "source": "jobinja", "source_job_id": "jin-10231", "source_url": "https://jobinja.ir/companies/novin-data/jobs/10231",
+      "title": "Data Scientist", "company": "Novin Data", "location": "Tehran, Iran",
+      "snippet": "به دنبال Data Scientist با تسلط بر Python، یادگیری ماشین و SQL هستیم. آشنایی با Pandas و آمار و احتمال الزامی است. حداقل ۱ سال سابقه کار مرتبط.",
+      "query_id": "data_scientist_en", "published_days_ago": 2, "activity_status": "confirmed_active"
+    },
+    {
+      "id": "fx_002", "source": "jobvision", "source_job_id": "jv-55210", "source_url": "https://jobvision.ir/jobs/view/55210",
+      "title": "Data Scientist - Fintech", "company": "PayNova", "location": "Tehran, Iran",
+      "snippet": "Looking for a Data Scientist with strong Python, scikit-learn, and SQL skills. Experience with Docker and FastAPI is a plus. 2+ years experience required.",
+      "query_id": "data_scientist_en", "published_days_ago": 5, "activity_status": "confirmed_active"
+    },
+    {
+      "id": "fx_003", "source": "jobinja", "source_job_id": "jin-10344", "source_url": "https://jobinja.ir/companies/behin-analytics/jobs/10344",
+      "title": "دانشمند داده (Data Scientist)", "company": "Behin Analytics", "location": "Tehran, Iran",
+      "snippet": "شرکت بهین آنالیتیکس برای تیم علم داده خود به دنبال دانشمند داده با تسلط بر یادگیری ماشین، آمار و احتمال و SQL می‌گردد.",
+      "query_id": "data_scientist_fa", "published_days_ago": 9, "activity_status": "probably_active"
+    },
+    {
+      "id": "fx_004", "source": "jobvision", "source_job_id": "jv-55388", "source_url": "https://jobvision.ir/jobs/view/55388",
+      "title": "دانشمند داده ارشد - حوزه سلامت", "company": "SalamatAI", "location": "Tehran, Iran",
+      "snippet": "دانشمند داده ارشد با حداقل ۴ سال تجربه صنعتی، تسلط کامل بر یادگیری عمیق و MLOps برای حوزه سلامت دیجیتال.",
+      "query_id": "data_scientist_fa", "published_days_ago": 20, "activity_status": "unknown"
+    },
+    {
+      "id": "fx_005", "source": "jobinja", "source_job_id": "jin-10399", "source_url": "https://jobinja.ir/companies/hooshvar/jobs/10399",
+      "title": "AI Engineer", "company": "Hooshvar", "location": "Tehran, Iran",
+      "snippet": "AI Engineer با تسلط بر Python، Deep Learning (PyTorch/TensorFlow)، و آشنایی با استقرار مدل (Docker). همکاری با تیم تحقیق و توسعه.",
+      "query_id": "ai_engineer_en", "published_days_ago": 1, "activity_status": "confirmed_active"
+    },
+    {
+      "id": "fx_006", "source": "jobvision", "source_job_id": "jv-55440", "source_url": "https://jobvision.ir/jobs/view/55440",
+      "title": "AI Specialist - Computer Vision", "company": "VisionaryTech", "location": "Remote / Iran",
+      "snippet": "AI Specialist focused on computer vision. Requires PyTorch, OpenCV, and solid Python engineering. Remote-friendly.",
+      "query_id": "ai_engineer_en", "published_days_ago": 6, "activity_status": "confirmed_active"
+    },
+    {
+      "id": "fx_007", "source": "jobinja", "source_job_id": "jin-10412", "source_url": "https://jobinja.ir/companies/dadeh-hoosh/jobs/10412",
+      "title": "مهندس هوش مصنوعی", "company": "Dadeh Hoosh", "location": "Tehran, Iran",
+      "snippet": "مهندس هوش مصنوعی با تجربه در یادگیری عمیق، پایتون و آشنایی با Docker و FastAPI برای توسعه سرویس‌های هوش مصنوعی.",
+      "query_id": "ai_engineer_fa", "published_days_ago": 4, "activity_status": "confirmed_active"
+    },
+    {
+      "id": "fx_008", "source": "jobvision", "source_job_id": "jv-55501", "source_url": "https://jobvision.ir/jobs/view/55501",
+      "title": "متخصص هوش مصنوعی - تیم محصول", "company": "Raycom", "location": "Tehran, Iran",
+      "snippet": "متخصص هوش مصنوعی جهت طراحی و پیاده‌سازی مدل‌های یادگیری ماشین در محصول. آشنایی با SQL و Git ضروری است.",
+      "query_id": "ai_engineer_fa", "published_days_ago": 12, "activity_status": "probably_active"
+    },
+    {
+      "id": "fx_009", "source": "jobinja", "source_job_id": "jin-10455", "source_url": "https://jobinja.ir/companies/tejarat-analytics/jobs/10455",
+      "title": "Data Analyst", "company": "Tejarat Analytics", "location": "Tehran, Iran",
+      "snippet": "Data Analyst needed with strong SQL (joins, window functions, CTEs), Power BI/DAX, and Excel. Experience building dashboards for business stakeholders.",
+      "query_id": "data_analyst_en", "published_days_ago": 3, "activity_status": "confirmed_active"
+    },
+    {
+      "id": "fx_010", "source": "jobvision", "source_job_id": "jv-55602", "source_url": "https://jobvision.ir/jobs/view/55602",
+      "title": "Junior Data Analyst", "company": "Fanava Retail", "location": "Tehran, Iran",
+      "snippet": "Entry-level Data Analyst role. SQL basics, Excel, willingness to learn Power BI. Great for early-career candidates.",
+      "query_id": "data_analyst_en", "published_days_ago": 7, "activity_status": "confirmed_active"
+    },
+    {
+      "id": "fx_011", "source": "jobinja", "source_job_id": "jin-10488", "source_url": "https://jobinja.ir/companies/paya-system/jobs/10488",
+      "title": "تحلیلگر داده (Data Analyst)", "company": "Paya System", "location": "Tehran, Iran",
+      "snippet": "تحلیلگر داده با تسلط بر SQL (JOIN، Subquery، CTE)، Power BI و DAX. آشنایی با مدل‌سازی ابعادی (Star Schema) مزیت محسوب می‌شود.",
+      "query_id": "data_analyst_fa", "published_days_ago": 10, "activity_status": "probably_active"
+    },
+    {
+      "id": "fx_012", "source": "jobvision", "source_job_id": "jv-55677", "source_url": "https://jobvision.ir/jobs/view/55677",
+      "title": "کارشناس تحلیل داده", "company": "Farabourse", "location": "Tehran, Iran",
+      "snippet": "کارشناس تحلیل داده جهت تهیه گزارش‌های تحلیلی با SQL و Excel. آشنایی مقدماتی با Power BI کافی است.",
+      "query_id": "data_analyst_fa", "published_days_ago": 15, "activity_status": "unknown"
+    },
+    {
+      "id": "fx_013", "source": "jobinja", "source_job_id": "jin-10520", "source_url": "https://jobinja.ir/companies/mabna-ai/jobs/10520",
+      "title": "Machine Learning Engineer", "company": "Mabna AI", "location": "Tehran, Iran",
+      "snippet": "Machine Learning Engineer to build and deploy production ML models. Required: Python, scikit-learn, Docker, FastAPI, CI/CD, and MLOps fundamentals.",
+      "query_id": "ml_engineer_en", "published_days_ago": 2, "activity_status": "confirmed_active"
+    },
+    {
+      "id": "fx_014", "source": "jobvision", "source_job_id": "jv-55733", "source_url": "https://jobvision.ir/jobs/view/55733",
+      "title": "Senior Machine Learning Engineer", "company": "CloudRasa", "location": "Tehran, Iran",
+      "snippet": "Senior ML Engineer, 5+ years experience, Kubernetes, distributed training, and production MLOps pipelines at scale.",
+      "query_id": "ml_engineer_en", "published_days_ago": 25, "activity_status": "unknown"
+    },
+    {
+      "id": "fx_015", "source": "jobinja", "source_job_id": "jin-10566", "source_url": "https://jobinja.ir/companies/gooyeshgar/jobs/10566",
+      "title": "Generative AI Engineer", "company": "Gooyeshgar", "location": "Tehran, Iran",
+      "snippet": "Generative AI Engineer to build LLM-powered features: RAG pipelines, prompt engineering, FastAPI services, and Docker deployment. Anthropic/OpenAI API experience preferred.",
+      "query_id": "genai_engineer_en", "published_days_ago": 1, "activity_status": "confirmed_active"
+    },
+    {
+      "id": "fx_016", "source": "jobvision", "source_job_id": "jv-55801", "source_url": "https://jobvision.ir/jobs/view/55801",
+      "title": "LLM Engineer - Applied AI", "company": "Zaya Labs", "location": "Remote / Iran",
+      "snippet": "LLM Engineer to design RAG systems, structured output extraction, and evaluation pipelines. Python, prompt engineering, vector search basics.",
+      "query_id": "genai_engineer_en", "published_days_ago": 4, "activity_status": "confirmed_active"
+    },
+    {
+      "id": "fx_017", "source": "jobinja", "source_job_id": "jin-10602", "source_url": "https://jobinja.ir/companies/andishe-tejari/jobs/10602",
+      "title": "کارشناس هوش تجاری (Power BI)", "company": "Andishe Tejari", "location": "Tehran, Iran",
+      "snippet": "کارشناس هوش تجاری با تسلط بالا بر Power BI، DAX، مدل‌سازی ابعادی (Star Schema) و SQL جهت طراحی داشبوردهای مدیریتی.",
+      "query_id": "bi_analyst_fa", "published_days_ago": 6, "activity_status": "confirmed_active"
+    },
+    {
+      "id": "fx_018", "source": "jobvision", "source_job_id": "jv-55890", "source_url": "https://jobvision.ir/jobs/view/55890",
+      "title": "تحلیلگر هوش تجاری", "company": "Kian Retail Group", "location": "Tehran, Iran",
+      "snippet": "تحلیلگر هوش تجاری جهت توسعه داشبوردهای Power BI و نوشتن Query های تحلیلی SQL شامل Window Function.",
+      "query_id": "bi_analyst_fa", "published_days_ago": 14, "activity_status": "probably_active"
+    },
+    {
+      "id": "fx_019", "source": "jobinja", "source_job_id": "jin-10655", "source_url": "https://jobinja.ir/companies/zist-fanavar/jobs/10655",
+      "title": "Bioinformatics Scientist", "company": "Zist Fanavar Genomics", "location": "Tehran, Iran",
+      "snippet": "Bioinformatics Scientist to analyze transcriptomic/genomic data. Python, statistics, machine learning, and experience with biomedical datasets required.",
+      "query_id": "bioinformatics_en", "published_days_ago": 8, "activity_status": "confirmed_active"
+    },
+    {
+      "id": "fx_020", "source": "jobvision", "source_job_id": "jv-55944", "source_url": "https://jobvision.ir/jobs/view/55944",
+      "title": "Computational Biology Research Associate", "company": "Iran Biomed Institute", "location": "Tehran, Iran",
+      "snippet": "Research associate for computational biology projects: pathway analysis, ML on omics data, and scientific writing. Graduate degree in a quantitative field preferred.",
+      "query_id": "bioinformatics_en", "published_days_ago": 30, "activity_status": "unknown"
+    },
+    {
+      "id": "fx_021", "source": "jobinja", "source_job_id": "jin-10701", "source_url": "https://jobinja.ir/companies/roshd-marketing/jobs/10701",
+      "title": "تحلیلگر داده بازاریابی", "company": "Roshd Marketing", "location": "Tehran, Iran",
+      "snippet": "تحلیلگر داده بازاریابی جهت تحلیل کمپین‌ها با SQL، Excel و آشنایی با A/B Testing. Power BI مزیت محسوب می‌شود.",
+      "query_id": "marketing_analyst_fa", "published_days_ago": 5, "activity_status": "confirmed_active"
+    },
+    {
+      "id": "fx_022", "source": "jobvision", "source_job_id": "jv-56010", "source_url": "https://jobvision.ir/jobs/view/56010",
+      "title": "تحلیلگر رشد (Growth Analyst)", "company": "Digikala-like Marketplace", "location": "Tehran, Iran",
+      "snippet": "تحلیلگر رشد جهت آنالیز قیف تبدیل با SQL و Python. آشنایی با آزمون‌های A/B و آمار پایه.",
+      "query_id": "marketing_analyst_fa", "published_days_ago": 11, "activity_status": "probably_active"
+    },
+    {
+      "id": "fx_023", "source": "jobinja", "source_job_id": "jin-10744", "source_url": "https://jobinja.ir/companies/novin-data/jobs/10744",
+      "title": "Junior Data Scientist - New Grad", "company": "Novin Data", "location": "Tehran, Iran",
+      "snippet": "Junior Data Scientist role, ideal for recent graduates with strong ML/stats fundamentals (Python, scikit-learn) and a portfolio of academic or personal projects. No professional experience required.",
+      "query_id": "data_scientist_en", "published_days_ago": 3, "activity_status": "confirmed_active"
+    },
+    {
+      "id": "fx_024", "source": "jobvision", "source_job_id": "jv-56077", "source_url": "https://jobvision.ir/jobs/view/56077",
+      "title": "AI Research Intern", "company": "DeepIran Labs", "location": "Tehran, Iran",
+      "snippet": "AI research internship: deep learning experiments, literature review, and writing up results. Suited to MSc/PhD students with strong theoretical foundations.",
+      "query_id": "ai_engineer_en", "published_days_ago": 9, "activity_status": "confirmed_active"
+    },
+    {
+      "id": "fx_025", "source": "jobinja", "source_job_id": "jin-10788", "source_url": "https://jobinja.ir/companies/sepehr-python/jobs/10788",
+      "title": "Python Automation Developer", "company": "Sepehr Systems", "location": "Tehran, Iran",
+      "snippet": "Python Automation Developer to build internal tooling and data automation scripts. FastAPI and basic SQL experience preferred.",
+      "query_id": "data_analyst_en", "published_days_ago": 13, "activity_status": "probably_active"
+    },
+    {
+      "id": "fx_026", "source": "jobvision", "source_job_id": "jv-56133", "source_url": "https://jobvision.ir/jobs/view/56133",
+      "title": "Analytics Engineer", "company": "Baazar Data", "location": "Tehran, Iran",
+      "snippet": "Analytics Engineer to build SQL data models, ETL pipelines (Airflow), and support BI dashboards. PostgreSQL experience required.",
+      "query_id": "data_analyst_en", "published_days_ago": 17, "activity_status": "unknown"
+    },
+    {
+      "id": "fx_027", "source": "jobinja", "source_job_id": "jin-10833", "source_url": "https://jobinja.ir/companies/hooshvar/jobs/10833",
+      "title": "Explainable AI Researcher - Medical Imaging", "company": "Hooshvar Health", "location": "Tehran, Iran",
+      "snippet": "Researcher to develop explainable AI methods (SHAP/Grad-CAM) for medical imaging classification. Deep learning, PyTorch, and healthcare domain interest required.",
+      "query_id": "bioinformatics_en", "published_days_ago": 2, "activity_status": "confirmed_active"
+    },
+    {
+      "id": "fx_028", "source": "jobvision", "source_job_id": "jv-56190", "source_url": "https://jobvision.ir/jobs/view/56190",
+      "title": "استخدام ویزیتور حضوری فروش", "company": "Pakhsh Iran Trading", "location": "Tehran, Iran",
+      "snippet": "استخدام ویزیتور حضوری جهت فروش محصولات در سطح شهر تهران. نیاز به موتور سیکلت.",
+      "query_id": "data_analyst_fa", "published_days_ago": 4, "activity_status": "confirmed_active"
+    },
+    {
+      "id": "fx_029", "source": "jobinja", "source_job_id": "jin-10877", "source_url": "https://jobinja.ir/companies/bazaryabi-hozori/jobs/10877",
+      "title": "کارشناس فروش حضوری", "company": "Bazaryabi Hozori Co", "location": "Isfahan, Iran",
+      "snippet": "کارشناس فروش حضوری با روابط عمومی بالا. آشنایی با کامپیوتر کافی است.",
+      "query_id": "bi_analyst_fa", "published_days_ago": 18, "activity_status": "unknown"
+    },
+    {
+      "id": "fx_030", "source": "jobvision", "source_job_id": "jv-56255", "source_url": "https://jobvision.ir/jobs/view/56255",
+      "title": "Data Scientist", "company": "Ravanshenas Analytics", "location": "Tehran, Iran",
+      "snippet": "Data Scientist role.",
+      "query_id": "data_scientist_en", "published_days_ago": 40, "activity_status": "unknown"
+    },
+    {
+      "id": "fx_031", "source": "jobinja", "source_job_id": "jin-10920", "source_url": "https://jobinja.ir/companies/sabz-genomics/jobs/10920",
+      "title": "بیوانفورماتیک - تحلیلگر داده‌های ژنومیک", "company": "Sabz Genomics", "location": "Tehran, Iran",
+      "snippet": "تحلیلگر بیوانفورماتیک جهت کار بر روی داده‌های ترنسکریپتومیک با Python و یادگیری ماشین. سابقه پژوهشی در حوزه زیست‌شناسی محاسباتی مزیت است.",
+      "query_id": "bioinformatics_en", "published_days_ago": 6, "activity_status": "confirmed_active"
+    },
+    {
+      "id": "fx_032", "source": "jobvision", "source_job_id": "jv-56301", "source_url": "https://jobvision.ir/jobs/view/56301",
+      "title": "Decision Scientist", "company": "Bank Melli Analytics Unit", "location": "Tehran, Iran",
+      "snippet": "Decision Scientist for credit risk modeling. Statistics, Python, SQL, and experience communicating findings to business stakeholders.",
+      "query_id": "data_scientist_en", "published_days_ago": 22, "activity_status": "probably_active"
+    }
+  ]
+}

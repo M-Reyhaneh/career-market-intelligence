@@ -1,0 +1,15 @@
+{
+  "_comment": "Hand-built fixture of the JSON we ask Claude to return for structured job extraction (see src/extraction/llm_extraction.EXTRACTION_SYSTEM_PROMPT). NOT a captured real response. Used only to unit-test parse_llm_extraction_response() offline.",
+  "normalized_title": "Generative AI Engineer",
+  "career_families": ["generative_ai", "ai_engineering"],
+  "seniority": "unspecified",
+  "required_skills": ["Python", "Large Language Models", "Retrieval-Augmented Generation (RAG)", "Prompt Engineering", "FastAPI", "Docker"],
+  "preferred_skills": ["LLM API Integration", "Git"],
+  "experience_years": 1,
+  "education_requirement": "Bachelor's degree in Computer Science or related field",
+  "domain": "generative ai",
+  "employment_type": "full_time",
+  "work_mode": "onsite",
+  "location": "Tehran, Iran",
+  "responsibilities_summary": "Design RAG pipelines, integrate LLM APIs, and ship FastAPI services in Docker containers."
+}

@@ -1,0 +1,42 @@
+{
+  "_comment": "Hand-built fixture approximating the DOCUMENTED shape of an Anthropic Messages API response that used the server-side web_search tool. NOT a captured real response — no ANTHROPIC_API_KEY has been available during development (see README.md 'Live API status'). Used only to unit-test src/collection/anthropic_provider.parse_web_search_response() offline. Re-validate this shape against a real response on first live run (scripts/test_live_discovery.py) and update this fixture + the parser if anything differs.",
+  "id": "msg_fixture_01",
+  "model": "claude-sonnet-5",
+  "content": [
+    {
+      "type": "server_tool_use",
+      "id": "srvtoolu_fixture_01",
+      "name": "web_search",
+      "input": {"query": "Data Scientist jobs Jobinja Jobvision Iran"}
+    },
+    {
+      "type": "web_search_tool_result",
+      "tool_use_id": "srvtoolu_fixture_01",
+      "content": [
+        {
+          "type": "web_search_result",
+          "title": "Data Scientist - Novin Data | Jobinja",
+          "url": "https://jobinja.ir/companies/novin-data/jobs/10231",
+          "encrypted_content": "EsYBCioIBRgCIiQ4ZDU5ZGY3ZC1mYWtl_FIXTURE_NOT_REAL_CONTENT",
+          "page_age": "3 days ago"
+        },
+        {
+          "type": "web_search_result",
+          "title": "Data Scientist - Fintech | Jobvision",
+          "url": "https://jobvision.ir/jobs/view/55210",
+          "encrypted_content": "EsYBCioIBhgCIiR5ZDU5ZGY3ZC1mYWtl_FIXTURE_NOT_REAL_CONTENT",
+          "page_age": "5 days ago"
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "text": "I found a few current Data Scientist openings in Iran on Jobinja and Jobvision, including roles at Novin Data and a fintech company."
+    }
+  ],
+  "usage": {
+    "input_tokens": 1450,
+    "output_tokens": 210,
+    "server_tool_use": {"web_search_requests": 1}
+  }
+}
