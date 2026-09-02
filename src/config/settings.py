@@ -64,8 +64,22 @@ class Settings:
     anthropic_model: str = field(default_factory=lambda: _env_str("ANTHROPIC_MODEL", "claude-sonnet-5"))
     discovery_mode: str = field(default_factory=lambda: _env_str("DISCOVERY_MODE", "fixture"))
 
+    # Which engine backs DISCOVERY_MODE=live. "tavily" is the default and
+    # does NOT require a paid Anthropic API key — see docs/data-sources.md.
+    # "anthropic" remains available (src/collection/anthropic_provider.py)
+    # but is optional, never required for the core product to work.
+    discovery_provider: str = field(default_factory=lambda: _env_str("DISCOVERY_PROVIDER", "tavily"))
+    tavily_api_key: str = field(default_factory=lambda: _env_str("TAVILY_API_KEY", ""))
+    max_search_results: int = field(default_factory=lambda: _env_int("MAX_SEARCH_RESULTS", 5))
+    tavily_search_depth: str = field(default_factory=lambda: _env_str("TAVILY_SEARCH_DEPTH", "basic"))
+
     project_api_budget_usd: float = field(default_factory=lambda: _env_float("PROJECT_API_BUDGET_USD", 3.00))
-    max_web_search_uses: int = field(default_factory=lambda: _env_int("MAX_WEB_SEARCH_USES", 3))
+    # Total live searches allowed per run, across whichever provider is
+    # active. Bumped from the original Anthropic-only budget (3, sized for
+    # a ~$3 total spend target) to comfortably cover one full CORE query
+    # pass (~14 queries) now that Tavily's free-tier credits are the
+    # default live path — see docs/decisions.md.
+    max_web_search_uses: int = field(default_factory=lambda: _env_int("MAX_WEB_SEARCH_USES", 15))
     max_jobs_for_llm_extraction: int = field(default_factory=lambda: _env_int("MAX_JOBS_FOR_LLM_EXTRACTION", 6))
     max_llm_calls_per_run: int = field(default_factory=lambda: _env_int("MAX_LLM_CALLS_PER_RUN", 6))
 
@@ -77,7 +91,18 @@ class Settings:
 
     @property
     def has_live_api_key(self) -> bool:
+        """True if the Anthropic key specifically is set (legacy name,
+        kept for the optional Anthropic provider path).
+        """
         return bool(self.anthropic_api_key.strip())
+
+    @property
+    def has_tavily_key(self) -> bool:
+        return bool(self.tavily_api_key.strip())
+
+    @property
+    def has_any_live_key(self) -> bool:
+        return self.has_tavily_key or self.has_live_api_key
 
     @property
     def sqlite_full_path(self) -> Path:
@@ -85,11 +110,13 @@ class Settings:
         return p if p.is_absolute() else REPO_ROOT / p
 
     def safe_repr(self) -> str:
-        """A representation safe to log — never includes the raw API key."""
-        key_state = "SET" if self.has_live_api_key else "NOT SET"
+        """A representation safe to log — never includes a raw API key."""
+        anthropic_state = "SET" if self.has_live_api_key else "NOT SET"
+        tavily_state = "SET" if self.has_tavily_key else "NOT SET"
         return (
-            f"Settings(discovery_mode={self.discovery_mode!r}, "
-            f"anthropic_api_key={key_state}, anthropic_model={self.anthropic_model!r}, "
+            f"Settings(discovery_mode={self.discovery_mode!r}, discovery_provider={self.discovery_provider!r}, "
+            f"tavily_api_key={tavily_state}, anthropic_api_key={anthropic_state}, "
+            f"anthropic_model={self.anthropic_model!r}, "
             f"db_backend={self.db_backend!r}, budget_usd={self.project_api_budget_usd})"
         )
 

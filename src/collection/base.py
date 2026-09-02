@@ -18,10 +18,18 @@ from src.models.run import APIUsage
 @dataclass
 class QueryConfig:
     id: str
+    # Loose intent tag for grouping/documentation only — NEVER used to
+    # classify a discovered job (see data/config/queries.yaml and
+    # src/scoring/families.py). A job found via a "Python Developer" query
+    # can still be classified as ai_automation; classification only looks
+    # at the job's own title/snippet/skills.
     career_family: str
     language: str
     text: str
     target_sources: list[str] = field(default_factory=list)
+    # "core" (compact, default for any live run) or "expanded" (full
+    # taxonomy, never runs automatically — see docs/data-sources.md).
+    tier: str = "core"
 
 
 @dataclass

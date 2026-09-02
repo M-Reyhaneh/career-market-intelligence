@@ -19,9 +19,9 @@ from src.analysis.career_snapshot import compute_career_snapshots
 from src.analysis.dedup import deduplicate_jobs
 from src.analysis.skill_gap import aggregate_skill_gaps
 from src.analysis.skill_unlock import simulate_skill_unlock
-from src.collection.base import DiscoveryProvider
+from src.collection.base import DiscoveryProvider, QueryConfig
 from src.collection.factory import build_discovery_provider
-from src.collection.queries import load_all_queries
+from src.collection.queries import load_all_queries, load_core_queries
 from src.config.settings import (
     REPO_ROOT,
     Settings,
@@ -87,6 +87,7 @@ def run_pipeline(
     discovery_mode: str | None = None,
     candidate: CandidateProfile | None = None,
     provider: DiscoveryProvider | None = None,
+    queries: list[QueryConfig] | None = None,
     relevance_threshold: float = 40.0,
     top_n_unlock_candidates: int = 15,
 ) -> PipelineResult:
@@ -95,7 +96,14 @@ def run_pipeline(
     started_at = datetime.now(timezone.utc)
 
     provider = provider or build_discovery_provider(settings, run_id=run_id, mode=discovery_mode)
-    queries = load_all_queries()
+    if queries is None:
+        # Live discovery defaults to the compact CORE query set (cost/credit
+        # efficiency — see docs/data-sources.md). Fixture/mock modes cost
+        # nothing, so they keep requesting the full taxonomy: fixture
+        # matching is by query id against data/fixtures/discovery_results.json,
+        # so this has no effect on which fixture jobs are returned, and
+        # never shrinks the offline sample pipeline's output.
+        queries = load_core_queries() if provider.mode == "live" else load_all_queries()
     discovery_result = provider.discover(queries)
 
     enriched_texts = load_enriched_texts() if provider.mode == "fixture" else {}

@@ -164,7 +164,7 @@ class AnthropicWebSearchDiscoveryProvider(DiscoveryProvider):
             queries_executed.append(query.id)
             total_searches += max(search_count, 1)
 
-            usage = self.budget_guard.record_web_search(requests=max(search_count, 1))
+            usage = self.budget_guard.record_web_search(requests=max(search_count, 1), provider="anthropic")
             usages.append(usage)
 
         return DiscoveryResult(

@@ -38,7 +38,13 @@ class DiscoveredJob(BaseModel):
     snippet: str = ""
 
     discovery_method: DiscoveryMethod = DiscoveryMethod.FIXTURE
-    discovery_query: str = ""
+    discovery_query: str = ""  # first/primary query text that found this job
+    # Every distinct query text that discovered this same URL (see
+    # src/collection/tavily_provider.py's cross-query dedup). A job found
+    # by 3 queries is one DiscoveredJob with 3 entries here, never 3
+    # separate jobs — see docs/data-sources.md "Deduplication across
+    # search queries".
+    discovered_by_queries: list[str] = Field(default_factory=list)
     discovered_at: datetime = Field(default_factory=_utcnow)
     first_seen_at: datetime = Field(default_factory=_utcnow)
     last_seen_at: datetime = Field(default_factory=_utcnow)

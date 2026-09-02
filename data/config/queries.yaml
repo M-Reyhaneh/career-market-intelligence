@@ -3,10 +3,29 @@
 #
 # Centralizes the search queries used by discovery providers instead of
 # scattering literal strings through code (see src/collection). Each entry
-# ties a query to a career family, language, and (optionally) a target
-# source/domain. `max_uses_hint` documents how many times this query is
-# expected to be run per live discovery pass; the live provider still
-# enforces the hard MAX_WEB_SEARCH_USES budget guard regardless.
+# ties a query to a career-family INTENT TAG, a language, and (optionally)
+# a target source/domain.
+#
+# IMPORTANT — search taxonomy vs. classification taxonomy (see
+# docs/data-sources.md and src/scoring/families.py):
+#   `career_family` below is only a loose hint describing why this query
+#   exists in the taxonomy (grouping for humans reading this file, and for
+#   src/collection/mock_provider.py's synthetic titles). It is NEVER used
+#   to classify a discovered job — a job found via the "Python Developer"
+#   query might really be an AI Automation role, and a job found via "AI
+#   Specialist" might really be a Generative AI role. Actual classification
+#   (src/scoring/families.classify_job_career_families) only ever looks at
+#   the job's own title/snippet/skills, never at which query discovered it.
+#
+# `tier` controls which mode a query participates in:
+#   core     — compact, high-value set (~14 queries), the DEFAULT for any
+#              live run. Chosen to maximize distinct-family coverage with
+#              minimal redundancy; see docs/decisions.md for the query
+#              efficiency analysis behind this selection.
+#   expanded — the full taxonomy (~38 queries incl. all `core` ones),
+#              covering every vocabulary bundle called out in the product
+#              spec. NEVER runs automatically — only via an explicit
+#              `--expanded` flag on a script, never as a default.
 # ============================================================================
 
 sources:
@@ -20,77 +39,293 @@ sources:
     country: Iran
 
 queries:
-  - id: data_scientist_en
-    career_family: data_science
-    language: en
-    text: "Data Scientist"
-    target_sources: [jobinja, jobvision]
-
-  - id: data_scientist_fa
-    career_family: data_science
-    language: fa
-    text: "دانشمند داده"
-    target_sources: [jobinja, jobvision]
-
-  - id: ai_engineer_en
+  # --- AI / Applied AI -------------------------------------------------
+  - id: ai_specialist_fa
     career_family: ai_engineering
-    language: en
-    text: "AI Engineer OR AI Specialist"
+    language: fa
+    text: "متخصص هوش مصنوعی"
     target_sources: [jobinja, jobvision]
+    tier: core
+
+  - id: ai_kardan_fa
+    career_family: ai_engineering
+    language: fa
+    text: "کارشناس هوش مصنوعی"
+    target_sources: [jobinja, jobvision]
+    tier: core
 
   - id: ai_engineer_fa
     career_family: ai_engineering
     language: fa
     text: "مهندس هوش مصنوعی"
     target_sources: [jobinja, jobvision]
+    tier: expanded
 
-  - id: data_analyst_en
-    career_family: data_analytics
+  - id: ai_engineer_en
+    career_family: ai_engineering
     language: en
-    text: "Data Analyst"
+    text: "AI Engineer"
     target_sources: [jobinja, jobvision]
+    tier: core
 
-  - id: data_analyst_fa
-    career_family: data_analytics
-    language: fa
-    text: "تحلیلگر داده"
+  - id: ai_developer_en
+    career_family: ai_engineering
+    language: en
+    text: "AI Developer OR AI Solutions Engineer OR Applied AI Engineer"
     target_sources: [jobinja, jobvision]
+    tier: expanded
+
+  # --- Generative AI / LLM ----------------------------------------------
+  - id: genai_fa
+    career_family: generative_ai
+    language: fa
+    text: "متخصص هوش مصنوعی مولد OR کارشناس هوش مصنوعی مولد"
+    target_sources: [jobinja, jobvision]
+    tier: expanded
+
+  - id: genai_engineer_en
+    career_family: generative_ai
+    language: en
+    text: "Generative AI Engineer OR GenAI Engineer"
+    target_sources: [jobinja, jobvision]
+    tier: core
+
+  - id: llm_engineer_en
+    career_family: generative_ai
+    language: en
+    text: "LLM Engineer OR LLM Developer"
+    target_sources: [jobinja, jobvision]
+    tier: expanded
+
+  - id: rag_ai_app_en
+    career_family: generative_ai
+    language: en
+    text: "RAG Engineer OR AI Application Engineer"
+    target_sources: [jobinja, jobvision]
+    tier: expanded
+
+  # --- Machine Learning --------------------------------------------------
+  - id: ml_mohandes_fa
+    career_family: machine_learning_eng
+    language: fa
+    text: "مهندس یادگیری ماشین OR متخصص یادگیری ماشین"
+    target_sources: [jobinja, jobvision]
+    tier: expanded
+
+  - id: ml_kardan_fa
+    career_family: machine_learning_eng
+    language: fa
+    text: "کارشناس یادگیری ماشین"
+    target_sources: [jobinja, jobvision]
+    tier: expanded
 
   - id: ml_engineer_en
     career_family: machine_learning_eng
     language: en
     text: "Machine Learning Engineer"
     target_sources: [jobinja, jobvision]
+    tier: core
 
-  - id: genai_engineer_en
-    career_family: generative_ai
+  - id: ml_specialist_en
+    career_family: machine_learning_eng
     language: en
-    text: "LLM Engineer OR Generative AI Engineer"
+    text: "Machine Learning Specialist OR Applied ML Engineer"
     target_sources: [jobinja, jobvision]
+    tier: expanded
 
+  # --- Data Science --------------------------------------------------------
+  - id: data_scientist_fa
+    career_family: data_science
+    language: fa
+    text: "دانشمند داده OR متخصص علم داده"
+    target_sources: [jobinja, jobvision]
+    tier: core
+
+  - id: data_scientist_kardan_fa
+    career_family: data_science
+    language: fa
+    text: "کارشناس علم داده"
+    target_sources: [jobinja, jobvision]
+    tier: expanded
+
+  - id: data_scientist_en
+    career_family: data_science
+    language: en
+    text: "Data Scientist"
+    target_sources: [jobinja, jobvision]
+    tier: core
+
+  - id: applied_data_scientist_en
+    career_family: data_science
+    language: en
+    text: "Applied Data Scientist OR Junior Data Scientist"
+    target_sources: [jobinja, jobvision]
+    tier: expanded
+
+  # --- Data Analytics --------------------------------------------------
+  - id: data_analyst_fa
+    career_family: data_analytics
+    language: fa
+    text: "تحلیلگر داده"
+    target_sources: [jobinja, jobvision]
+    tier: core
+
+  - id: data_analyst_kardan_fa
+    career_family: data_analytics
+    language: fa
+    text: "کارشناس تحلیل داده OR متخصص تحلیل داده"
+    target_sources: [jobinja, jobvision]
+    tier: expanded
+
+  - id: data_analyst_en
+    career_family: data_analytics
+    language: en
+    text: "Data Analyst"
+    target_sources: [jobinja, jobvision]
+    tier: core
+
+  - id: data_analytics_specialist_en
+    career_family: data_analytics
+    language: en
+    text: "Data Analytics Specialist OR Product Data Analyst OR Reporting Analyst"
+    target_sources: [jobinja, jobvision]
+    tier: expanded
+
+  # --- BI / Business Analytics ------------------------------------------
   - id: bi_analyst_fa
     career_family: data_analytics
     language: fa
-    text: "کارشناس هوش تجاری Power BI"
+    text: "کارشناس هوش تجاری"
     target_sources: [jobinja, jobvision]
+    tier: core
 
-  - id: bioinformatics_en
-    career_family: bioinformatics
+  - id: bi_specialist_fa
+    career_family: data_analytics
+    language: fa
+    text: "متخصص هوش تجاری OR تحلیلگر هوش تجاری"
+    target_sources: [jobinja, jobvision]
+    tier: expanded
+
+  - id: bi_analyst_en
+    career_family: data_analytics
     language: en
-    text: "Bioinformatics OR Computational Biology"
+    text: "BI Analyst OR Business Intelligence Analyst OR Business Data Analyst"
     target_sources: [jobinja, jobvision]
+    tier: expanded
 
+  # --- Python / Automation ------------------------------------------------
+  - id: python_automation_en
+    career_family: python_automation
+    language: en
+    text: "Python Developer OR Python Engineer"
+    target_sources: [jobinja, jobvision]
+    tier: core
+
+  - id: ai_automation_en
+    career_family: python_automation
+    language: en
+    text: "Python Automation OR Automation Engineer OR AI Automation"
+    target_sources: [jobinja, jobvision]
+    tier: expanded
+
+  # --- Data Engineering adjacency ----------------------------------------
+  - id: data_engineer_en
+    career_family: data_engineering_adjacent
+    language: en
+    text: "Data Engineer OR Junior Data Engineer OR Analytics Engineer"
+    target_sources: [jobinja, jobvision]
+    tier: expanded
+
+  - id: etl_developer_en
+    career_family: data_engineering_adjacent
+    language: en
+    text: "ETL Developer"
+    target_sources: [jobinja, jobvision]
+    tier: expanded
+
+  # --- Marketing / Growth Analytics ---------------------------------------
   - id: marketing_analyst_fa
     career_family: marketing_commercial_analytics
     language: fa
-    text: "تحلیلگر بازاریابی داده"
+    text: "تحلیلگر بازاریابی OR تحلیلگر مارکتینگ"
     target_sources: [jobinja, jobvision]
+    tier: core
 
-# First-live-test subset (see scripts/test_live_discovery.py): keep this to
-# 2-3 queries total to respect the ~$3 project budget. This list is the
-# authoritative "first live milestone" query set — do not expand it without
-# updating PROJECT_API_BUDGET_USD reasoning in docs/decisions.md.
+  - id: marketing_kardan_fa
+    career_family: marketing_commercial_analytics
+    language: fa
+    text: "کارشناس تحلیل بازاریابی"
+    target_sources: [jobinja, jobvision]
+    tier: expanded
+
+  - id: marketing_analyst_en
+    career_family: marketing_commercial_analytics
+    language: en
+    text: "Marketing Analyst OR Growth Analyst OR Performance Analyst OR Marketing Data Analyst"
+    target_sources: [jobinja, jobvision]
+    tier: expanded
+
+  # --- Healthcare / Medical AI ---------------------------------------------
+  - id: healthcare_ai_en
+    career_family: healthcare_ai
+    language: en
+    text: "Healthcare AI OR Medical AI OR Biomedical AI"
+    target_sources: [jobinja, jobvision]
+    tier: core
+
+  - id: healthcare_ai_fa
+    career_family: healthcare_ai
+    language: fa
+    text: "هوش مصنوعی پزشکی OR هوش مصنوعی سلامت"
+    target_sources: [jobinja, jobvision]
+    tier: expanded
+
+  # --- Bioinformatics / Computational Biology -----------------------------
+  - id: bioinformatics_en
+    career_family: bioinformatics
+    language: en
+    text: "Bioinformatics OR Bioinformatician OR Computational Biology"
+    target_sources: [jobinja, jobvision]
+    tier: core
+
+  - id: bioinformatics_fa
+    career_family: bioinformatics
+    language: fa
+    text: "بیوانفورماتیک OR کارشناس بیوانفورماتیک"
+    target_sources: [jobinja, jobvision]
+    tier: expanded
+
+  - id: computational_genomics_en
+    career_family: bioinformatics
+    language: en
+    text: "Computational Genomics OR Biomedical Data Scientist"
+    target_sources: [jobinja, jobvision]
+    tier: expanded
+
+  # --- Research ------------------------------------------------------------
+  - id: ai_researcher_en
+    career_family: research
+    language: en
+    text: "AI Researcher OR Machine Learning Researcher OR Research Engineer"
+    target_sources: [jobinja, jobvision]
+    tier: expanded
+
+  - id: research_assistant_en
+    career_family: research
+    language: en
+    text: "Research Assistant AI OR Data Science Researcher OR Computational Biology Researcher"
+    target_sources: [jobinja, jobvision]
+    tier: expanded
+
+# First-live-test subset (see scripts/test_live_discovery.py): the exact 8
+# queries specified for the first live Tavily validation. Do not expand
+# this list without an explicit decision — it is deliberately small.
 first_live_test_query_ids:
-  - data_scientist_en
+  - ai_specialist_fa
+  - ai_kardan_fa
   - ai_engineer_en
+  - data_scientist_en
+  - data_analyst_fa
   - data_analyst_en
+  - bi_analyst_fa
+  - ml_engineer_en

@@ -41,13 +41,23 @@ class BudgetGuard:
                 f"MAX_WEB_SEARCH_USES ({self.settings.max_web_search_uses}) reached for this run."
             )
 
-    def record_web_search(self, requests: int = 1) -> APIUsage:
+    def record_web_search(self, requests: int = 1, provider: str = "anthropic") -> APIUsage:
+        """Records `requests` live searches performed by `provider`.
+
+        Only "anthropic" carries a USD cost estimate (planning
+        approximation — see module docstring). Other providers (e.g.
+        "tavily", whose free-tier credits are not a project-budget dollar
+        cost) record the search count for reporting/rate-limiting but
+        leave `estimated_search_cost_usd` unavailable (None) rather than
+        fabricate a number — see docs/decisions.md.
+        """
         self.check_can_web_search()
         self.web_searches_used += requests
+        search_cost = round(requests * ESTIMATED_WEB_SEARCH_COST_PER_USE, 6) if provider == "anthropic" else None
         usage = APIUsage(
-            call_type="web_search",
+            call_type=f"{provider}_search",
             web_search_requests=requests,
-            estimated_search_cost_usd=round(requests * ESTIMATED_WEB_SEARCH_COST_PER_USE, 6),
+            estimated_search_cost_usd=search_cost,
         )
         self.cost_record.usages.append(usage)
         self._check_budget()
