@@ -7,9 +7,11 @@
 > decision support → portfolio action.
 
 Runs entirely offline against sample/fixture data by default — **$0 cost,
-no API key required.** Live discovery via the Anthropic API is implemented
-and ready, but has not yet been validated against a real response (see
-[Live API status](#live-api-status) below).
+no API key required.** Live discovery uses the **Tavily Search API** by
+default (free-tier key, no paid Anthropic/LLM access required for the
+core product) — see [Live API status](#live-api-status) below. An
+optional Anthropic Web Search provider remains available but is never
+required.
 
 ## The problem
 
@@ -100,8 +102,9 @@ each tagged Quick Proof (~4-8h) / Micro Project (~1-3 days) / Flagship
 
 Python · Pydantic (typed domain models) · PyYAML (config-driven weights/
 taxonomies) · pandas · Streamlit (UI) · SQLite (dev persistence, mirrors a
-PostgreSQL-target schema) · Anthropic SDK (Web Search + structured
-extraction, live-ready) · pytest.
+PostgreSQL-target schema) · Tavily Search API (default live discovery, no
+paid LLM required) · Anthropic SDK (optional alternate discovery provider
++ optional structured extraction) · pytest.
 
 ## Installation
 
@@ -135,34 +138,49 @@ Unlock** · **Project Recommendations** · **Data Quality / About**.
 
 ## Live API status
 
-**LIVE WEB SEARCH: NOT YET VALIDATED WITH A REAL API RESPONSE.** No
-`ANTHROPIC_API_KEY` was available during development. The live adapter
-(`src/collection/anthropic_provider.py`) is fully implemented against
-Anthropic's *documented* Web Search tool response shape, and its parser is
-unit-tested offline against a hand-built fixture
-(`data/fixtures/anthropic_web_search_response_sample.json`) — but this has
-never been exercised against a real response.
+**Tavily is the default live discovery provider** (`DISCOVERY_PROVIDER=
+tavily`) and requires no paid Anthropic/LLM access — only a free-tier
+`TAVILY_API_KEY`. The adapter (`src/collection/tavily_provider.py`) is
+fully implemented and **validated offline**: its parser and cross-query
+deduplication are unit-tested against a hand-built fixture
+(`data/fixtures/tavily_search_response_sample.json`,
+`tests/test_tavily_provider_parser.py`).
 
-**When you have an API key**, run the smallest possible live validation:
+A real `TAVILY_API_KEY` was configured and a live run was attempted
+(`scripts/test_live_discovery.py`, the exact 8-query first-live-test set)
+in the sandboxed development environment used to build this — the call
+was blocked at the network layer (the dev sandbox's egress policy does
+not allow `api.tavily.com`, confirmed via the sandbox's own proxy
+diagnostics — not a code, credentials, or Tavily-account issue). See
+`docs/data-sources.md` "Known limitation" for detail.
+
+**To complete the live validation**, run the same command from an
+environment whose network policy allows `api.tavily.com` (e.g. locally):
 
 ```bash
 # 1. Add your key
 cp .env.example .env
-echo 'ANTHROPIC_API_KEY=sk-ant-...' >> .env
+echo 'TAVILY_API_KEY=tvly-...' >> .env
 
-# 2. Run the first live milestone (2-3 queries only, budget-guarded)
+# 2. Run the first live milestone (exactly 8 queries, budget-guarded)
 python scripts/test_live_discovery.py
 ```
 
-This runs only the 3-query `first_live_test_query_ids` set (Data
-Scientist, AI Engineer/Specialist, Data Analyst) against Jobinja/Jobvision,
-enforces `MAX_WEB_SEARCH_USES` and `PROJECT_API_BUDGET_USD` (~$3 total
-project budget), scores relevance, and saves a sanitized capture to the
-gitignored `data/live_captures/` — it does **not** automatically trigger
-LLM extraction or any other downstream processing. If the real response
-shape differs from what the parser assumes, `parse_web_search_response()`
-in `src/collection/anthropic_provider.py` (and its fixture) is the one
-place to update.
+This runs only the 8-query `first_live_test_query_ids` set (متخصص هوش
+مصنوعی، کارشناس هوش مصنوعی، AI Engineer، Data Scientist، تحلیلگر داده،
+Data Analyst، کارشناس هوش تجاری، Machine Learning Engineer) against
+Jobinja/Jobvision with `search_depth="basic"` and `MAX_SEARCH_RESULTS=5`,
+scores relevance, prints a per-query + query-efficiency report, and saves
+a sanitized capture to the gitignored `data/live_captures/` — it does
+**not** automatically trigger LLM extraction, EXPANDED-tier queries, or
+any other downstream processing. If the real response shape differs from
+what the parser assumes, `parse_tavily_response()` in
+`src/collection/tavily_provider.py` (and its fixture) is the one place to
+update.
+
+The optional Anthropic Web Search provider (`DISCOVERY_PROVIDER=
+anthropic`) remains implemented but likewise not yet live-validated —
+see `src/collection/anthropic_provider.py`.
 
 ## Cost-aware design
 
@@ -182,21 +200,25 @@ place to update.
 python -m pytest -q
 ```
 
-~100 tests covering: Persian/ZWNJ/alias normalization, skill-taxonomy
-matching, career-family classification, Discovery Relevance components,
+~115 tests covering: Persian/ZWNJ/alias normalization, skill-taxonomy
+matching, career-family classification (including that it is
+evidence-based, never query-based), Discovery Relevance components,
 data-completeness gating, Current Job Fit (incl. hard requirements, never
 inventing a required level), Skill Gap aggregation, Skill Unlock
-simulation, Near-Term Achievable Fit assumptions/blockers, deduplication,
-Portfolio Gap Solver bundle logic, Apply-Now/Build-First classification,
-fixture parsing (deterministic extraction + Anthropic response shape + LLM
-extraction response shape), the budget guard, SQLite persistence
-(including a live `RANK() OVER (...)` window-function query), and a full
-offline end-to-end pipeline run.
+simulation, Near-Term Achievable Fit assumptions/blockers, cross-source
+deduplication, cross-query deduplication (Tavily), Portfolio Gap Solver
+bundle logic, Apply-Now/Build-First classification, fixture parsing
+(deterministic extraction + Tavily response shape + Anthropic response
+shape + LLM extraction response shape), the budget guard, SQLite
+persistence (including a live `RANK() OVER (...)` window-function query),
+and a full offline end-to-end pipeline run.
 
 ## Limitations
 
 - Sample-mode data is synthetic — see [`docs/data-quality.md`](docs/data-quality.md).
-- Live discovery is unvalidated (above).
+- Live discovery is implemented and offline-validated, but the first real
+  live call has not yet completed end-to-end (blocked by the dev sandbox's
+  network policy, not a code issue) — see [Live API status](#live-api-status).
 - Discovery, even live, is a sample of a search index, not a census of the
   Iranian job market — no number here should be read as a market-size claim.
 - Current/Achievable Fit are explainable estimates over structured data,
@@ -208,11 +230,12 @@ offline end-to-end pipeline run.
 ## Ethical / data-source considerations
 
 No direct scraping of Jobinja/Jobvision. Discovery is designed around
-public indexed search (Anthropic Web Search) and permitted sources — see
+public indexed search (Tavily by default, optionally Anthropic Web
+Search) and permitted sources — see
 [`docs/data-sources.md`](docs/data-sources.md). No real job-posting text
 is committed to this repository; sample data is synthetic and clearly
 labeled. Secrets are never committed (`.env` is gitignored;
-`Settings.safe_repr()` never prints the raw API key).
+`Settings.safe_repr()` never prints a raw API key for either provider).
 
 ## Roadmap
 

@@ -28,9 +28,14 @@ task-specific instructions belong here.
 
 ## Engineering rules
 
-- **Minimize paid API usage.** Any new code path that calls the Anthropic
-  API must go through `src/utils/cost_guard.py`'s `BudgetGuard` first. No
-  uncontrolled loops that call a paid API.
+- **Minimize paid/metered API usage.** Any new code path that calls a live
+  discovery provider (Tavily, the default — or the optional Anthropic Web
+  Search / LLM extraction path) must go through
+  `src/utils/cost_guard.py`'s `BudgetGuard` first. No uncontrolled loops
+  that call a live provider. Live discovery defaults to the compact CORE
+  query set (`src/collection/queries.py:load_core_queries`); the full
+  EXPANDED taxonomy must never run automatically — only via explicit,
+  deliberate opt-in.
 - **Keep the offline/sample mode working at all times.** `DISCOVERY_MODE=
   fixture` (the default) must always be enough to run
   `scripts/run_sample_pipeline.py` and the Streamlit app with zero

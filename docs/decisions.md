@@ -84,6 +84,62 @@ run without external setup" completion criteria. SQLite 3.25+ supports
 the same window-function syntax, so the analytical SQL work is real, not
 simulated — see `docs/architecture.md`.
 
+## Tavily as the default live discovery provider
+
+**Decision:** `DISCOVERY_PROVIDER=tavily` is the default when
+`DISCOVERY_MODE=live`; the Anthropic Web Search provider remains
+implemented but becomes strictly optional (`DISCOVERY_PROVIDER=anthropic`).
+
+**Why:** The project owner decided not to purchase Anthropic API access.
+Tavily offers a purpose-built search API with a free-credit tier, real
+extracted snippets (rather than an opaque citation blob), and no
+dependency on an LLM provider at all — a better fit for "the core product
+must not require a paid LLM" than continuing to gate live discovery behind
+Anthropic. The existing `DiscoveryProvider` adapter interface (see below)
+made this a pure addition, not a rewrite: `TavilyDiscoveryProvider`
+implements the same `discover()` contract, and `src/collection/factory.py`
+is the only place that had to learn a new provider name.
+
+**Alternative considered:** Drop the Anthropic provider entirely. Rejected
+— it is a working, tested, documented adapter that costs nothing to keep
+available for a user who *does* have Anthropic access and wants to compare
+providers; "optional" is a stronger guarantee than "deleted."
+
+## CORE vs. EXPANDED query taxonomy
+
+**Decision:** The 38-query taxonomy is split into a `tier: core` subset
+(14 queries) and the full `expanded` set (38, superset of core).
+`load_core_queries()` is what any live run uses by default;
+`load_expanded_queries()` exists but nothing calls it automatically.
+
+**Why:** The product spec calls for comprehensive Persian+English
+vocabulary coverage (AI, GenAI, ML, Data Science/Analytics, BI, Python/
+Automation, Data Engineering, Marketing, Healthcare AI, Bioinformatics,
+Research) without turning "vocabulary coverage" into "run 38 live searches
+by default." Splitting the concern — documented, complete vocabulary vs. a
+deliberately curated cost-efficient default — lets both goals be true at
+once. CORE selection favors one query per major role variant most likely
+to surface distinct results, based on which terms are actually distinct
+enough to be worth a separate search versus safely combined with "OR"
+into a broader query.
+
+## Cross-query deduplication lives inside the discovery provider
+
+**Decision:** `TavilyDiscoveryProvider.discover()` (via the pure
+`merge_duplicate_jobs()` function) deduplicates same-URL results across
+the queries in a single `discover()` call, before returning
+`DiscoveredJob`s to the rest of the pipeline.
+
+**Why:** The same job routinely surfaces from multiple search terms (e.g.
+"AI Engineer" and "متخصص هوش مصنوعی" both finding the same posting). This
+is a different concern from the *cross-source* vacancy grouping in
+`src/analysis/dedup.py` (same role posted on two different sites, kept as
+reviewable groups with a confidence score) — cross-query dedup is a single
+provider's own bookkeeping about a single discovery pass and has no
+ambiguity to preserve: it's unambiguously the same URL, so it collapses to
+one job outright, merging `discovered_by_queries` provenance rather than
+picking one query's result and discarding the others' evidence.
+
 ## Provider adapter pattern for discovery
 
 **Decision:** One `DiscoveryProvider` interface, three implementations,

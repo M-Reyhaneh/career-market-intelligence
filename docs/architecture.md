@@ -20,14 +20,15 @@ That combination drove three structural decisions:
    testable at $0.
 
 2. **Provider/adapter isolation for discovery.** `src/collection` defines
-   one `DiscoveryProvider` interface with three implementations —
+   one `DiscoveryProvider` interface with four implementations —
    `FixtureDiscoveryProvider`, `MockDiscoveryProvider`,
-   `AnthropicWebSearchDiscoveryProvider` — selected by a single
-   `DISCOVERY_MODE` setting (`src/collection/factory.py`). The rest of the
-   pipeline (`src/pipeline.py`) never imports a specific provider. This is
-   what lets the entire product be built, tested, and demoed without an
-   Anthropic API key, and lets a future key flip one env var instead of
-   requiring code changes.
+   `TavilyDiscoveryProvider` (default live provider), and
+   `AnthropicWebSearchDiscoveryProvider` (optional) — selected by
+   `DISCOVERY_MODE` + `DISCOVERY_PROVIDER` (`src/collection/factory.py`).
+   The rest of the pipeline (`src/pipeline.py`) never imports a specific
+   provider. This is what lets the entire product be built, tested, and
+   demoed without any paid API key, and lets a Tavily (or Anthropic) key
+   flip one env var instead of requiring code changes.
 
 3. **Provenance and information-quality are first-class data, not an
    afterthought.** A `DiscoveredJob` records how/when/where it was found;
@@ -66,14 +67,17 @@ tests/               pytest suite (~100 tests)
 
 ```mermaid
 flowchart TD
-    A[Discovery queries<br/>data/config/queries.yaml] --> B{DiscoveryProvider}
+    A[Discovery queries<br/>CORE default, EXPANDED opt-in] --> B{DiscoveryProvider}
     B -->|fixture, $0| C[FixtureDiscoveryProvider]
     B -->|mock, $0| D[MockDiscoveryProvider]
-    B -->|live, budget-guarded| E[AnthropicWebSearchDiscoveryProvider]
-    C --> F[DiscoveredJob list]
+    B -->|live, default| E[TavilyDiscoveryProvider]
+    B -->|live, optional| E2[AnthropicWebSearchDiscoveryProvider]
+    C --> F[Cross-query dedup<br/>merge_duplicate_jobs]
     D --> F
     E --> F
-    F --> G[Normalization<br/>Persian/English text + skill aliases]
+    E2 --> F
+    F --> FJ[DiscoveredJob list]
+    FJ --> G[Normalization<br/>Persian/English text + skill aliases]
     G --> H[Deduplication<br/>vacancy_groups]
     G --> I[Extraction<br/>deterministic + optional LLM]
     I --> J[Job: requirements + completeness tier]
