@@ -45,13 +45,13 @@ src/
   config/          .env + YAML config loading (single source of truth for weights/taxonomies)
   models/          Pydantic domain models (Job, CandidateProfile, FitScore, ...)
   normalization/    Persian/English text + skill-alias normalization
-  collection/       Discovery provider interface + fixture/mock/live implementations
+  collection/       Discovery provider interface + fixture/mock/live implementations + real_sample.py (tracked real-market fixture loader)
   extraction/       Deterministic + optional LLM structured requirement extraction
   scoring/          Discovery Relevance, completeness/confidence, Career-family classification, Current Job Fit
   analysis/         Skill Gap, Skill Unlock, Near-Term Achievable Fit, Career Path Snapshot, dedup
   recommendations/  Apply-Now/Build-First classifier, Portfolio Gap Solver
   persistence/      SQLite dev repository + runnable analytical SQL
-  pipeline.py        Orchestrates the full flow end-to-end (used by scripts/ and the Streamlit app)
+  pipeline.py        Orchestrates the full flow end-to-end (used by scripts/ and the Streamlit app); run_real_sample_pipeline() replays the tracked real-market fixture through the identical scoring/analysis logic
   utils/            Budget guard / cost tracking
 
 app/                Streamlit UI (9 pages, see README)
@@ -123,3 +123,11 @@ sharing a single cached pipeline result (`app/common.py:load_pipeline_result`)
 so every page reads consistent, already-computed data instead of
 re-running scoring per click. See the README for the page list and what
 each answers.
+
+A sidebar "Data source" toggle (Sample/synthetic vs. Real market sample)
+lets every page switch between `run_pipeline(discovery_mode="fixture")`
+and `run_real_sample_pipeline()`. The choice is held in a process-wide
+`st.cache_resource` singleton (`app/common.py:_data_source_state`) rather
+than `st.session_state`: Streamlit's folder-based multipage navigation
+does a full browser navigation per sidebar click, which starts a fresh
+session and would otherwise drop the selection between pages.

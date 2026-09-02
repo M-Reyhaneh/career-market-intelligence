@@ -119,22 +119,53 @@ Every `DiscoveredJob` records `source`, `source_job_id` (when available),
   develop entirely offline against fixtures → live-validate again only
   when something meaningfully changed.**
 
-## Known limitation: sandboxed dev environment network policy
+## Real market sample fixture + pilot enrichment (2026-09-02)
 
-During this Tavily migration, `scripts/test_live_discovery.py` was fully
-implemented and validated **offline** (parser + cross-query-dedup unit
-tests against a hand-built fixture — `data/fixtures/tavily_search_response_sample.json`,
-`tests/test_tavily_provider_parser.py`), then run with a real
-`TAVILY_API_KEY`. The live call failed with a proxy-level `403` — this
-development sandbox's egress network policy does not currently allow
-outbound HTTPS to `api.tavily.com` (confirmed via the sandbox's proxy
-diagnostics, not a code or credentials issue). Per this environment's
-operating rules, a policy-denied host is reported, not retried or routed
-around.
+The first live validation succeeded (see PROJECT_STATUS.md — an
+environment with network access to `api.tavily.com` resolved the earlier
+sandboxed-dev-environment 403 policy denial noted below). A follow-up
+session then built the first **tracked, sanitized real-market fixture**:
 
-**To complete the first live validation:** run `python
-scripts/test_live_discovery.py` with `TAVILY_API_KEY` set from a machine/
-environment whose network policy allows `api.tavily.com` (e.g. locally, or
-a Claude Code on the web environment configured with broader network
-access). The code path itself needs no further changes to do this — only
+- `python scripts/test_live_discovery.py` re-run: the same 8-query
+  `first_live_test_query_ids` set → 39 unique jobs, 14-15 relevant
+  (Discovery Relevance ≥ 40).
+- 8 of those 39 jobs were selected as a diversity pilot (AI Specialist/
+  Engineer, ML Engineer, Data Scientist, Data Analyst, BI Developer; mixed
+  Jobinja/Jobvision) and enriched with **one batched Tavily `extract()`
+  call** (`extract_depth="basic"`, 8 URLs in a single request — Tavily
+  bills this in credit batches of ~5 URLs, so this pilot cost roughly
+  1-2 extract credits, comfortably inside this milestone's "≤10-20
+  additional credits" budget) to fetch each posting's full page text.
+- That full text was run through the (now Persian/English-vocabulary-
+  expanded — see `docs/data-quality.md`) deterministic extractor
+  (`src/extraction/pipeline.py:enrich_job`) to derive structured
+  `JobSkillRequirement` rows, seniority, work mode, experience/education,
+  and domain — **the raw extracted page text itself is never committed**
+  (see `data/fixtures/real_market_sample_20260902.json`'s `_comment` and
+  CLAUDE.md "No committed real job-posting text"); only the derived
+  structured fields plus short (≤220-char) evidence clips are tracked.
+- `src/collection/real_sample.py:load_real_sample_jobs()` reassembles this
+  into `Job` objects using the SAME `FixtureDiscoveryProvider` +
+  `enrich_job()` building blocks as the fixture/mock/live path, and
+  `src/pipeline.py:run_real_sample_pipeline()` runs the exact same
+  scoring/analysis pipeline as `run_pipeline()` — this is genuinely real
+  discovered-sample data, not a parallel demo path, and it costs **$0 /
+  zero live calls** on every subsequent run (see `tests/test_real_sample.py`).
+- The Streamlit app's sidebar "Data source" toggle
+  (`app/common.py:render_mode_banner`) switches between this real sample
+  and the fully-synthetic offline fixture, always labeled "real discovered
+  sample — NOT a market census" per `docs/data-quality.md`.
+
+## Known limitation: sandboxed dev environment network policy (resolved)
+
+During the Tavily migration, `scripts/test_live_discovery.py` was fully
+implemented and validated **offline** first (parser + cross-query-dedup
+unit tests against a hand-built fixture —
+`data/fixtures/tavily_search_response_sample.json`,
+`tests/test_tavily_provider_parser.py`). The very first attempt to run it
+live failed with a proxy-level `403` from a dev-sandbox environment whose
+egress policy didn't allow outbound HTTPS to `api.tavily.com`; a
+subsequent Claude Code on the web session, and this session, both ran from
+environments where that host was reachable, and both live calls succeeded
+on the first attempt — no code changes were needed to resolve this, only
 network egress access.

@@ -58,3 +58,60 @@ mirrored, or copied real postings. Company names are fabricated. This
 keeps the repository safe to publish while still exercising every part of
 the pipeline realistically. See `docs/data-sources.md` for the discovery
 approach intended for live use.
+
+## Real market sample fixture — real, but still a sample
+
+`data/fixtures/real_market_sample_20260902.json` is different: it's a
+sanitized, minimized derivative of one **real** live Tavily discovery pass
+plus a small real Tavily `extract()` enrichment pass (see
+`docs/data-sources.md`). Unlike the synthetic fixtures above, its 39 job
+rows are genuinely-discovered Jobinja/Jobvision postings — but the same
+"sample, not census" rule from above applies with extra force here: this
+is one 8-query pass captured on one day, not a representative or complete
+picture of either platform. The Streamlit app labels this view "Real
+discovered sample — NOT a market census" wherever it's shown, and all
+figures are phrased as "within the current real discovered sample."
+
+Two completeness populations exist in this one fixture:
+
+- **8 pilot-enriched jobs** (`full_requirements_available`/
+  `substantially_enriched`, real structured requirements from a real
+  Tavily `extract()` page fetch) — these get real Current Fit, Achievable
+  Fit, and count toward Skill Gap.
+- **31 discovery-only/partially-enriched jobs** (title + Tavily search
+  snippet only) — same as any other discovery-only job, these correctly
+  get **no** Current Fit score (see the completeness-tiers table above).
+
+No raw extracted page text is committed for the pilot jobs — only derived
+structured fields and short evidence clips (≤220 chars each); see
+CLAUDE.md "No committed real job-posting text" and `tests/test_real_sample.py`.
+
+## Required vs. preferred phrase vocabulary (Persian + English)
+
+`src/extraction/deterministic.py` recognizes requirement strength two
+ways, both evidence-based and both capped by the same "never invent a
+`required_level`" rule:
+
+- **Section headers** (`_SECTION_MARKERS`) — beyond the original bare
+  `Required:`/`نیازمندی‌های الزامی:`, also `Required Qualifications`,
+  `Required Skills`, bare `Requirements`, `key Requirements`,
+  `Preferred/Optional Skills`, `Nice to Have(s)`, `مهارت‌های الزامی`,
+  `مهارت‌های مورد نیاز`, `توانمندی‌های تخصصی`, `مهارت‌های امتیازی`,
+  `امتیاز محسوب می‌شود` — matched whether the label is followed by a colon
+  (`Required: Python`) or sits on its own line (`Required Skills\nPython`).
+  A set of neutral **boundary** markers (`Job Description`, `About the
+  Role`, `درباره شرکت`, `شرح موقعیت شغلی`, …) close a section without
+  themselves being a category, so a "key Requirements" block near the top
+  of a real full-page extraction can't silently swallow unrelated
+  marketing prose further down the page before the real bullet list.
+- **Line-level cues** (`_REQUIRED_CUES` / `_PREFERRED_CUES`) — checked per
+  line/sentence, and these win over the enclosing section's default when
+  they disagree: `الزامی`, `ضروری`, `تسلط به`, `تسلط کامل`, `آشنایی کامل`,
+  `must have`/`mandatory` read as required; `ترجیحاً`, `آشنایی با`,
+  `مزیت محسوب می‌شود`, `امتیاز محسوب می‌شود`, `nice to have`/`plus`/
+  `advantage`/`bonus` read as preferred. This also runs as a free-floating
+  pass over the whole text (lower confidence), so a posting with no clean
+  headers at all still yields real evidence-based rows instead of nothing.
+  Recognizing that Persian requirement-strength phrasing is heuristic, not
+  a perfect grammar — a mis-phrased or unusually-worded bullet can still
+  be missed or misclassified.

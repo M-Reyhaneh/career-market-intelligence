@@ -1,0 +1,1565 @@
+{
+  "_comment": "Sanitized, minimized derivative of one live Tavily discovery pass (8 CORE queries, jobinja.ir + jobvision.ir only) plus a small compliant Tavily extract() enrichment pass over 8 pilot jobs. Snippets are Tavily's own short search-result excerpts, truncated further here; no full copyrighted job-description text is stored — the pilot_enrichment block holds only DERIVED structured fields (skills/requirement type/short evidence clips <=220 chars, seniority, work mode, experience years, education, domain), never the raw extracted page text. See docs/data-quality.md and CLAUDE.md 'No committed real job-posting text'. NOT a market census — see docs/scoring.md 'Career Path Snapshot'.",
+  "captured_at": "2026-09-02T09:14:31Z",
+  "provider": "tavily",
+  "discovery_queries": [
+    "ai_specialist_fa",
+    "ai_kardan_fa",
+    "ai_engineer_en",
+    "data_scientist_en",
+    "data_analyst_fa",
+    "data_analyst_en",
+    "bi_analyst_fa",
+    "ml_engineer_en"
+  ],
+  "total_raw_results": 40,
+  "unique_jobs": 39,
+  "duplicates_removed": 1,
+  "pilot_job_ids": [
+    "tavily_0700b7d089f47555",
+    "tavily_097426df5d1d3e77",
+    "tavily_125bd2e5232f2ae5",
+    "tavily_7c58bedfcf88173f",
+    "tavily_a044a55e2820d36d",
+    "tavily_ae13f107e02c6434",
+    "tavily_b92bd705c61c12b0",
+    "tavily_f70c8020bee33758"
+  ],
+  "results": [
+    {
+      "id": "tavily_d725ffceaed531d5",
+      "source": "jobvision",
+      "source_job_id": null,
+      "source_url": "https://jobvision.ir/jobs/category/data-science",
+      "title": "استخدام متخصص هوش مصنوعی | استخدام هوش مصنوعی - شهریور 1405 | جاب‌ویژن",
+      "company": "",
+      "location": "",
+      "snippet": "در حقیقت هوش مصنوعی را می‌توان فرآیند شبیه‌سازی هوش انسان به‌وسیله ماشین دانست. به شکلی که در این فرآیند برنامه نویسی و استفاده از کامپیوتر، موردتوجه متخصصان و کارشناسان حوزه هوش مصنوعی قرار دارد. هوش مصنوعی می‌تواند به کارشناسان و متخصصان حوزه‌های مختلف علمی، درک بهتری از نحوه انجام فرآیندهای مختلف ارائه دهد. [...] مهندس هوش مصنوعی را می‌توان مسئول برنامه‌ریزی، توسعه و آموزش شبکه‌های پیچیده‌ای […]",
+      "query_id": "ai_specialist_fa",
+      "discovered_by_queries": [
+        "متخصص هوش مصنوعی",
+        "کارشناس هوش مصنوعی"
+      ],
+      "discovered_at": "2026-09-02T09:14:30.742660Z",
+      "activity_status": "unknown",
+      "capture_tavily_score": 0.71687365,
+      "capture_relevance_total": 38.25,
+      "capture_completeness": "discovery_only",
+      "is_pilot_enriched": false
+    },
+    {
+      "id": "tavily_0700b7d089f47555",
+      "source": "jobinja",
+      "source_job_id": null,
+      "source_url": "https://jobinja.ir/companies/partai/jobs/tp23/%D8%A7%D8%B3%D8%AA%D8%AE%D8%AF%D8%A7%D9%85-%D9%85%D8%AA%D8%AE%D8%B5%D8%B5-%D9%87%D9%88%D8%B4-%D9%85%D8%B5%D9%86%D9%88%D8%B9%DB%8C-%D9%BE%D8%B1%D8%AF%D8%A7%D8%B2%D8%B4-%D8%B2%D8%A8%D8%A7%D9%86-%D8%B7%D8%A8%DB%8C%D8%B9%DB%8C-%D8%AF%D8%B1-%D9%85%D8%B1%DA%A9%D8%B2-%D8%AA%D8%AD%D9%82%DB%8C%D9%82%D8%A7%D8%AA-%D9%87%D9%88%D8%B4-%D9%85%D8%B5%D9%86%D9%88%D8%B9%DB%8C-%D9%BE%D8%A7%D8%B1%D8%AA",
+      "title": "استخدام متخصص هوش مصنوعی (پردازش زبان طبیعی) - جابینجا",
+      "company": "",
+      "location": "",
+      "snippet": "ما در «مرکز تحقیقات هوش مصنوعی پارت» مشتاقیم تا جهت موقعیت شغلی «متخصص ارشد هوش مصنوعی»، در حوزه پردازش زبان طبیعی با همکاری باانگیزه، مسئولیت‌پذیر و",
+      "query_id": "ai_specialist_fa",
+      "discovered_by_queries": [
+        "متخصص هوش مصنوعی"
+      ],
+      "discovered_at": "2026-09-02T09:14:30.742660Z",
+      "activity_status": "unknown",
+      "capture_tavily_score": 0.5860734,
+      "capture_relevance_total": 59.75,
+      "capture_completeness": "discovery_only",
+      "is_pilot_enriched": true
+    },
+    {
+      "id": "tavily_2608f1405941fd6a",
+      "source": "jobvision",
+      "source_job_id": null,
+      "source_url": "https://jobvision.ir/jobs/category/data-science-in-all-cities-of-tehran",
+      "title": "استخدام متخصص هوش مصنوعی در تهران - شهریور 1405 | جاب‌ویژن",
+      "company": "",
+      "location": "",
+      "snippet": "برای مشاهده جدیدترین آگهی‌های استخدام متخصص هوش مصنوعی در تهران کلیک کنید.",
+      "query_id": "ai_specialist_fa",
+      "discovered_by_queries": [
+        "متخصص هوش مصنوعی"
+      ],
+      "discovered_at": "2026-09-02T09:14:30.742660Z",
+      "activity_status": "unknown",
+      "capture_tavily_score": 0.44391435,
+      "capture_relevance_total": 38.25,
+      "capture_completeness": "discovery_only",
+      "is_pilot_enriched": false
+    },
+    {
+      "id": "tavily_b59e0b2dcd42f6a7",
+      "source": "jobinja",
+      "source_job_id": null,
+      "source_url": "https://jobinja.ir/jobs?filters%5Bskills%5D%5B0%5D=%D9%87%D9%88%D8%B4+%D9%85%D8%B5%D9%86%D9%88%D8%B9%DB%8C+",
+      "title": "فرصت های شغلی با مهارت هوش مصنوعی | جابینجا",
+      "company": "",
+      "location": "",
+      "snippet": "کارفرما هستید؟ انتشار رایگان آگهی استخدام در ۲۵ استان و ۲۶ دسته‌بندی شغلی  ثبت آگهی استخدام\n\n### Jobinja | جابینجا | استخدام، آگهی استخدام، کاریابی، استخدامی جدید، بازار کار، نیازمندیها، ساخت رزومه رایگان، کار و استخدام دولتی، اشتغال، جستجوگر حرفه ای استخدام و شغل\n\nورود کارجو   ثبت‌نام کارجو\n\n ورود کارجو\n ثبت‌نام کارجو\n\n۱  \n\n جابینجا چطور به استخدام شدن من کمک می‌کند؟   مشاهده\n مشاهده […]",
+      "query_id": "ai_specialist_fa",
+      "discovered_by_queries": [
+        "متخصص هوش مصنوعی"
+      ],
+      "discovered_at": "2026-09-02T09:14:30.742660Z",
+      "activity_status": "unknown",
+      "capture_tavily_score": 0.1543763,
+      "capture_relevance_total": 22.0,
+      "capture_completeness": "discovery_only",
+      "is_pilot_enriched": false
+    },
+    {
+      "id": "tavily_528ca6584ff180e3",
+      "source": "jobinja",
+      "source_job_id": null,
+      "source_url": "https://jobinja.ir/jobs?filters%5Bkeywords%5D%5B0%5D=%D9%87%D9%88%D8%B4+%D9%85%D8%B5%D9%86%D9%88%D8%B9%DB%8C",
+      "title": "فرصت های شغلی هوش مصنوعی | جابینجا",
+      "company": "",
+      "location": "",
+      "snippet": "کارفرما هستید؟ انتشار رایگان آگهی استخدام در ۲۵ استان و ۲۶ دسته‌بندی شغلی  ثبت آگهی استخدام\n\n### Jobinja | جابینجا | استخدام، آگهی استخدام، کاریابی، استخدامی جدید، بازار کار، نیازمندیها، ساخت رزومه رایگان، کار و استخدام دولتی، اشتغال، جستجوگر حرفه ای استخدام و شغل\n\nورود کارجو   ثبت‌نام کارجو\n\n ورود کارجو\n ثبت‌نام کارجو\n\n۱  \n\n جابینجا چطور به استخدام شدن من کمک می‌کند؟   مشاهده\n مشاهده […]",
+      "query_id": "ai_specialist_fa",
+      "discovered_by_queries": [
+        "متخصص هوش مصنوعی"
+      ],
+      "discovered_at": "2026-09-02T09:14:30.742660Z",
+      "activity_status": "unknown",
+      "capture_tavily_score": 0.11555113,
+      "capture_relevance_total": 22.0,
+      "capture_completeness": "discovery_only",
+      "is_pilot_enriched": false
+    },
+    {
+      "id": "tavily_e43a8f9e55d1c307",
+      "source": "jobinja",
+      "source_job_id": null,
+      "source_url": "https://jobinja.ir/companies/tadbirpardaz/jobs/tUwB/%D8%A7%D8%B3%D8%AA%D8%AE%D8%AF%D8%A7%D9%85-%DA%A9%D8%A7%D8%B1%D8%B4%D9%86%D8%A7%D8%B3-%D9%87%D9%88%D8%B4-%D9%85%D8%B5%D9%86%D9%88%D8%B9%DB%8C-%D8%AF%D8%B1-%D8%AA%D8%AF%D8%A8%DB%8C%D8%B1-%D9%BE%D8%B1%D8%AF%D8%A7%D8%B2?amp=1",
+      "title": "استخدام کارشناس هوش مصنوعی در تدبیر پرداز | جابینجا",
+      "company": "",
+      "location": "",
+      "snippet": "آگهی‌های استخدامی\n\n# استخدام کارشناس هوش مصنوعی\n\nتدبیر پرداز | Tadbir Pardaz    \n تهران، تهران\n\n### شرح موقعیت شغلی\n\nشرکت دانش‌بنیان تدبیر پرداز با بیش از 25 سال سابقه، به عنوان اولین و برترین عرضه کننده سرویس‌های نرم افزاری به کارگزاری‌ها و نهادهای مالی بازار بورس و سرمایه، جهت تکمیل دپارتمان فنی خود اقدام به استخدام کارشناس هوش مصنوعی می‌نماید. اگر به محیطی صمیمی، پویا، همراه با امکان رشد و […]",
+      "query_id": "ai_kardan_fa",
+      "discovered_by_queries": [
+        "کارشناس هوش مصنوعی"
+      ],
+      "discovered_at": "2026-09-02T09:14:30.805499Z",
+      "activity_status": "unknown",
+      "capture_tavily_score": 0.6701125,
+      "capture_relevance_total": 46.38,
+      "capture_completeness": "partially_enriched",
+      "is_pilot_enriched": false
+    },
+    {
+      "id": "tavily_3161e172a2a92520",
+      "source": "jobinja",
+      "source_job_id": null,
+      "source_url": "https://jobinja.ir/1437483",
+      "title": "استخدام کارشناس هوش مصنوعی (AI) در هوشان کاوش برنا | جابینجا",
+      "company": "",
+      "location": "",
+      "snippet": "کامپیوتر، فناوری اطلاعات و اینترنت  ۱۱ تا ۵۰ نفر  bornakh.ir/\n\n فرصت‌های شغلی ۰\n\n# استخدام کارشناس هوش مصنوعی (AI)\n\nاین آگهی منقضی شده است\n\n #### دسته‌بندی شغلی\n\n  وب،‌ برنامه‌نویسی و نرم‌افزار\n #### موقعیت مکانی\n\n  تهران ، تهران\n #### نوع همکاری\n\n  تمام وقت\n #### حداقل سابقه کار\n\n  کمتر از سه سال\n #### حقوق\n\n  از ۲۴,۰۰۰,۰۰۰ تومان\n\n#### شرح موقعیت شغلی\n\nما به چند کارشناس پرانگیزه، خلاق و […]",
+      "query_id": "ai_kardan_fa",
+      "discovered_by_queries": [
+        "کارشناس هوش مصنوعی"
+      ],
+      "discovered_at": "2026-09-02T09:14:30.805499Z",
+      "activity_status": "unknown",
+      "capture_tavily_score": 0.6557114,
+      "capture_relevance_total": 30.0,
+      "capture_completeness": "partially_enriched",
+      "is_pilot_enriched": false
+    },
+    {
+      "id": "tavily_c5dc10bd5422b126",
+      "source": "jobinja",
+      "source_job_id": null,
+      "source_url": "https://jobinja.ir/companies/intelligent-yara/jobs/Rt8x/%D8%A7%D8%B3%D8%AA%D8%AE%D8%AF%D8%A7%D9%85-%DA%A9%D8%A7%D8%B1%D8%B4%D9%86%D8%A7%D8%B3-%D9%87%D9%88%D8%B4-%D9%85%D8%B5%D9%86%D9%88%D8%B9%DB%8C-%D8%AF%D8%B1-%DB%8C%D8%A7%D8%B1%D8%A7-%D8%B3%D9%BE%D9%87%D8%B1-%D9%87%D9%88%D8%B4%D9%85%D9%86%D8%AF",
+      "title": "استخدام کارشناس هوش مصنوعی در یارا سپهر هوشمند | جابینجا",
+      "company": "",
+      "location": "",
+      "snippet": "+ داده پروران مهدا | Dadeh Parvaran Mahda\n  + تهران، تهران\n  + قرارداد تمام‌وقت  (برای مشاهده حقوق وارد شوید)\n :fill(transparent):quality(100)/ \n\n  ## کارشناس هوش مصنوعی (AI Specialist) (۳۲ روز پیش)\n\n  + رهیاب باریار سانا | RAHYAB BARYAR SANA\n  + تهران، تهران\n  + قرارداد تمام‌وقت  (برای مشاهده حقوق وارد شوید)\n :fill(transparent):quality(100)/ \n\n  ## کارشناس هوش مصنوعی (۳۶ روز پیش) [...] + اکادمی […]",
+      "query_id": "ai_kardan_fa",
+      "discovered_by_queries": [
+        "کارشناس هوش مصنوعی"
+      ],
+      "discovered_at": "2026-09-02T09:14:30.805499Z",
+      "activity_status": "unknown",
+      "capture_tavily_score": 0.5409972,
+      "capture_relevance_total": 22.0,
+      "capture_completeness": "discovery_only",
+      "is_pilot_enriched": false
+    },
+    {
+      "id": "tavily_d542e38858350e46",
+      "source": "jobinja",
+      "source_job_id": null,
+      "source_url": "https://jobinja.ir/companies/arman-rayan-sharif-3/jobs/C7iw/%D8%A7%D8%B3%D8%AA%D8%AE%D8%AF%D8%A7%D9%85-%D9%85%D8%AF%DB%8C%D8%B1-%D9%85%D8%AD%D8%B5%D9%88%D9%84-%D9%87%D9%88%D8%B4-%D9%85%D8%B5%D9%86%D9%88%D8%B9%DB%8C-ai-product-manager-%D8%AF%D8%B1-%D8%A2%D8%B1%D9%85%D8%A7%D9%86-%D8%B1%D8%A7%DB%8C%D8%A7%D9%86-%D8%B4%D8%B1%DB%8C%D9%81",
+      "title": "استخدام مدیر محصول هوش مصنوعی (AI Product Manager) در آرمان رایان شریف | جابینجا",
+      "company": "",
+      "location": "",
+      "snippet": "هوش مصنوعی کارشناس مینا: مینا، یک تجربه جدیدی از هوشمندی را به مشتریان و کارکنان کسب‌وکارها در واحدهای بازاریابی، فروش، خدمات پس از فروش و منابع انسانی ارائه می‌دهد. این خدمات در قالب محصولات کنترل کیفیت هوشمند تماس تلفنی، چت بات متنی و صوتی مبتنی بر هوش مصنوعی مولد، ویس بات تلفنی و فیس بات (آواتار هوش مصنوعی) ارائه می‌شود. [...] ما آرمانی‌ها مصمم به خلق ارزش مبتنی بر محصولات فناورانه و راهبردی […]",
+      "query_id": "ai_kardan_fa",
+      "discovered_by_queries": [
+        "کارشناس هوش مصنوعی"
+      ],
+      "discovered_at": "2026-09-02T09:14:30.805499Z",
+      "activity_status": "unknown",
+      "capture_tavily_score": 0.5303587,
+      "capture_relevance_total": 26.0,
+      "capture_completeness": "discovery_only",
+      "is_pilot_enriched": false
+    },
+    {
+      "id": "tavily_7c58bedfcf88173f",
+      "source": "jobvision",
+      "source_job_id": null,
+      "source_url": "https://jobvision.ir/jobs/1477447/%D8%A7%D8%B3%D8%AA%D8%AE%D8%AF%D8%A7%D9%85-ai-engineer-speech--audio-ml",
+      "title": "استخدام AI Engineer (Speech & Audio ML) در ژرفاتک - جاب ویژن",
+      "company": "",
+      "location": "",
+      "snippet": "As a Mid-level AI Engineer, you will build, fine-tune, and optimize production-grade speech and audio ML systems. You will work hands-on with",
+      "query_id": "ai_engineer_en",
+      "discovered_by_queries": [
+        "AI Engineer"
+      ],
+      "discovered_at": "2026-09-02T09:14:30.865696Z",
+      "activity_status": "unknown",
+      "capture_tavily_score": 0.63125396,
+      "capture_relevance_total": 61.95,
+      "capture_completeness": "discovery_only",
+      "is_pilot_enriched": true
+    },
+    {
+      "id": "tavily_872e0293fd0f9f7a",
+      "source": "jobinja",
+      "source_job_id": null,
+      "source_url": "https://jobinja.ir/companies/farineh-fanavar/jobs/tmJR/%D8%A7%D8%B3%D8%AA%D8%AE%D8%AF%D8%A7%D9%85-ai-engineer-%D8%AF%D8%B1-%D9%81%D8%B1%DB%8C%D9%86%D9%87-%D9%81%D9%86%D8%A7%D9%88%D8%B1?amp=1",
+      "title": "استخدام AI Engineer در فرینه فناور | جابینجا",
+      "company": "",
+      "location": "",
+      "snippet": "استخدام برای فرصت شغلی AI Engineer در Farineh Fanavar, Bachelor's or Master's degree in Computer Engineering, Computer Science, Artificial Intelligence,",
+      "query_id": "ai_engineer_en",
+      "discovered_by_queries": [
+        "AI Engineer"
+      ],
+      "discovered_at": "2026-09-02T09:14:30.865696Z",
+      "activity_status": "unknown",
+      "capture_tavily_score": 0.5709301,
+      "capture_relevance_total": 38.25,
+      "capture_completeness": "discovery_only",
+      "is_pilot_enriched": false
+    },
+    {
+      "id": "tavily_a74b4498e724ba4b",
+      "source": "jobinja",
+      "source_job_id": null,
+      "source_url": "https://jobinja.ir/companies/tgju/jobs/t4wk/%D8%A7%D8%B3%D8%AA%D8%AE%D8%AF%D8%A7%D9%85-ai-specialist-ai-automation-engineer-%D8%AF%D8%B1-%D8%B4%D8%A8%DA%A9%D9%87-%D8%A7%D8%B7%D9%84%D8%A7%D8%B9-%D8%B1%D8%B3%D8%A7%D9%86%DB%8C-%D8%B7%D9%84%D8%A7-%D8%B3%DA%A9%D9%87-%D9%88-%D8%A7%D8%B1%D8%B2?amp=1",
+      "title": "استخدام AI Specialist & AI Automation Engineer - جابینجا",
+      "company": "",
+      "location": "",
+      "snippet": "Key Responsibilities · Design and develop custom AI agents for various business departments. · Build intelligent AI workflows and automation pipelines. · Design",
+      "query_id": "ai_engineer_en",
+      "discovered_by_queries": [
+        "AI Engineer"
+      ],
+      "discovered_at": "2026-09-02T09:14:30.865696Z",
+      "activity_status": "unknown",
+      "capture_tavily_score": 0.55998856,
+      "capture_relevance_total": 38.25,
+      "capture_completeness": "discovery_only",
+      "is_pilot_enriched": false
+    },
+    {
+      "id": "tavily_e1087525880c5c2a",
+      "source": "jobvision",
+      "source_job_id": null,
+      "source_url": "https://jobvision.ir/jobs/1463162/%D8%A7%D8%B3%D8%AA%D8%AE%D8%AF%D8%A7%D9%85-tech-lead-software-engineer",
+      "title": "استخدام Tech Lead (Software Engineer) در ونچر استودیوی آرگومان",
+      "company": "",
+      "location": "",
+      "snippet": "Design and build AI-powered systems using modern LLMs, agentic workflows, retrieval systems, automation pipelines, and orchestration frameworks.\n Evaluate emerging AI tools, frameworks, and platforms, identifying opportunities to improve product capabilities and engineering productivity.\n Establish best practices for integrating AI technologies into production systems.\n Help teams leverage […]",
+      "query_id": "ai_engineer_en",
+      "discovered_by_queries": [
+        "AI Engineer"
+      ],
+      "discovered_at": "2026-09-02T09:14:30.865696Z",
+      "activity_status": "unknown",
+      "capture_tavily_score": 0.40387306,
+      "capture_relevance_total": 38.0,
+      "capture_completeness": "partially_enriched",
+      "is_pilot_enriched": false
+    },
+    {
+      "id": "tavily_8b553a4ce2b26f06",
+      "source": "jobvision",
+      "source_job_id": null,
+      "source_url": "https://jobvision.ir/jobs/1475012/%D8%A7%D8%B3%D8%AA%D8%AE%D8%AF%D8%A7%D9%85-frontend-engineer-legal-ai-platform",
+      "title": "استخدام Frontend Engineer (Legal AI Platform) در داتیکا - جاب ویژن",
+      "company": "",
+      "location": "",
+      "snippet": "برای مشاهده آگهی استخدام Frontend Engineer (Legal AI Platform) در داتیکا کلیک کنید و رزومه خود را به صورت رایگان ارسال کنید.",
+      "query_id": "ai_engineer_en",
+      "discovered_by_queries": [
+        "AI Engineer"
+      ],
+      "discovered_at": "2026-09-02T09:14:30.865696Z",
+      "activity_status": "unknown",
+      "capture_tavily_score": 0.2953066,
+      "capture_relevance_total": 22.0,
+      "capture_completeness": "discovery_only",
+      "is_pilot_enriched": false
+    },
+    {
+      "id": "tavily_8a3b1bcb787d6720",
+      "source": "jobinja",
+      "source_job_id": null,
+      "source_url": "https://jobinja.ir/companies/koocafe/jobs/tr7A/%D8%A7%D8%B3%D8%AA%D8%AE%D8%AF%D8%A7%D9%85-senior-data-scientist-%D8%AF%D9%88%D8%B1%DA%A9%D8%A7%D8%B1%DB%8C-%D8%AF%D8%B1-%DA%A9%D9%88%DA%A9%D8%A7%D9%81%D9%87",
+      "title": "استخدام Senior Data Scientist (دورکاری) در کوکافه | جابینجا",
+      "company": "",
+      "location": "",
+      "snippet": "استخدام برای فرصت شغلی Senior Data Scientist (دورکاری) در KooCafe, Design, develop, and implement machine learning and statistical models to analyze complex",
+      "query_id": "data_scientist_en",
+      "discovered_by_queries": [
+        "Data Scientist"
+      ],
+      "discovered_at": "2026-09-02T09:14:30.927816Z",
+      "activity_status": "unknown",
+      "capture_tavily_score": 0.4646835,
+      "capture_relevance_total": 44.0,
+      "capture_completeness": "discovery_only",
+      "is_pilot_enriched": false
+    },
+    {
+      "id": "tavily_ae13f107e02c6434",
+      "source": "jobinja",
+      "source_job_id": null,
+      "source_url": "https://jobinja.ir/companies/snapp/jobs/CoIo/%D8%A7%D8%B3%D8%AA%D8%AE%D8%AF%D8%A7%D9%85-data-scientist-%D8%AF%D8%B1-%D8%A7%D8%B3%D9%86%D9%BE",
+      "title": "استخدام Data Scientist در اسنپ - Snapp - جابینجا",
+      "company": "",
+      "location": "",
+      "snippet": "استخدام برای فرصت شغلی Data Scientist در Snapp, Knowledge and experience in image processing and NLP is a plus. Advanced SQL knowledge and experience",
+      "query_id": "data_scientist_en",
+      "discovered_by_queries": [
+        "Data Scientist"
+      ],
+      "discovered_at": "2026-09-02T09:14:30.927816Z",
+      "activity_status": "unknown",
+      "capture_tavily_score": 0.46293488,
+      "capture_relevance_total": 48.0,
+      "capture_completeness": "discovery_only",
+      "is_pilot_enriched": true
+    },
+    {
+      "id": "tavily_a044a55e2820d36d",
+      "source": "jobvision",
+      "source_job_id": null,
+      "source_url": "https://jobvision.ir/jobs/1377995/%D8%A7%D8%B3%D8%AA%D8%AE%D8%AF%D8%A7%D9%85-senior-data-scientist",
+      "title": "استخدام Senior Data Scientist در ازکی - جاب ویژن",
+      "company": "",
+      "location": "",
+      "snippet": "Job Description · At least 4 years of experience in Data Science, Machine Learning, or related fields. · Proficiency in Python, with the ability to write clean,",
+      "query_id": "data_scientist_en",
+      "discovered_by_queries": [
+        "Data Scientist"
+      ],
+      "discovered_at": "2026-09-02T09:14:30.927816Z",
+      "activity_status": "unknown",
+      "capture_tavily_score": 0.39389837,
+      "capture_relevance_total": 49.75,
+      "capture_completeness": "discovery_only",
+      "is_pilot_enriched": true
+    },
+    {
+      "id": "tavily_7f943f5e7826c536",
+      "source": "jobinja",
+      "source_job_id": null,
+      "source_url": "https://jobinja.ir/companies/Zarrino/jobs/tmka/%D8%A7%D8%B3%D8%AA%D8%AE%D8%AF%D8%A7%D9%85-senior-data-scientist-%D8%AF%D8%B1-%D8%B2%D8%B1%DB%8C%D9%86%D9%88",
+      "title": "استخدام Senior Data Scientist در زرینو - جابینجا",
+      "company": "",
+      "location": "",
+      "snippet": "شرح موقعیت شغلی · Bachelor's or Master's degree in Computer Science, Engineering, Mathematics, Statistics, Economics, Physics, or a related quantitative",
+      "query_id": "data_scientist_en",
+      "discovered_by_queries": [
+        "Data Scientist"
+      ],
+      "discovered_at": "2026-09-02T09:14:30.927816Z",
+      "activity_status": "unknown",
+      "capture_tavily_score": 0.38428864,
+      "capture_relevance_total": 44.0,
+      "capture_completeness": "discovery_only",
+      "is_pilot_enriched": false
+    },
+    {
+      "id": "tavily_8edde937552c94e7",
+      "source": "jobinja",
+      "source_job_id": null,
+      "source_url": "https://jobinja.ir/companies/jabama-1/jobs/tvrY/%D8%A7%D8%B3%D8%AA%D8%AE%D8%AF%D8%A7%D9%85-senior-data-scientist-%D8%AF%D8%B1-%D8%AC%D8%A7%D8%A8%D8%A7%D9%85%D8%A7?amp=1",
+      "title": "استخدام Senior Data Scientist در جاباما - جابینجا",
+      "company": "",
+      "location": "",
+      "snippet": "شرح موقعیت شغلی · A Master's degree in Computer Science, AI, statistics, or another quantitative field · 3+ years applying data science and machine learning in",
+      "query_id": "data_scientist_en",
+      "discovered_by_queries": [
+        "Data Scientist"
+      ],
+      "discovered_at": "2026-09-02T09:14:30.927816Z",
+      "activity_status": "unknown",
+      "capture_tavily_score": 0.34554735,
+      "capture_relevance_total": 49.75,
+      "capture_completeness": "partially_enriched",
+      "is_pilot_enriched": false
+    },
+    {
+      "id": "tavily_43e939cae1884703",
+      "source": "jobvision",
+      "source_job_id": null,
+      "source_url": "https://jobvision.ir/career-guide/data-analyst-expert",
+      "title": "استخدام - سایت کاریابی با بیشترین فرصت استخدام (آذر 1404) | جاب‌ویژن",
+      "company": "",
+      "location": "",
+      "snippet": "در این بین، یکی از مهم‌ترین وظایف کاری شما به‌عنوان یک تحلیل گر داده، پاک‌سازی داده ها است. شما باید بتوانید داده‌های مفید برای حل مسئله را شناسایی کرده و سایر داده‌ها را کنار بگذارید. در غیراین‌صورت ممکن است به نتایج اشتباه رسیده و مجبور به تکرار مراحل کاری خود شوید. [...] پیش از معرفی این موقعیت شغلی، ابتدا به این پرسش که: «تحلیل داده چیست؟»، پاسخ می‌دهیم. به فرآیند پاک‌سازی، تحلیل، تفسیر و […]",
+      "query_id": "data_analyst_fa",
+      "discovered_by_queries": [
+        "تحلیلگر داده"
+      ],
+      "discovered_at": "2026-09-02T09:14:30.991057Z",
+      "activity_status": "unknown",
+      "capture_tavily_score": 0.71995544,
+      "capture_relevance_total": 26.0,
+      "capture_completeness": "discovery_only",
+      "is_pilot_enriched": false
+    },
+    {
+      "id": "tavily_294e70e79ab56e98",
+      "source": "jobvision",
+      "source_job_id": null,
+      "source_url": "https://jobvision.ir/jobs/keyword/%D8%AA%D8%AD%D9%84%DB%8C%D9%84%20%D8%AF%D8%A7%D8%AF%D9%87/category/business-development",
+      "title": "استخدام کارشناس تحلیل داده Data Analyst - شهریور 1405 | جاب‌ویژن",
+      "company": "",
+      "location": "",
+      "snippet": "تحلیلگرهای داده معمولاً وارد موقعیت‌های شغلی بالاتر مثل تحلیلگر ارشد داده، دانشمند داده، مدیر تحلیل داده، تحلیلگر کسب‌وکار و غیره می‌شوند. ارتقای موقعیت",
+      "query_id": "data_analyst_fa",
+      "discovered_by_queries": [
+        "تحلیلگر داده"
+      ],
+      "discovered_at": "2026-09-02T09:14:30.991057Z",
+      "activity_status": "unknown",
+      "capture_tavily_score": 0.6651719,
+      "capture_relevance_total": 38.25,
+      "capture_completeness": "discovery_only",
+      "is_pilot_enriched": false
+    },
+    {
+      "id": "tavily_125bd2e5232f2ae5",
+      "source": "jobinja",
+      "source_job_id": null,
+      "source_url": "https://jobinja.ir/companies/neshatrokh/jobs/tf5x/%D8%A7%D8%B3%D8%AA%D8%AE%D8%AF%D8%A7%D9%85-%D8%AA%D8%AD%D9%84%DB%8C%D9%84-%DA%AF%D8%B1-%D8%AF%D8%A7%D8%AF%D9%87-data-analyst-%D8%A7%D8%B5%D9%81%D9%87%D8%A7%D9%86-%D8%AD%D8%B6%D9%88%D8%B1%DB%8C-%D8%A7%D9%85%D8%B1%DB%8C%D9%87-%D8%B3%D8%B1%D8%A8%D8%A7%D8%B2%DB%8C-%D8%AF%D8%B1-%D9%86%D8%B4%D8%A7%D8%B7-%D8%B1%D8%AE",
+      "title": "استخدام تحلیل‌گر داده (Data Analyst-اصفهان-حضوری-امریه سربازی)",
+      "company": "",
+      "location": "",
+      "snippet": "تسلط کامل به SQL، طراحی دیتابیس و مدیریت بانک‌های اطلاعاتی. · تجربه در نرمال‌سازی، تغییر",
+      "query_id": "data_analyst_fa",
+      "discovered_by_queries": [
+        "تحلیلگر داده"
+      ],
+      "discovered_at": "2026-09-02T09:14:30.991057Z",
+      "activity_status": "unknown",
+      "capture_tavily_score": 0.572078,
+      "capture_relevance_total": 43.7,
+      "capture_completeness": "discovery_only",
+      "is_pilot_enriched": true
+    },
+    {
+      "id": "tavily_940edffd89678e8f",
+      "source": "jobinja",
+      "source_job_id": null,
+      "source_url": "https://jobinja.ir/jobs?filters%5Bskills%5D%5B0%5D=%D8%AA%D8%AD%D9%84%DB%8C%D9%84+%D8%AF%D8%A7%D8%AF%D9%87",
+      "title": "فرصت های شغلی با مهارت تحلیل داده - جابینجا",
+      "company": "",
+      "location": "",
+      "snippet": "کارشناس ارشد تحلیل داده (امروز) · کارشناس تحلیل داده (قزوین) (۳ روز پیش) · تحلیلگر داده (آقا-قم) (۱۳ روز پیش) · کارشناس سئو (SEO-",
+      "query_id": "data_analyst_fa",
+      "discovered_by_queries": [
+        "تحلیلگر داده"
+      ],
+      "discovered_at": "2026-09-02T09:14:30.991057Z",
+      "activity_status": "unknown",
+      "capture_tavily_score": 0.46847504,
+      "capture_relevance_total": 22.0,
+      "capture_completeness": "discovery_only",
+      "is_pilot_enriched": false
+    },
+    {
+      "id": "tavily_4ea97df9edf67955",
+      "source": "jobinja",
+      "source_job_id": null,
+      "source_url": "https://jobinja.ir/jobs?filters%5Bskills%5D%5B0%5D=Data+Analysis",
+      "title": "فرصت های شغلی با مهارت Data Analysis - جابینجا",
+      "company": "",
+      "location": "",
+      "snippet": "کارشناس کمپین های بازاریابی (امروز) · Senior UX Researcher (امروز) · Commercial Data Analyst (۳۷ روز پیش) · Business Data Analyst",
+      "query_id": "data_analyst_fa",
+      "discovered_by_queries": [
+        "تحلیلگر داده"
+      ],
+      "discovered_at": "2026-09-02T09:14:30.991057Z",
+      "activity_status": "unknown",
+      "capture_tavily_score": 0.3084094,
+      "capture_relevance_total": 22.0,
+      "capture_completeness": "discovery_only",
+      "is_pilot_enriched": false
+    },
+    {
+      "id": "tavily_d92bd76de5eb7e7e",
+      "source": "jobvision",
+      "source_job_id": null,
+      "source_url": "https://jobvision.ir/jobs/1433294/%D8%A7%D8%B3%D8%AA%D8%AE%D8%AF%D8%A7%D9%85-junior-data-analyst",
+      "title": "استخدام Junior Data Analyst در اسنپ شاپ - جاب ویژن",
+      "company": "",
+      "location": "",
+      "snippet": "In this role, you will contribute to developing analytical dashboards, supporting optimization and simulation initiatives, and delivering data-driven solutions",
+      "query_id": "data_analyst_en",
+      "discovered_by_queries": [
+        "Data Analyst"
+      ],
+      "discovered_at": "2026-09-02T09:14:31.054549Z",
+      "activity_status": "unknown",
+      "capture_tavily_score": 0.45246392,
+      "capture_relevance_total": 38.25,
+      "capture_completeness": "discovery_only",
+      "is_pilot_enriched": false
+    },
+    {
+      "id": "tavily_80d3443997486d90",
+      "source": "jobinja",
+      "source_job_id": null,
+      "source_url": "https://jobinja.ir/companies/digikala/jobs/tvji/%D8%A7%D8%B3%D8%AA%D8%AE%D8%AF%D8%A7%D9%85-ai-developer-data-analyst-%D8%AF%D8%B1-%D8%AF%DB%8C%D8%AC%DB%8C-%DA%A9%D8%A7%D9%84%D8%A7?amp=1",
+      "title": "استخدام AI Developer & Data Analyst در دیجی‌‌کالا - جابینجا",
+      "company": "",
+      "location": "",
+      "snippet": "استخدام برای فرصت شغلی AI Developer & Data Analyst در Digikala, Design, develop, and maintain AI agents that support analytical and operational use cases.",
+      "query_id": "data_analyst_en",
+      "discovered_by_queries": [
+        "Data Analyst"
+      ],
+      "discovered_at": "2026-09-02T09:14:31.054549Z",
+      "activity_status": "unknown",
+      "capture_tavily_score": 0.44811285,
+      "capture_relevance_total": 38.25,
+      "capture_completeness": "discovery_only",
+      "is_pilot_enriched": false
+    },
+    {
+      "id": "tavily_100ca0f932bbcdcb",
+      "source": "jobvision",
+      "source_job_id": null,
+      "source_url": "https://jobvision.ir/jobs/1479497/%D8%A7%D8%B3%D8%AA%D8%AE%D8%AF%D8%A7%D9%85-senior-data-analyst-wallgold",
+      "title": "استخدام Senior Data Analyst (WallGold) در گروه والکس - جاب ویژن",
+      "company": "",
+      "location": "",
+      "snippet": "You will work at the intersection of data, finance, and business operations to create the visibility and analytical capabilities required to",
+      "query_id": "data_analyst_en",
+      "discovered_by_queries": [
+        "Data Analyst"
+      ],
+      "discovered_at": "2026-09-02T09:14:31.054549Z",
+      "activity_status": "unknown",
+      "capture_tavily_score": 0.41435426,
+      "capture_relevance_total": 38.25,
+      "capture_completeness": "discovery_only",
+      "is_pilot_enriched": false
+    },
+    {
+      "id": "tavily_85594d63764651d3",
+      "source": "jobinja",
+      "source_job_id": null,
+      "source_url": "https://jobinja.ir/companies/sarmaye-gostar-hermes/jobs/AtEM/%D8%A7%D8%B3%D8%AA%D8%AE%D8%AF%D8%A7%D9%85-junior-financial-data-analyst-%D8%AF%D8%B1-%D9%87%D8%B1%D9%85%D8%B3-%DA%A9%D9%BE%DB%8C%D8%AA%D8%A7%D9%84?amp=1",
+      "title": "استخدام Junior Financial Data Analyst در هرمس کپیتال | جابینجا",
+      "company": "",
+      "location": "",
+      "snippet": "استخدام برای فرصت شغلی Junior Financial Data Analyst در Hermes Capital, Conduct thorough examinations of market dynamics, anticipating shifts that signal",
+      "query_id": "data_analyst_en",
+      "discovered_by_queries": [
+        "Data Analyst"
+      ],
+      "discovered_at": "2026-09-02T09:14:31.054549Z",
+      "activity_status": "unknown",
+      "capture_tavily_score": 0.4105205,
+      "capture_relevance_total": 38.25,
+      "capture_completeness": "discovery_only",
+      "is_pilot_enriched": false
+    },
+    {
+      "id": "tavily_4fe3e561516dbac6",
+      "source": "jobinja",
+      "source_job_id": null,
+      "source_url": "https://jobinja.ir/companies/snapp/jobs/Cxf8/%D8%A7%D8%B3%D8%AA%D8%AE%D8%AF%D8%A7%D9%85-senior-pricing-data-analyst-snappbox-%D8%AF%D8%B1-%D8%A7%D8%B3%D9%86%D9%BE?amp=1",
+      "title": "استخدام Senior Pricing Data Analyst - SnappBox در اسنپ | جابینجا",
+      "company": "",
+      "location": "",
+      "snippet": "استخدام برای فرصت شغلی Senior Pricing Data Analyst - SnappBox در Snapp, Plan and run pricing A/B tests to improve key KPIs Provide new detailed reports and",
+      "query_id": "data_analyst_en",
+      "discovered_by_queries": [
+        "Data Analyst"
+      ],
+      "discovered_at": "2026-09-02T09:14:31.054549Z",
+      "activity_status": "unknown",
+      "capture_tavily_score": 0.33561262,
+      "capture_relevance_total": 38.25,
+      "capture_completeness": "discovery_only",
+      "is_pilot_enriched": false
+    },
+    {
+      "id": "tavily_e934f5c4e0151e89",
+      "source": "jobvision",
+      "source_job_id": null,
+      "source_url": "https://jobvision.ir/jobs/keyword/%D9%87%D9%88%D8%B4%20%D8%AA%D8%AC%D8%A7%D8%B1%DB%8C/category/business-development",
+      "title": "آگهی استخدام کارشناس bi (هوش تجاری) - شهریور 1405 | جاب‌ویژن",
+      "company": "",
+      "location": "",
+      "snippet": "شرکت‌ها در حوزه‌های کاری مختلف، به استخدام bi یا تحلیلگر هوش تجاری (Business Intelligence) نیاز دارند. در ادامه، ضمن معرفی فرصت‌های استخدام کارشناس هوش تجاری،",
+      "query_id": "bi_analyst_fa",
+      "discovered_by_queries": [
+        "کارشناس هوش تجاری"
+      ],
+      "discovered_at": "2026-09-02T09:14:31.132975Z",
+      "activity_status": "unknown",
+      "capture_tavily_score": 0.6811549,
+      "capture_relevance_total": 38.25,
+      "capture_completeness": "discovery_only",
+      "is_pilot_enriched": false
+    },
+    {
+      "id": "tavily_be27848d0fe3593a",
+      "source": "jobvision",
+      "source_job_id": null,
+      "source_url": "https://jobvision.ir/jobs/1458279/%D8%A7%D8%B3%D8%AA%D8%AE%D8%AF%D8%A7%D9%85-%DA%A9%D8%A7%D8%B1%D8%B4%D9%86%D8%A7%D8%B3-%D9%87%D9%88%D8%B4-%D8%AA%D8%AC%D8%A7%D8%B1%DB%8C-bi",
+      "title": "استخدام کارشناس هوش تجاری (BI) در ایرانیکارت - جاب ویژن",
+      "company": "",
+      "location": "",
+      "snippet": "ایرانیکارت به‌منظور توسعه تیم داده و هوش مصنوعی خود، از افراد تحلیل‌گر، دقیق و علاقه‌مند به تحلیل داده برای موقعیت کارشناس هوش تجاری (BI) دعوت به همکاری",
+      "query_id": "bi_analyst_fa",
+      "discovered_by_queries": [
+        "کارشناس هوش تجاری"
+      ],
+      "discovered_at": "2026-09-02T09:14:31.132975Z",
+      "activity_status": "unknown",
+      "capture_tavily_score": 0.6685563,
+      "capture_relevance_total": 38.25,
+      "capture_completeness": "discovery_only",
+      "is_pilot_enriched": false
+    },
+    {
+      "id": "tavily_4af1ce18d0ecd7b2",
+      "source": "jobvision",
+      "source_job_id": null,
+      "source_url": "https://jobvision.ir/jobs/666029/%D8%A7%D8%B3%D8%AA%D8%AE%D8%AF%D8%A7%D9%85-%DA%A9%D8%A7%D8%B1%D8%B4%D9%86%D8%A7%D8%B3-%D9%87%D9%88%D8%B4-%D8%AA%D8%AC%D8%A7%D8%B1%DB%8C-bi",
+      "title": "استخدام کارشناس هوش تجاری (BI) در مدی تک سیس - جاب ویژن",
+      "company": "",
+      "location": "",
+      "snippet": "شرح شغل: نیازسنجی، شناسایی فرصت ها و نیازهای سازمان، طراحی و ساخت داشبورد داده مهارتهای عمومی مورد نیاز: روحیه کار تیمی نگرش مثبت به تغییر و یادگیری",
+      "query_id": "bi_analyst_fa",
+      "discovered_by_queries": [
+        "کارشناس هوش تجاری"
+      ],
+      "discovered_at": "2026-09-02T09:14:31.132975Z",
+      "activity_status": "unknown",
+      "capture_tavily_score": 0.63125396,
+      "capture_relevance_total": 38.25,
+      "capture_completeness": "discovery_only",
+      "is_pilot_enriched": false
+    },
+    {
+      "id": "tavily_0d9f6bdf8fe10983",
+      "source": "jobinja",
+      "source_job_id": null,
+      "source_url": "https://jobinja.ir/jobs?filters%5Bskills%5D%5B0%5D=%D9%87%D9%88%D8%B4+%D8%AA%D8%AC%D8%A7%D8%B1%DB%8C",
+      "title": "فرصت های شغلی با مهارت هوش تجاری - جابینجا",
+      "company": "",
+      "location": "",
+      "snippet": "استخدام کارشناس هوش تجاری (BI) در نیک آموز در تهران , استخدام کارشناس هوش تجاری (BI) در مهندسی فناوری اطلاعات پرتو بیتا در تهران , استخدام کارشناس هوش تجاری",
+      "query_id": "bi_analyst_fa",
+      "discovered_by_queries": [
+        "کارشناس هوش تجاری"
+      ],
+      "discovered_at": "2026-09-02T09:14:31.132975Z",
+      "activity_status": "unknown",
+      "capture_tavily_score": 0.6246834,
+      "capture_relevance_total": 38.25,
+      "capture_completeness": "discovery_only",
+      "is_pilot_enriched": false
+    },
+    {
+      "id": "tavily_f70c8020bee33758",
+      "source": "jobinja",
+      "source_job_id": null,
+      "source_url": "https://jobinja.ir/companies/pardazeshgaran-nik-andish/jobs/treO/%D8%A7%D8%B3%D8%AA%D8%AE%D8%AF%D8%A7%D9%85-%DA%A9%D8%A7%D8%B1%D8%B4%D9%86%D8%A7%D8%B3-%D9%87%D9%88%D8%B4-%D8%AA%D8%AC%D8%A7%D8%B1%DB%8C-bi-developer-%D8%AF%D8%B1-%D8%AA%D8%A7%D8%B1%D8%AA",
+      "title": "استخدام کارشناس هوش تجاری (BI Developer) در تارت - جابینجا",
+      "company": "",
+      "location": "",
+      "snippet": "توانمندی های تخصصی: توانایی و تجربه استخراج نیازمندی‌ها توانایی و تجربه تحلیل و تجمیع داده‌ها مسلط به بانک اطلاعاتی SQL Server و کوئری‌نویسی پیشرفته SQL",
+      "query_id": "bi_analyst_fa",
+      "discovered_by_queries": [
+        "کارشناس هوش تجاری"
+      ],
+      "discovered_at": "2026-09-02T09:14:31.132975Z",
+      "activity_status": "unknown",
+      "capture_tavily_score": 0.528899,
+      "capture_relevance_total": 43.7,
+      "capture_completeness": "discovery_only",
+      "is_pilot_enriched": true
+    },
+    {
+      "id": "tavily_b92bd705c61c12b0",
+      "source": "jobinja",
+      "source_job_id": null,
+      "source_url": "https://jobinja.ir/companies/telerooster/jobs/CEhA/%D8%A7%D8%B3%D8%AA%D8%AE%D8%AF%D8%A7%D9%85-machine-learning-engineer-%D8%AF%D9%88%D8%B1%DA%A9%D8%A7%D8%B1%DB%8C-%D8%AF%D8%B1-%D8%B1%D9%88%D9%85-%D9%88%DB%8C%D9%88",
+      "title": "استخدام Machine Learning Engineer (دورکاری) در روم ویو - جابینجا",
+      "company": "",
+      "location": "",
+      "snippet": "استخدام Machine Learning Engineer (دورکاری). نشان کردن حذف نشان. این آگهی منقضی شده است. دسته‌بندی شغلی. وب،‌ برنامه‌نویسی و نرم‌افزار. موقعیت مکانی. تهران",
+      "query_id": "ml_engineer_en",
+      "discovered_by_queries": [
+        "Machine Learning Engineer"
+      ],
+      "discovered_at": "2026-09-02T09:14:31.200038Z",
+      "activity_status": "unknown",
+      "capture_tavily_score": 0.6194488,
+      "capture_relevance_total": 61.95,
+      "capture_completeness": "discovery_only",
+      "is_pilot_enriched": true
+    },
+    {
+      "id": "tavily_097426df5d1d3e77",
+      "source": "jobvision",
+      "source_job_id": null,
+      "source_url": "https://jobvision.ir/jobs/376229/%D8%A7%D8%B3%D8%AA%D8%AE%D8%AF%D8%A7%D9%85-machine-learning-engineer",
+      "title": "استخدام Machine Learning Engineer در AI Techlife - جاب ویژن",
+      "company": "",
+      "location": "",
+      "snippet": "برای مشاهده آگهی استخدام Machine Learning Engineer در AI Techlife کلیک کنید و رزومه خود را به صورت رایگان ارسال کنید.",
+      "query_id": "ml_engineer_en",
+      "discovered_by_queries": [
+        "Machine Learning Engineer"
+      ],
+      "discovered_at": "2026-09-02T09:14:31.200038Z",
+      "activity_status": "unknown",
+      "capture_tavily_score": 0.5806618,
+      "capture_relevance_total": 61.95,
+      "capture_completeness": "discovery_only",
+      "is_pilot_enriched": true
+    },
+    {
+      "id": "tavily_b49158b644829952",
+      "source": "jobinja",
+      "source_job_id": null,
+      "source_url": "https://jobinja.ir/companies/telerooster/jobs/Ad7a/%D8%A7%D8%B3%D8%AA%D8%AE%D8%AF%D8%A7%D9%85-senior-machine-learning-engineer-%D8%AF%D9%88%D8%B1%DA%A9%D8%A7%D8%B1%DB%8C-%D8%AF%D8%B1-%D8%B1%D9%88%D9%85-%D9%88%DB%8C%D9%88",
+      "title": "استخدام Senior Machine Learning Engineer(دورکاری) در روم ویو ...",
+      "company": "",
+      "location": "",
+      "snippet": "Key Responsibilities: Develop and Optimize AI Models: Build, train, and fine-tune machine learning models that process large volumes of news data, summarize",
+      "query_id": "ml_engineer_en",
+      "discovered_by_queries": [
+        "Machine Learning Engineer"
+      ],
+      "discovered_at": "2026-09-02T09:14:31.200038Z",
+      "activity_status": "unknown",
+      "capture_tavily_score": 0.56258565,
+      "capture_relevance_total": 61.95,
+      "capture_completeness": "discovery_only",
+      "is_pilot_enriched": false
+    },
+    {
+      "id": "tavily_ebf50c65b133bb34",
+      "source": "jobinja",
+      "source_job_id": null,
+      "source_url": "https://jobinja.ir/companies/telerooster/jobs/Ah5e/%D8%A7%D8%B3%D8%AA%D8%AE%D8%AF%D8%A7%D9%85-senior-machine-learning-engineer-%D8%AF%D9%88%D8%B1%DA%A9%D8%A7%D8%B1%DB%8C-%D8%AF%D8%B1-%D8%B1%D9%88%D9%85-%D9%88%DB%8C%D9%88?amp=1",
+      "title": "استخدام Senior Machine Learning Engineer (دورکاری) در روم ویو ...",
+      "company": "",
+      "location": "",
+      "snippet": "Key Responsibilities: Develop and Optimize AI Models: Build, train, and fine-tune machine learning models that process large volumes of news data, summarize",
+      "query_id": "ml_engineer_en",
+      "discovered_by_queries": [
+        "Machine Learning Engineer"
+      ],
+      "discovered_at": "2026-09-02T09:14:31.200038Z",
+      "activity_status": "unknown",
+      "capture_tavily_score": 0.55998856,
+      "capture_relevance_total": 61.95,
+      "capture_completeness": "discovery_only",
+      "is_pilot_enriched": false
+    },
+    {
+      "id": "tavily_e5cf2299645a2c05",
+      "source": "jobinja",
+      "source_job_id": null,
+      "source_url": "https://jobinja.ir/companies/summitalent/jobs/taoO/%D8%A7%D8%B3%D8%AA%D8%AE%D8%AF%D8%A7%D9%85-machine-learning-engineer-%D8%A2%D9%82%D8%A7-%D8%AF%D9%88%D8%B1%DA%A9%D8%A7%D8%B1%DB%8C-%D8%AF%D8%B1-%D8%B5%D9%88%D9%85%DB%8C-%D8%AA%D8%A7%D9%84%D9%86%D8%AA",
+      "title": "استخدام Machine Learning Engineer(آقا-دورکاری) در صومی تالنت",
+      "company": "",
+      "location": "",
+      "snippet": "شرح موقعیت شغلی · Strong analytical and critical thinking skills · Experience in production-level AI or Machine Learning projects · Experience with cloud platforms",
+      "query_id": "ml_engineer_en",
+      "discovered_by_queries": [
+        "Machine Learning Engineer"
+      ],
+      "discovered_at": "2026-09-02T09:14:31.200038Z",
+      "activity_status": "unknown",
+      "capture_tavily_score": 0.5465209,
+      "capture_relevance_total": 61.95,
+      "capture_completeness": "discovery_only",
+      "is_pilot_enriched": false
+    }
+  ],
+  "pilot_enrichment": {
+    "tavily_0700b7d089f47555": {
+      "enrichment_method": "tavily_extract_basic",
+      "extracted_at": "2026-09-02T09:20:00Z",
+      "normalized_title": "استخدام متخصص هوش مصنوعی (پردازش زبان طبیعی) - جابینجا",
+      "seniority": "senior",
+      "employment_type": "",
+      "work_mode": "remote",
+      "domain": "ai engineering",
+      "experience_requirement_years": null,
+      "education_requirement": "کارشناسی",
+      "responsibilities_summary": "توسعه و شخصی‌سازی (Fine-tuning) مدل‌های زبانی برای سازگاری با زبان فارسی و دامین‌های تخصصی.\n طراحی و پیاده‌سازی پایپ‌لاین‌های RAG برای جستجو و بازیابی اطلاعات دقیق.\n تحلیل چالش‌های مدل‌ها (مثل توهم) و",
+      "requirements": [
+        {
+          "skill_id": "machine_learning",
+          "requirement_type": "required",
+          "required_level": null,
+          "is_hard_requirement": true,
+          "evidence_text": "تسلط عمیق بر مفاهیم یادگیری ماشین و Deep Learning",
+          "confidence": 0.75
+        },
+        {
+          "skill_id": "deep_learning",
+          "requirement_type": "required",
+          "required_level": null,
+          "is_hard_requirement": true,
+          "evidence_text": "تسلط عمیق بر مفاهیم یادگیری ماشین و Deep Learning",
+          "confidence": 0.75
+        },
+        {
+          "skill_id": "python",
+          "requirement_type": "required",
+          "required_level": null,
+          "is_hard_requirement": true,
+          "evidence_text": "مهارت عالی در برنامه‌نویسی Python و رعایت اصول Clean Code",
+          "confidence": 0.75
+        },
+        {
+          "skill_id": "pytorch",
+          "requirement_type": "required",
+          "required_level": null,
+          "is_hard_requirement": true,
+          "evidence_text": "تجربه حرفه‌ای کار با PyTorch یا TensorFlow",
+          "confidence": 0.75
+        },
+        {
+          "skill_id": "tensorflow",
+          "requirement_type": "required",
+          "required_level": null,
+          "is_hard_requirement": true,
+          "evidence_text": "تجربه حرفه‌ای کار با PyTorch یا TensorFlow",
+          "confidence": 0.75
+        },
+        {
+          "skill_id": "git",
+          "requirement_type": "required",
+          "required_level": null,
+          "is_hard_requirement": true,
+          "evidence_text": "آشنایی خوب با Git و محیط لینوکس",
+          "confidence": 0.75
+        },
+        {
+          "skill_id": "nlp",
+          "requirement_type": "required",
+          "required_level": null,
+          "is_hard_requirement": true,
+          "evidence_text": "Python پردازش زبان طبیعی  Git NoSQL",
+          "confidence": 0.75
+        },
+        {
+          "skill_id": "mlops",
+          "requirement_type": "preferred",
+          "required_level": null,
+          "is_hard_requirement": false,
+          "evidence_text": "آشنایی با مفاهیم MLOps و سرویس‌دهی مدل (Model Serving)",
+          "confidence": 0.85
+        }
+      ],
+      "completeness": "substantially_enriched",
+      "enrichment_sources": [
+        "tavily_extract_basic"
+      ]
+    },
+    "tavily_7c58bedfcf88173f": {
+      "enrichment_method": "tavily_extract_basic",
+      "extracted_at": "2026-09-02T09:20:00Z",
+      "normalized_title": "استخدام AI Engineer (Speech & Audio ML) در ژرفاتک - جاب ویژن",
+      "seniority": "senior",
+      "employment_type": "",
+      "work_mode": "hybrid",
+      "domain": "ai engineering",
+      "experience_requirement_years": null,
+      "education_requirement": "",
+      "responsibilities_summary": "",
+      "requirements": [
+        {
+          "skill_id": "python",
+          "requirement_type": "required",
+          "required_level": null,
+          "is_hard_requirement": true,
+          "evidence_text": "Python - Intermediate",
+          "confidence": 0.75
+        },
+        {
+          "skill_id": "docker",
+          "requirement_type": "required",
+          "required_level": null,
+          "is_hard_requirement": true,
+          "evidence_text": "Docker - Basic",
+          "confidence": 0.75
+        },
+        {
+          "skill_id": "pytorch",
+          "requirement_type": "preferred",
+          "required_level": null,
+          "is_hard_requirement": false,
+          "evidence_text": "Model Optimization: Familiarity with quantization (FP8/AutoAWQ), torch.compile, or inference-serving frameworks (vLLM, TensorRT-LLM, ctranslate2)",
+          "confidence": 0.75
+        },
+        {
+          "skill_id": "llm",
+          "requirement_type": "preferred",
+          "required_level": null,
+          "is_hard_requirement": false,
+          "evidence_text": "Model Optimization: Familiarity with quantization (FP8/AutoAWQ), torch.compile, or inference-serving frameworks (vLLM, TensorRT-LLM, ctranslate2)",
+          "confidence": 0.75
+        },
+        {
+          "skill_id": "prompt_engineering",
+          "requirement_type": "preferred",
+          "required_level": null,
+          "is_hard_requirement": false,
+          "evidence_text": "LLM & RAG: Experience with LLM inference, prompt engineering, or retrieval-augmented generation (RAG) using vector databases",
+          "confidence": 0.75
+        },
+        {
+          "skill_id": "rag",
+          "requirement_type": "preferred",
+          "required_level": null,
+          "is_hard_requirement": false,
+          "evidence_text": "LLM & RAG: Experience with LLM inference, prompt engineering, or retrieval-augmented generation (RAG) using vector databases",
+          "confidence": 0.75
+        },
+        {
+          "skill_id": "mlops",
+          "requirement_type": "preferred",
+          "required_level": null,
+          "is_hard_requirement": false,
+          "evidence_text": "MLOps: Exposure to MLflow, LangFuse, or similar tools for experiment tracking, dataset versioning, and observability",
+          "confidence": 0.75
+        },
+        {
+          "skill_id": "fastapi",
+          "requirement_type": "preferred",
+          "required_level": null,
+          "is_hard_requirement": false,
+          "evidence_text": "Modern Stack: PyTorch, Hugging Face, FastAPI, vLLM, and the latest open speech models  on modern GPU hardware",
+          "confidence": 0.75
+        },
+        {
+          "skill_id": "research",
+          "requirement_type": "preferred",
+          "required_level": null,
+          "is_hard_requirement": false,
+          "evidence_text": "Innovation Culture: Experiment with emerging tools and frameworks, and turn research into shipped product",
+          "confidence": 0.75
+        }
+      ],
+      "completeness": "substantially_enriched",
+      "enrichment_sources": [
+        "tavily_extract_basic"
+      ]
+    },
+    "tavily_ae13f107e02c6434": {
+      "enrichment_method": "tavily_extract_basic",
+      "extracted_at": "2026-09-02T09:20:00Z",
+      "normalized_title": "استخدام Data Scientist در اسنپ - Snapp - جابینجا",
+      "seniority": "senior",
+      "employment_type": "",
+      "work_mode": "unknown",
+      "domain": "data science",
+      "experience_requirement_years": 3.0,
+      "education_requirement": "کارشناسی",
+      "responsibilities_summary": "Create and develop predictive models using AI/ML technologies, installing/monitoring the production performance of models\n Partner with business and other teams to understand business and integrate ad",
+      "requirements": [
+        {
+          "skill_id": "machine_learning",
+          "requirement_type": "required",
+          "required_level": null,
+          "is_hard_requirement": true,
+          "evidence_text": "Excellent understanding of machine learning techniques and algorithms, such as k-NN, Naive Bayes, SVM, Decision Forests, etc",
+          "confidence": 0.75
+        },
+        {
+          "skill_id": "python",
+          "requirement_type": "required",
+          "required_level": null,
+          "is_hard_requirement": true,
+          "evidence_text": "Knowledge and experience of the Python Libraries: Pandas, NumPy, SciPy, StatsModels, scikit learn, Seaborn, and Matplotlib",
+          "confidence": 0.75
+        },
+        {
+          "skill_id": "scikit_learn",
+          "requirement_type": "required",
+          "required_level": null,
+          "is_hard_requirement": true,
+          "evidence_text": "Knowledge and experience of the Python Libraries: Pandas, NumPy, SciPy, StatsModels, scikit learn, Seaborn, and Matplotlib",
+          "confidence": 0.75
+        },
+        {
+          "skill_id": "numpy",
+          "requirement_type": "required",
+          "required_level": null,
+          "is_hard_requirement": true,
+          "evidence_text": "Knowledge and experience of the Python Libraries: Pandas, NumPy, SciPy, StatsModels, scikit learn, Seaborn, and Matplotlib",
+          "confidence": 0.75
+        },
+        {
+          "skill_id": "pandas",
+          "requirement_type": "required",
+          "required_level": null,
+          "is_hard_requirement": true,
+          "evidence_text": "Knowledge and experience of the Python Libraries: Pandas, NumPy, SciPy, StatsModels, scikit learn, Seaborn, and Matplotlib",
+          "confidence": 0.75
+        },
+        {
+          "skill_id": "pytorch",
+          "requirement_type": "required",
+          "required_level": null,
+          "is_hard_requirement": true,
+          "evidence_text": "Knowledge and experience of the deep learning and deep learning libraries such as tensorflow, keras, and pytorch",
+          "confidence": 0.75
+        },
+        {
+          "skill_id": "deep_learning",
+          "requirement_type": "required",
+          "required_level": null,
+          "is_hard_requirement": true,
+          "evidence_text": "Knowledge and experience of the deep learning and deep learning libraries such as tensorflow, keras, and pytorch",
+          "confidence": 0.75
+        },
+        {
+          "skill_id": "tensorflow",
+          "requirement_type": "required",
+          "required_level": null,
+          "is_hard_requirement": true,
+          "evidence_text": "Knowledge and experience of the deep learning and deep learning libraries such as tensorflow, keras, and pytorch",
+          "confidence": 0.75
+        },
+        {
+          "skill_id": "nlp",
+          "requirement_type": "preferred",
+          "required_level": null,
+          "is_hard_requirement": false,
+          "evidence_text": "Knowledge and experience in image processing and NLP is a plus",
+          "confidence": 0.85
+        },
+        {
+          "skill_id": "sql",
+          "requirement_type": "required",
+          "required_level": null,
+          "is_hard_requirement": true,
+          "evidence_text": "Advanced SQL knowledge and experience working with both relational and non-relational databases, query authoring as well as working familiarity with a variety of other databases and datasets",
+          "confidence": 0.75
+        }
+      ],
+      "completeness": "substantially_enriched",
+      "enrichment_sources": [
+        "tavily_extract_basic"
+      ]
+    },
+    "tavily_a044a55e2820d36d": {
+      "enrichment_method": "tavily_extract_basic",
+      "extracted_at": "2026-09-02T09:20:00Z",
+      "normalized_title": "استخدام Senior Data Scientist در ازکی - جاب ویژن",
+      "seniority": "senior",
+      "employment_type": "",
+      "work_mode": "unknown",
+      "domain": "data science",
+      "experience_requirement_years": 4.0,
+      "education_requirement": "",
+      "responsibilities_summary": "Collaborate closely with cross-functional teams (data, product, engineering, and business stakeholders) to design and deliver data science and AI projects.\n Build reliable end-to-end data science and ",
+      "requirements": [
+        {
+          "skill_id": "mysql",
+          "requirement_type": "required",
+          "required_level": null,
+          "is_hard_requirement": true,
+          "evidence_text": "MySql - Intermediate",
+          "confidence": 0.75
+        },
+        {
+          "skill_id": "python",
+          "requirement_type": "required",
+          "required_level": null,
+          "is_hard_requirement": true,
+          "evidence_text": "Python - Intermediate",
+          "confidence": 0.75
+        },
+        {
+          "skill_id": "git",
+          "requirement_type": "required",
+          "required_level": null,
+          "is_hard_requirement": true,
+          "evidence_text": "GIT - Intermediate",
+          "confidence": 0.75
+        },
+        {
+          "skill_id": "docker",
+          "requirement_type": "required",
+          "required_level": null,
+          "is_hard_requirement": true,
+          "evidence_text": "Docker - Intermediate",
+          "confidence": 0.75
+        },
+        {
+          "skill_id": "kubernetes",
+          "requirement_type": "required",
+          "required_level": null,
+          "is_hard_requirement": true,
+          "evidence_text": "Kubernetes - Intermediate",
+          "confidence": 0.75
+        },
+        {
+          "skill_id": "machine_learning",
+          "requirement_type": "required",
+          "required_level": null,
+          "is_hard_requirement": true,
+          "evidence_text": "At least 4 years of experience in Data Science, Machine Learning, or related fields",
+          "confidence": 0.75
+        },
+        {
+          "skill_id": "deep_learning",
+          "requirement_type": "required",
+          "required_level": null,
+          "is_hard_requirement": true,
+          "evidence_text": "Solid knowledge of Machine Learning and Deep Learning methods",
+          "confidence": 0.75
+        },
+        {
+          "skill_id": "llm",
+          "requirement_type": "required",
+          "required_level": null,
+          "is_hard_requirement": true,
+          "evidence_text": "Hands-on experience with LLM applications and agent orchestration tools such as LangGraph",
+          "confidence": 0.75
+        },
+        {
+          "skill_id": "airflow",
+          "requirement_type": "required",
+          "required_level": null,
+          "is_hard_requirement": true,
+          "evidence_text": "Experience deploying models at production scale using Git, Docker, Airflow, Kubernetes",
+          "confidence": 0.75
+        },
+        {
+          "skill_id": "sql",
+          "requirement_type": "required",
+          "required_level": null,
+          "is_hard_requirement": true,
+          "evidence_text": "Strong SQL skills and familiarity with databases such as MySQL and ClickHouse, along with analytics tools like Metabase and Trino",
+          "confidence": 0.75
+        },
+        {
+          "skill_id": "machine_learning",
+          "requirement_type": "preferred",
+          "required_level": null,
+          "is_hard_requirement": false,
+          "evidence_text": "Experience with real-time voice processing, including speech recognition, transcription, or audio feature extraction for ML applications",
+          "confidence": 0.75
+        },
+        {
+          "skill_id": "llm",
+          "requirement_type": "preferred",
+          "required_level": null,
+          "is_hard_requirement": false,
+          "evidence_text": "Familiarity with Vision-Language Models, including multimodal tasks such as image captioning, visual question answering, or integrating visual understanding into LLM applications",
+          "confidence": 0.75
+        }
+      ],
+      "completeness": "substantially_enriched",
+      "enrichment_sources": [
+        "tavily_extract_basic"
+      ]
+    },
+    "tavily_125bd2e5232f2ae5": {
+      "enrichment_method": "tavily_extract_basic",
+      "extracted_at": "2026-09-02T09:20:00Z",
+      "normalized_title": "استخدام تحلیل‌گر داده (Data Analyst-اصفهان-حضوری-امریه سربازی)",
+      "seniority": "senior",
+      "employment_type": "",
+      "work_mode": "unknown",
+      "domain": "data analytics",
+      "experience_requirement_years": 3.0,
+      "education_requirement": "کارشناسی",
+      "responsibilities_summary": "",
+      "requirements": [
+        {
+          "skill_id": "sql",
+          "requirement_type": "required",
+          "required_level": null,
+          "is_hard_requirement": true,
+          "evidence_text": "تسلط کامل به SQL، طراحی دیتابیس و مدیریت بانک‌های اطلاعاتی",
+          "confidence": 0.85
+        },
+        {
+          "skill_id": "power_bi",
+          "requirement_type": "required",
+          "required_level": null,
+          "is_hard_requirement": true,
+          "evidence_text": "تسلط به ابزارهای تحلیلی مانند Excel، Power BI، Power Query و سایر ابزارهای مشابه",
+          "confidence": 0.85
+        },
+        {
+          "skill_id": "excel",
+          "requirement_type": "required",
+          "required_level": null,
+          "is_hard_requirement": true,
+          "evidence_text": "تسلط به ابزارهای تحلیلی مانند Excel، Power BI، Power Query و سایر ابزارهای مشابه",
+          "confidence": 0.85
+        }
+      ],
+      "completeness": "substantially_enriched",
+      "enrichment_sources": [
+        "tavily_extract_basic"
+      ]
+    },
+    "tavily_f70c8020bee33758": {
+      "enrichment_method": "tavily_extract_basic",
+      "extracted_at": "2026-09-02T09:20:00Z",
+      "normalized_title": "استخدام کارشناس هوش تجاری (BI Developer) در تارت - جابینجا",
+      "seniority": "senior",
+      "employment_type": "",
+      "work_mode": "unknown",
+      "domain": "data analytics",
+      "experience_requirement_years": 3.0,
+      "education_requirement": "کارشناسی و کارشناسی ارشد ترجیحا مهندسی کامپیوتر، مهندسی فناوری اطلاعات و صنایع",
+      "responsibilities_summary": "",
+      "requirements": [
+        {
+          "skill_id": "sql",
+          "requirement_type": "required",
+          "required_level": null,
+          "is_hard_requirement": true,
+          "evidence_text": "مسلط به بانک اطلاعاتی SQL Server و کوئری‌نویسی پیشرفته SQL",
+          "confidence": 0.85
+        },
+        {
+          "skill_id": "dimensional_modeling",
+          "requirement_type": "required",
+          "required_level": null,
+          "is_hard_requirement": true,
+          "evidence_text": "آشنایی به مفاهیم انبار داده (Datawarehouse – Fact -Dimension )",
+          "confidence": 0.75
+        },
+        {
+          "skill_id": "etl",
+          "requirement_type": "required",
+          "required_level": null,
+          "is_hard_requirement": true,
+          "evidence_text": "آشنایی و تجربه کافی به ETL و توانایی استفاده از SSIS",
+          "confidence": 0.75
+        },
+        {
+          "skill_id": "dax",
+          "requirement_type": "required",
+          "required_level": null,
+          "is_hard_requirement": true,
+          "evidence_text": "آشنایی و تجربه کافی با SSAS و زبان DAX",
+          "confidence": 0.75
+        },
+        {
+          "skill_id": "power_bi",
+          "requirement_type": "preferred",
+          "required_level": null,
+          "is_hard_requirement": false,
+          "evidence_text": "آشنایی با SSRS و Power BI",
+          "confidence": 0.85
+        }
+      ],
+      "completeness": "substantially_enriched",
+      "enrichment_sources": [
+        "tavily_extract_basic"
+      ]
+    },
+    "tavily_b92bd705c61c12b0": {
+      "enrichment_method": "tavily_extract_basic",
+      "extracted_at": "2026-09-02T09:20:00Z",
+      "normalized_title": "استخدام Machine Learning Engineer (دورکاری) در روم ویو - جابینجا",
+      "seniority": "senior",
+      "employment_type": "",
+      "work_mode": "remote",
+      "domain": "machine learning eng",
+      "experience_requirement_years": 3.0,
+      "education_requirement": "کارشناسی",
+      "responsibilities_summary": "Propose and develop ML based solutions to solve the business’s current problems, give rise to new services for our clients, or to improve the previous operations  \nDeploy and maintain the created mode",
+      "requirements": [
+        {
+          "skill_id": "sql",
+          "requirement_type": "required",
+          "required_level": null,
+          "is_hard_requirement": true,
+          "evidence_text": "Bachelor’s or Master’s degree in computer science, statistics, machine learning or equivalentProficiency in SQL scripting",
+          "confidence": 0.75
+        },
+        {
+          "skill_id": "machine_learning",
+          "requirement_type": "required",
+          "required_level": null,
+          "is_hard_requirement": true,
+          "evidence_text": "Bachelor’s or Master’s degree in computer science, statistics, machine learning or equivalentProficiency in SQL scripting",
+          "confidence": 0.75
+        },
+        {
+          "skill_id": "statistics",
+          "requirement_type": "required",
+          "required_level": null,
+          "is_hard_requirement": true,
+          "evidence_text": "Bachelor’s or Master’s degree in computer science, statistics, machine learning or equivalentProficiency in SQL scripting",
+          "confidence": 0.75
+        },
+        {
+          "skill_id": "python",
+          "requirement_type": "required",
+          "required_level": null,
+          "is_hard_requirement": true,
+          "evidence_text": "Strong knowledge of Python and 5+ years of experience in using it",
+          "confidence": 0.75
+        },
+        {
+          "skill_id": "scikit_learn",
+          "requirement_type": "required",
+          "required_level": null,
+          "is_hard_requirement": true,
+          "evidence_text": "Knowledge of NumPy, pandas, scikit-learn and similar Python data science libraries",
+          "confidence": 0.75
+        },
+        {
+          "skill_id": "numpy",
+          "requirement_type": "required",
+          "required_level": null,
+          "is_hard_requirement": true,
+          "evidence_text": "Knowledge of NumPy, pandas, scikit-learn and similar Python data science libraries",
+          "confidence": 0.75
+        },
+        {
+          "skill_id": "pandas",
+          "requirement_type": "required",
+          "required_level": null,
+          "is_hard_requirement": true,
+          "evidence_text": "Knowledge of NumPy, pandas, scikit-learn and similar Python data science libraries",
+          "confidence": 0.75
+        },
+        {
+          "skill_id": "linear_algebra",
+          "requirement_type": "required",
+          "required_level": null,
+          "is_hard_requirement": true,
+          "evidence_text": "Knowledge of linear algebra and statistics",
+          "confidence": 0.75
+        },
+        {
+          "skill_id": "nlp",
+          "requirement_type": "required",
+          "required_level": null,
+          "is_hard_requirement": true,
+          "evidence_text": "Strong knowledge of Machine Learning techniques, especially NLP",
+          "confidence": 0.75
+        },
+        {
+          "skill_id": "deep_learning",
+          "requirement_type": "required",
+          "required_level": null,
+          "is_hard_requirement": true,
+          "evidence_text": "Machine learning یادگیری ماشین tensorflow Python Deep learning",
+          "confidence": 0.75
+        },
+        {
+          "skill_id": "tensorflow",
+          "requirement_type": "required",
+          "required_level": null,
+          "is_hard_requirement": true,
+          "evidence_text": "Machine learning یادگیری ماشین tensorflow Python Deep learning",
+          "confidence": 0.75
+        },
+        {
+          "skill_id": "airflow",
+          "requirement_type": "preferred",
+          "required_level": null,
+          "is_hard_requirement": false,
+          "evidence_text": "Experience working with Apache Airflow’s workflow management platform",
+          "confidence": 0.75
+        },
+        {
+          "skill_id": "machine_learning",
+          "requirement_type": "preferred",
+          "required_level": null,
+          "is_hard_requirement": false,
+          "evidence_text": "Experience working with MLflow’s machine learning life cycle platform",
+          "confidence": 0.75
+        },
+        {
+          "skill_id": "deep_learning",
+          "requirement_type": "preferred",
+          "required_level": null,
+          "is_hard_requirement": false,
+          "evidence_text": "Experience working with Deep Learning frameworks (TensorFlow, etc.)",
+          "confidence": 0.75
+        },
+        {
+          "skill_id": "tensorflow",
+          "requirement_type": "preferred",
+          "required_level": null,
+          "is_hard_requirement": false,
+          "evidence_text": "Experience working with Deep Learning frameworks (TensorFlow, etc.)",
+          "confidence": 0.75
+        }
+      ],
+      "completeness": "substantially_enriched",
+      "enrichment_sources": [
+        "tavily_extract_basic"
+      ]
+    },
+    "tavily_097426df5d1d3e77": {
+      "enrichment_method": "tavily_extract_basic",
+      "extracted_at": "2026-09-02T09:20:00Z",
+      "normalized_title": "استخدام Machine Learning Engineer در AI Techlife - جاب ویژن",
+      "seniority": "unspecified",
+      "employment_type": "",
+      "work_mode": "remote",
+      "domain": "machine learning eng",
+      "experience_requirement_years": 3.0,
+      "education_requirement": "",
+      "responsibilities_summary": "•    Design and build the next generation of ML architecture that will power large-scale data science projects  \n•    Manage and enhance the current ML platform that trains and deploys our AI models  ",
+      "requirements": [
+        {
+          "skill_id": "statistics",
+          "requirement_type": "required",
+          "required_level": null,
+          "is_hard_requirement": true,
+          "evidence_text": "Master Computer and IT or Electrical Engineering or Biomedical Engineering or Finance/Accounting or Math / Statistics or Economics or Biotechnology",
+          "confidence": 0.75
+        },
+        {
+          "skill_id": "mysql",
+          "requirement_type": "required",
+          "required_level": null,
+          "is_hard_requirement": true,
+          "evidence_text": "MySql - Advanced",
+          "confidence": 0.75
+        },
+        {
+          "skill_id": "python",
+          "requirement_type": "required",
+          "required_level": null,
+          "is_hard_requirement": true,
+          "evidence_text": "Python - Advanced",
+          "confidence": 0.75
+        },
+        {
+          "skill_id": "git",
+          "requirement_type": "required",
+          "required_level": null,
+          "is_hard_requirement": true,
+          "evidence_text": "GIT - Advanced",
+          "confidence": 0.75
+        },
+        {
+          "skill_id": "tensorflow",
+          "requirement_type": "required",
+          "required_level": null,
+          "is_hard_requirement": true,
+          "evidence_text": "Keras - Advanced",
+          "confidence": 0.75
+        },
+        {
+          "skill_id": "kubernetes",
+          "requirement_type": "required",
+          "required_level": null,
+          "is_hard_requirement": true,
+          "evidence_text": "Kubernetes - Advanced",
+          "confidence": 0.75
+        },
+        {
+          "skill_id": "machine_learning",
+          "requirement_type": "required",
+          "required_level": null,
+          "is_hard_requirement": true,
+          "evidence_text": "Background in AI, Machine Learning, and Data Science",
+          "confidence": 0.75
+        },
+        {
+          "skill_id": "etl",
+          "requirement_type": "required",
+          "required_level": null,
+          "is_hard_requirement": true,
+          "evidence_text": "3+ years of experience building ML and data pipeline architectures",
+          "confidence": 0.75
+        },
+        {
+          "skill_id": "pytorch",
+          "requirement_type": "required",
+          "required_level": null,
+          "is_hard_requirement": true,
+          "evidence_text": "Knowledge of Python, Scala, and frameworks such as TensorFlow, PyTorch, Keras, and scikit-learn",
+          "confidence": 0.75
+        },
+        {
+          "skill_id": "scikit_learn",
+          "requirement_type": "required",
+          "required_level": null,
+          "is_hard_requirement": true,
+          "evidence_text": "Knowledge of Python, Scala, and frameworks such as TensorFlow, PyTorch, Keras, and scikit-learn",
+          "confidence": 0.75
+        },
+        {
+          "skill_id": "sql",
+          "requirement_type": "required",
+          "required_level": null,
+          "is_hard_requirement": true,
+          "evidence_text": "Knowledge of SQL (e.g",
+          "confidence": 0.75
+        },
+        {
+          "skill_id": "postgresql",
+          "requirement_type": "required",
+          "required_level": null,
+          "is_hard_requirement": true,
+          "evidence_text": "Postgres, MySQL) and NoSQL databases (e.g",
+          "confidence": 0.75
+        },
+        {
+          "skill_id": "machine_learning",
+          "requirement_type": "preferred",
+          "required_level": null,
+          "is_hard_requirement": false,
+          "evidence_text": "Experience working with and building enterprise-scale ML and data platforms is a plus",
+          "confidence": 0.85
+        },
+        {
+          "skill_id": "english_communication",
+          "requirement_type": "required",
+          "required_level": null,
+          "is_hard_requirement": true,
+          "evidence_text": "Fluent in English (Conversation and Writing)",
+          "confidence": 0.75
+        }
+      ],
+      "completeness": "substantially_enriched",
+      "enrichment_sources": [
+        "tavily_extract_basic"
+      ]
+    }
+  }
+}

@@ -1,191 +1,219 @@
 # Project Status Checkpoint
 
-Last updated: First live Tavily discovery validation session (completes the
-milestone the prior session was blocked on by network policy).
+Last updated: Real Job Enrichment + Real Candidate Fit Pilot session.
 
 ## What has been completed
 
-**Base product** (prior session, offline portfolio-grade version): full
+**Base product** (earlier sessions, offline portfolio-grade version): full
 discovery → normalization → dedup → relevance → extraction → fit → skill
 gap → skill unlock → career snapshot → project recommendations →
-persistence pipeline, Streamlit app, docs, tests. See git history for
-details.
+persistence pipeline, Streamlit app, docs, tests.
 
-**This session — Tavily migration** (per user request: no Anthropic API
-key will be purchased; Tavily key provided):
+**Tavily migration + first live validation** (earlier sessions): Tavily is
+the default live discovery provider, no paid Anthropic key required; first
+live 8-query CORE validation succeeded (40 raw results, 39 unique jobs, 15
+relevant). See git history for details.
 
-- `TAVILY_API_KEY` set as the default live discovery credential.
-  `DISCOVERY_PROVIDER=tavily` is now the default when `DISCOVERY_MODE=
-  live`; `DISCOVERY_PROVIDER=anthropic` remains available but optional
-  and not required for anything in the core product.
-- `src/collection/tavily_provider.py` — `TavilyDiscoveryProvider` +
-  `parse_tavily_response()` (pure parser) + `build_tavily_search_params()`
-  + `merge_duplicate_jobs()` (cross-query dedup, same URL found by
-  multiple queries collapses to one `DiscoveredJob` with merged
-  `discovered_by_queries` provenance).
-- `DiscoveredJob.discovered_by_queries: list[str]` added to the model
-  (additive, default `[]`, does not break existing fixtures/tests).
-- `data/config/queries.yaml` rewritten: 38 queries total (Persian +
-  English) covering AI/Applied AI, GenAI/LLM, ML, Data Science, Data
-  Analytics, BI, Python/Automation, Data Engineering adjacency,
-  Marketing/Growth, Healthcare AI, Bioinformatics, Research. Split into
-  `tier: core` (14, the live default) and the full `expanded` set (38,
-  never runs automatically). `first_live_test_query_ids` updated to the
-  exact 8 queries specified for the first live milestone.
-- `src/collection/factory.py` — selects Tavily vs. Anthropic for
-  `DISCOVERY_MODE=live`; falls back cleanly to `FixtureDiscoveryProvider`
-  (with a printed notice, not a crash) if the selected provider's API key
-  is missing.
-- `src/pipeline.py` — live runs default to the CORE query set; fixture/
-  mock runs keep requesting the full taxonomy (harmless — fixture
-  matching is by query id against the fixture file, so this does not
-  change the offline sample pipeline's output at all).
-- `src/utils/cost_guard.py` — `record_web_search(provider=...)` now
-  reports search *count* for Tavily without fabricating a USD estimate
-  (only the Anthropic path carries a dollar figure); default
-  `MAX_WEB_SEARCH_USES` raised 3 → 15 (covers one full CORE pass).
-- `src/config/settings.py` — added `discovery_provider`, `tavily_api_key`,
-  `max_search_results`, `tavily_search_depth`, `has_tavily_key`; extended
-  `safe_repr()` to report Tavily key SET/NOT SET without ever printing it.
-- `scripts/test_live_discovery.py` — rewritten: Tavily-first, runs the
-  exact 8 queries, prints per-query stats (raw/jobinja/jobvision counts,
-  titles, URLs, relevance, completeness), aggregate stats (total queries,
-  raw results, unique jobs, duplicates removed, relevant jobs), and a
-  query-efficiency KEEP/MAYBE-REMOVE recommendation per query. Falls back
-  to the Anthropic path if `DISCOVERY_PROVIDER=anthropic`. Exits cleanly
-  (code 0) with clear instructions if no relevant key is set.
-- Offline test fixture + tests written and passing **before** any live
-  call: `data/fixtures/tavily_search_response_sample.json`,
-  `tests/test_tavily_provider_parser.py` (10 tests: parsing, unknown-
-  domain handling, missing title/url skip, deterministic stable ids,
-  cross-query dedup at the provider level, budget-guard integration, key-
-  missing error).
-- `tests/test_families.py` — added tests explicitly locking in that
-  career-family classification is evidence-based (title/snippet/skills)
-  and structurally cannot use "which query found this job" — the
-  classifier function has no such parameter.
-- Docs updated: `README.md`, `docs/data-sources.md` (new CORE/EXPANDED +
-  cross-query-dedup + known-limitation sections), `docs/decisions.md`
-  (3 new decision entries), `docs/architecture.md`, `CLAUDE.md`,
-  `.env.example`, `requirements.txt` (+`tavily-python`).
+**This session — Real Job Enrichment + Real Candidate Fit Pilot:**
+
+1. **Confirmed clean starting state.** Branch already contained the merged
+   Tavily-migration work; `python -m pytest -q` → 116/116 passing before
+   any change; working tree clean.
+2. **No sanitized real fixture existed yet** in the repo (`data/live_captures/`
+   is gitignored and empty in a fresh session, as expected). Re-ran the
+   already-validated 8-query CORE live Tavily test
+   (`python scripts/test_live_discovery.py`) — **8 Tavily searches**,
+   40 raw results, 39 unique jobs, 15 relevant (Discovery Relevance ≥ 40),
+   jobinja=25/jobvision=14 (unique split). Matches the prior milestone's
+   numbers almost exactly.
+3. **Selected an 8-job enrichment pilot** (within the 6-10 job scope),
+   favoring diversity: AI Specialist (NLP, PART AI Research Center,
+   Jobinja), AI Engineer — Speech & Audio ML (ZharfaTech, Jobvision), 2×
+   Machine Learning Engineer (RoomVu/Jobinja, AI Techlife/Jobvision), 2×
+   Data Scientist (Snapp/Jobinja, Azki/Jobvision), Data Analyst
+   (Neshatrokh, Jobinja), BI Developer (Tart, Jobinja).
+4. **Enrichment**: one batched Tavily `extract()` call (`extract_depth=
+   "basic"`, all 8 pilot URLs in a single request — Tavily bills this in
+   ~5-URL credit batches, so an estimated 1-2 extract credits total, well
+   inside the "≤10-20 additional credits" budget for this milestone; no
+   further live calls were made after that single batch). This is a
+   compliant Tavily API fetch, not scraping or anti-bot circumvention.
+5. **Deterministic extraction upgraded** (`src/extraction/deterministic.py`)
+   against real full-page text shapes observed in the pilot response:
+   - Section headers broadened beyond the original bare `Required:`/
+     `نیازمندی‌های الزامی:` — `Required Qualifications`, `Required Skills`,
+     bare `Requirements`, `key Requirements`, `Preferred/Optional Skills`,
+     `Nice to Have(s)`, `مهارت‌های الزامی`, `مهارت‌های مورد نیاز`,
+     `توانمندی‌های تخصصی`, `مهارت‌های امتیازی`, `امتیاز محسوب می‌شود` —
+     matched whether followed by a colon or sitting on its own line.
+   - **Neutral boundary markers** (`Job Description`, `About the Role`,
+     `درباره شرکت`, `شرح موقعیت شغلی`, …) stop a section from silently
+     swallowing marketing/company-blurb prose between a top-of-page
+     summary header and the real bullet list further down — a real,
+     observed failure mode before this fix (AI Techlife's posting leaked
+     "Computer Vision"/"time series" from a company tagline into
+     "required skills" until this was added).
+   - **Line-level requirement-strength cues**, Persian + English, checked
+     per line and overriding the enclosing section's default when they
+     disagree: `الزامی`/`ضروری`/`تسلط به`/`تسلط کامل`/`آشنایی کامل`/
+     `must have`/`mandatory` → required; `ترجیحاً`/`آشنایی با`/`مزیت
+     محسوب می‌شود`/`امتیاز محسوب می‌شود`/`nice to have`/`plus`/`advantage`/
+     `bonus` → preferred. Also runs as a free-floating pass so postings
+     with no clean headers at all still yield evidence-based rows.
+   - **Experience extraction**: Persian word-number ranges ("سه تا شش
+     سال" → 3.0, taking the lower/minimum bound) within a recognized
+     experience section only; "کمتر از X سال" (an upper bound) is
+     correctly left unset rather than invented as a minimum; a sanity
+     ceiling (<20 years) rejects a real observed extraction artifact where
+     a source page's "2-4 years" collapsed into literal "24 years" after
+     its en-dash didn't survive text extraction.
+   - `extract_education_requirement` now returns only the first line of
+     its matched segment (a real Jobinja structured field otherwise ran on
+     into unrelated "این آگهی منقضی شده است..." footer boilerplate).
+   - 10 new/expanded tests in `tests/test_extraction_deterministic.py`
+     (20 total, up from 10) covering all of the above with synthetic text
+     modeled on the real shapes — never real posting text in the repo.
+6. **Sanitized, tracked real fixture**:
+   `data/fixtures/real_market_sample_20260902.json` — all 39 discovered
+   jobs (title/company/source/URL/query provenance/discovered_at/
+   Tavily-score/relevance-at-capture/completeness-at-capture, snippets
+   truncated to ≤400 chars) plus a `pilot_enrichment` block for the 8
+   pilot jobs holding only **derived structured fields** (skills,
+   requirement type, required/preferred, ≤220-char evidence clips,
+   seniority, work mode, experience years, education, domain,
+   responsibilities summary ≤200 chars) — **no raw extracted page text is
+   committed anywhere**, per CLAUDE.md "No committed real job-posting
+   text." The full raw extract() response stayed in the gitignored
+   `data/live_captures/` only.
+7. **`src/collection/real_sample.py`** (`load_real_sample_jobs()`) reuses
+   `FixtureDiscoveryProvider` + `enrich_job()` — the exact same building
+   blocks as fixture/mock/live discovery — to reconstruct `Job` objects
+   from the tracked fixture, merging in the pilot's stored structured
+   enrichment where present.
+8. **`src/pipeline.py`**: refactored into `_assemble_pipeline_result()`
+   (everything downstream of "we have a `Job` list") shared by the
+   existing `run_pipeline()` and the new `run_real_sample_pipeline()` —
+   real-sample jobs run through the **identical** relevance/fit/achievable-
+   fit/skill-gap/apply-classification/project-recommendation logic as the
+   synthetic sample, never a parallel scoring path. $0 cost, zero live
+   calls, every run.
+9. **Streamlit app**: sidebar "Data source" toggle (Sample/synthetic vs.
+   Real market sample) on every page (`app/common.py:render_mode_banner`),
+   clearly labeled "Real discovered sample — NOT a market census." Held in
+   a process-wide `st.cache_resource` singleton rather than
+   `st.session_state`, because Streamlit's folder-based multipage
+   navigation does a full browser navigation per sidebar click (confirmed
+   via headless Playwright testing — `st.session_state` and even
+   `st.query_params` both reset on that navigation); a plain module-level
+   cached dict survives it. Verified with a real headless Playwright
+   session driving `streamlit run app/streamlit_app.py`: toggled to real
+   mode on the home page, navigated to My Best Matches / Job Detail /
+   Skill Gap / Project Recommendations / Data Quality About via sidebar
+   clicks — real-mode banner and real data stayed correctly selected on
+   every page, zero rendering errors; toggling back to Sample also
+   persisted correctly.
+10. **Tests**: 22 new tests total (138 passing, up from 116) —
+    `tests/test_extraction_deterministic.py` (+10), new
+    `tests/test_real_sample.py` (9: fixture loading, pilot vs. non-pilot
+    completeness gating, no-full-text-committed, no-invented-required-
+    level, $0/zero-live-call pipeline, fit-gating, shared-scoring-path,
+    sample-not-census framing), new `tests/test_app_common.py` (3: the
+    Sample/Real dispatch logic and the shared-singleton mechanism the
+    cross-page persistence depends on).
 
 ## What is currently working
 
-- `python scripts/run_sample_pipeline.py` — unaffected by the migration:
-  same 32 jobs discovered, same 11 with Current Fit, same top matches.
-  $0 cost, exits 0.
-- `streamlit run app/streamlit_app.py` — all 9 pages still render with no
-  errors (re-verified via headless run + Playwright after the migration).
-- `python scripts/test_live_discovery.py` with no key set — exits cleanly
-  (code 0) with Tavily-specific setup instructions.
-- **Tavily parser + cross-query dedup — fully validated offline** (10
-  passing tests against a hand-built fixture).
+- `python scripts/run_sample_pipeline.py` — unaffected: same 32 jobs, same
+  11 with Current Fit, $0 cost.
+- `streamlit run app/streamlit_app.py` — all 9 pages render with no errors
+  in both Sample and Real market sample modes (re-verified this session).
+- `python -m pytest -q` — **138 passed**, 0 failed.
+- Real market sample: **39 real discovered jobs, 8 real-enriched with
+  Current Fit / Achievable Fit / Skill Gap contribution**, $0 cost on
+  every subsequent run (no live calls needed again).
 
-## Tests that pass
+## Real pilot results (this session)
 
-```
-python -m pytest -q
-```
-**116 passed** (as of last run this session; was 104 before this
-session's 12 new tests). Covers everything from the base product plus:
-Tavily response parsing, Tavily search-param building (never requests
-generated answers or raw content, `search_depth="basic"`, configurable
-`max_results`), provider-level cross-query deduplication, budget-guard
-integration for Tavily, and evidence-based (not query-based) career-family
-classification.
+**Fit results** (career family / Current Fit / Achievable Fit / confidence
+/ main gaps / recommendation):
 
-## This session — first live Tavily validation (COMPLETE)
+| Job (company) | Career family | Current Fit | Achievable Fit | Confidence | Main gaps | Recommendation |
+|---|---|---|---|---|---|---|
+| AI Specialist – NLP (PART AI Research Center) | AI Engineering | 67.3 | 73-82 | medium | nlp | Apply + build concurrently |
+| AI Engineer – Speech & Audio ML (ZharfaTech) | AI Engineering | 83.5 | 85-88 | medium | none | Apply now |
+| Data Scientist (Snapp) | Data Science | 65.0 | 69-77 | medium | none | Apply + build concurrently |
+| Senior Data Scientist (Azki) | Data Science | 65.5 | 70-79 | medium | mysql, kubernetes, airflow | Apply + build concurrently |
+| Data Analyst (Neshatrokh) | Data / Analytics | 74.5 | 74-74 | medium | none | Apply now |
+| BI Developer (Tart) | Data / Analytics | 40.8 | 46-56 | medium | dimensional_modeling, etl, dax | Build quick proof first |
+| Machine Learning Engineer, remote (RoomVu) | Machine Learning | 69.7 | 72-78 | medium | nlp | Apply + build concurrently |
+| Machine Learning Engineer (AI Techlife) | Machine Learning | 59.2 | 64-74 | medium | mysql, kubernetes, etl | Apply + build concurrently |
 
-Ran from a Claude Code on the web environment whose network policy allows
-`api.tavily.com` (the prior dev-sandbox session was blocked by a 403 policy
-denial on that host — see git history for that session's notes). No code
-changes were needed; this session only executed the already-implemented
-milestone:
+**Top recurring skill gaps** (required-in-jobs / preferred-in-jobs, across
+this 8-job real pilot): `nlp` (2/1), `etl` (2/0), `kubernetes` (2/0),
+`mysql` (2/0), `airflow` (1/1), `dax` (1/0), `dimensional_modeling` (1/0),
+`english_communication` (1/0).
 
-- Connectivity to `api.tavily.com` confirmed (HTTP 200) before spending any
-  credits; the key was loaded from the environment into a gitignored
-  `.env` and never printed (`Settings.safe_repr()` reported
-  `tavily_api_key=SET` only).
-- `python -m pytest -q` run **before** the live call: 116/116 passed
-  (baseline confirmed clean).
-- `python scripts/test_live_discovery.py` run exactly once, exactly as
-  specified: the 8 queries in `first_live_test_query_ids`
-  (`ai_specialist_fa, ai_kardan_fa, ai_engineer_en, data_scientist_en,
-  data_analyst_fa, data_analyst_en, bi_analyst_fa, ml_engineer_en`),
-  `search_depth="basic"`, `max_results=5`, `jobinja.ir`/`jobvision.ir`
-  only, no generated answers, no raw content extraction, no EXPANDED
-  queries, no retries.
-- **Result: total_raw_results=40, unique_jobs=39, duplicates_removed=1,
-  relevant jobs (Discovery Relevance ≥ 40) = 15.** Source split (unique):
-  jobinja=25, jobvision=14. Completeness split (unique): discovery_only=33,
-  partially_enriched=6 (no fully_enriched — this script deliberately does
-  not run LLM extraction). Tavily searches consumed: 8 (1 per query, as
-  budgeted; `guard.web_searches_used == 8`); no USD cost estimate for
-  Tavily (free-tier credits, not a project-budget dollar figure — by
-  design per `src/utils/cost_guard.py`).
-- **Query efficiency analysis: all 8 queries → KEEP.** Every query
-  contributed at least 4 unique results with no MAYBE-REMOVE flags.
-  `Machine Learning Engineer` was the standout (5/5 unique, 0 overlap,
-  avg relevance 62.0 — the highest of all 8). Only 1 cross-query
-  duplicate across all 40 raw results, meaning the 8 queries are already
-  well-diversified rather than redundant with each other.
-  Observed noise pattern (not a CORE-set change, just a note for future
-  query tuning): a handful of low-relevance hits (score ~22) are Jobinja/
-  Jobvision *category or filtered-listing pages* (e.g. "فرصت‌های شغلی با
-  مهارت هوش مصنوعی") rather than individual job postings — expected given
-  `search_depth="basic"` with no page-content extraction to disambiguate.
-  **Recommendation: keep the current 8-query subset in CORE unchanged**;
-  no query should be dropped or rotated out based on this single run.
-- Sanitized live capture saved to
-  `data/live_captures/tavily_live_discovery_20260902T084816Z.json`
-  (gitignored, not committed — per `CLAUDE.md`, live captures require
-  human review/minimization before ever being promoted into
-  `data/fixtures/`; that promotion was intentionally **not** done
-  automatically this session).
-- `python -m pytest -q` re-run **after** the live call: 116/116 still
-  passed — zero regressions from exercising the live path.
+**Portfolio project recommendations** (from real recurring gaps, never one
+project per job):
+- **MLOps Model Deployment Pipeline** (CI/CD + containerized serving,
+  flagship) — targets the `kubernetes`/`mlops`-shaped gap recurring across
+  4 jobs in AI Engineering / Machine Learning.
+- **Analytics Engineering Pipeline** (Airflow + PostgreSQL + dbt-style
+  modeling, flagship) — targets the `etl`/`airflow`/`postgresql`-shaped
+  gap recurring across 4 jobs in Data Analytics / data-engineering-
+  adjacent roles.
+- **Power BI Star-Schema Sales/Ops Dashboard** (micro project) — targets
+  the `dax`/`dimensional_modeling` gap seen in the BI Developer role.
 
-## Unfinished items / what could NOT be completed this session
+## Unfinished items / known limitations
 
-- The saved live capture has not been hand-reviewed/minimized/promoted
-  into `data/fixtures/` — that step is explicitly human-gated by
-  `CLAUDE.md` ("No committed real job-posting text... reviewed and
-  minimized by a human before ever being promoted into
-  `data/fixtures/`") and was intentionally left for the repo owner.
-- No CORE query-set edits were made — this run's own efficiency analysis
-  recommended keeping all 8 tested queries as-is; the remaining 6
-  CORE-tier queries (outside `first_live_test_query_ids`) were not
-  exercised live this session (out of scope per the task).
-- Anthropic live validation still pending (unchanged from before;
-  deprioritized — Tavily is the default and no Anthropic key is
-  purchased).
-- No `.pbix` file (unchanged — documented design only).
-- No CI workflow configured (tests run manually via `pytest`).
+- The real fixture is a **single day's, single 8-query capture** — not
+  refreshed periodically, not a market census (repeatedly emphasized in
+  the UI and docs per CLAUDE.md).
+- Only 8 of the 39 discovered jobs are enriched; the other 31 remain
+  discovery-only/partially-enriched by design (no snippet-based fit
+  fabrication).
+- Persian requirement-strength phrase detection is heuristic, not a
+  grammar — an unusually-phrased bullet can still be missed or
+  misclassified (documented in `docs/data-quality.md`).
+- `responsibilities_summary` extraction still misses Persian headers with
+  no colon and no recognized keyword variant (e.g. "وظایف اصلی" without a
+  colon) — cosmetic only, not used in any score.
+- No `.pbix` file (unchanged — documented design only). No CI workflow
+  configured (tests run manually via `pytest`).
+- Anthropic live validation still not attempted (unchanged — deprioritized,
+  Tavily remains the default and no Anthropic key is purchased).
 
 ## Known bugs / blocker
 
-None. The prior session's blocker (`api.tavily.com` denied by dev-sandbox
-egress policy) does not apply to this environment — connectivity was
-confirmed and the live call succeeded on the first attempt.
+None.
+
+## Cost / credit usage this session
+
+- **Discovery**: 8 Tavily search calls (the validated CORE 8-query test),
+  same as the prior milestone — no new discovery queries were run.
+- **Enrichment**: 1 Tavily `extract()` call, batched across all 8 pilot
+  URLs in a single request (`extract_depth="basic"`) — Tavily's
+  documented credit model bills `extract` in ~5-URL batches, so this is
+  an estimated 1-2 credits total; no per-job separate calls were made.
+- **No paid Anthropic API used.**
+- Total this session: **8 discovery searches + 1 batched extract call** —
+  well inside the "≤10-20 additional credits" ceiling this milestone set
+  for enrichment.
 
 ## Git / branch state
 
-- Working branch this session: `claude/tavily-live-discovery-7xfqdk`,
-  branched from `main` (which already contained the full Tavily
-  integration from the prior session, unchanged by this session — no
-  redesign or reimplementation was done).
+- Working branch this session: `claude/optimistic-wozniak-pbbp50`.
 - Per this session's instructions, changes are committed and pushed only
-  to `claude/tavily-live-discovery-7xfqdk`, left ready for a pull request
-  into `main`. This branch was not merged or pushed to `main` directly.
+  to this branch, left ready for a pull request into `main`. Not merged or
+  pushed to `main` directly.
 
 ## Exact next task
 
-1. Repo owner reviews `data/live_captures/tavily_live_discovery_*.json`
-   (gitignored, local to whatever environment ran the live test) and, if
-   comfortable with the content, hand-minimizes a sanitized subset into
-   `data/fixtures/` to strengthen the parser test fixtures with real
-   response shapes.
-2. Open a PR from `claude/tavily-live-discovery-7xfqdk` into `main`.
-3. Optionally repeat this same 8-query live validation periodically (not
-   automatically) to sanity-check the CORE query set stays productive as
-   Jobinja/Jobvision listings change.
+1. Open a PR from `claude/optimistic-wozniak-pbbp50` into `main`.
+2. Optionally repeat the 8-query live validation + pilot enrichment
+   periodically (not automatically) to keep the tracked real-market
+   fixture reasonably current as Jobinja/Jobvision listings change.
+3. Consider widening the pilot enrichment pool (still within the small,
+   deliberate-opt-in budget this project's cost-guard design calls for)
+   once there's a concrete reason to.
