@@ -48,7 +48,7 @@ st.divider()
 st.subheader("Run summary")
 st.code(result.discovery_run.summary_line(), language=None)
 
-if result.discovery_run.mode != "live":
+if result.discovery_run.mode not in ("live", "real_sample_fixture"):
     st.warning(
         "**LIVE WEB SEARCH: NOT YET VALIDATED WITH REAL API RESPONSE.** "
         "This app is currently running entirely on offline sample/fixture data. "

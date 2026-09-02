@@ -136,26 +136,28 @@ Pages: **Market Overview** · **Job Explorer** · **My Best Matches** ·
 **Job Detail** · **Career Path Comparison** · **Skill Gap** · **Skill
 Unlock** · **Project Recommendations** · **Data Quality / About**.
 
+Every page has a sidebar **Data source** toggle — **Sample / synthetic
+data** (default, offline fixtures) or **Real market sample (Tavily)** (a
+tracked, sanitized real discovery + enrichment capture, still $0 cost and
+zero live calls to view). See [Real market sample results](#real-market-sample-results-2026-09-02).
+
 ## Live API status
 
 **Tavily is the default live discovery provider** (`DISCOVERY_PROVIDER=
 tavily`) and requires no paid Anthropic/LLM access — only a free-tier
 `TAVILY_API_KEY`. The adapter (`src/collection/tavily_provider.py`) is
-fully implemented and **validated offline**: its parser and cross-query
-deduplication are unit-tested against a hand-built fixture
-(`data/fixtures/tavily_search_response_sample.json`,
-`tests/test_tavily_provider_parser.py`).
+fully implemented and validated **both offline** (parser + cross-query
+dedup unit-tested against a hand-built fixture —
+`data/fixtures/tavily_search_response_sample.json`,
+`tests/test_tavily_provider_parser.py`) **and live**: the 8-query
+first-live-test set has been run successfully (40 raw results, 39 unique
+jobs, 15 relevant), and a follow-up session enriched 8 of those jobs with
+a real Tavily `extract()` call and built a tracked, sanitized real-market
+sample fixture — see [Real market sample results](#real-market-sample-results-2026-09-02)
+below and `docs/data-sources.md`.
 
-A real `TAVILY_API_KEY` was configured and a live run was attempted
-(`scripts/test_live_discovery.py`, the exact 8-query first-live-test set)
-in the sandboxed development environment used to build this — the call
-was blocked at the network layer (the dev sandbox's egress policy does
-not allow `api.tavily.com`, confirmed via the sandbox's own proxy
-diagnostics — not a code, credentials, or Tavily-account issue). See
-`docs/data-sources.md` "Known limitation" for detail.
-
-**To complete the live validation**, run the same command from an
-environment whose network policy allows `api.tavily.com` (e.g. locally):
+**To repeat the live validation** (not required — a sanitized capture is
+already tracked in `data/fixtures/real_market_sample_20260902.json`):
 
 ```bash
 # 1. Add your key
@@ -182,6 +184,32 @@ The optional Anthropic Web Search provider (`DISCOVERY_PROVIDER=
 anthropic`) remains implemented but likewise not yet live-validated —
 see `src/collection/anthropic_provider.py`.
 
+## Real market sample results (2026-09-02)
+
+A real, non-synthetic discovery + enrichment pilot — sanitized and tracked
+at `data/fixtures/real_market_sample_20260902.json` (see
+`docs/data-quality.md` for exactly what is/isn't stored). Toggle "Real
+market sample (Tavily)" in the Streamlit app's sidebar to explore it
+(**$0 cost, no live calls** — it replays this tracked capture).
+
+> **Real discovery pilot:** 39 unique jobs discovered (8 live Tavily
+> queries, Jobinja + Jobvision), 14 relevant (Discovery Relevance ≥ 40).
+> **Enriched enough for fit analysis:** 8 jobs (one real Tavily
+> `extract()` call). **Current high-fit jobs (≥70):** AI Engineer — Speech
+> & Audio ML at ZharfaTech (83.5, apply now), Data Analyst at Neshatrokh
+> (74.5, apply now). **Top recurring real skill gaps within this sample:**
+> `nlp`, `etl`, `kubernetes`, `mysql`. **Highest-value skill-unlock
+> candidate:** closing the `kubernetes`/MLOps-shaped gap, recurring across
+> 4 of the 8 enriched jobs. **Example portfolio recommendation:** an MLOps
+> Model Deployment Pipeline (CI/CD + containerized serving) — directly
+> targets that recurring gap rather than one bespoke project per job.
+
+All figures above are phrased as *within the current real discovered
+sample* — never a claim about the Iranian job market's actual size. See
+`PROJECT_STATUS.md` for the full per-job fit table, and
+`docs/data-sources.md` for exactly how this pilot was captured (query set,
+selection criteria, Tavily credit usage).
+
 ## Cost-aware design
 
 - Total project budget target: **~$3**.
@@ -200,25 +228,30 @@ see `src/collection/anthropic_provider.py`.
 python -m pytest -q
 ```
 
-~115 tests covering: Persian/ZWNJ/alias normalization, skill-taxonomy
+~138 tests covering: Persian/ZWNJ/alias normalization, skill-taxonomy
 matching, career-family classification (including that it is
 evidence-based, never query-based), Discovery Relevance components,
 data-completeness gating, Current Job Fit (incl. hard requirements, never
-inventing a required level), Skill Gap aggregation, Skill Unlock
-simulation, Near-Term Achievable Fit assumptions/blockers, cross-source
-deduplication, cross-query deduplication (Tavily), Portfolio Gap Solver
-bundle logic, Apply-Now/Build-First classification, fixture parsing
-(deterministic extraction + Tavily response shape + Anthropic response
-shape + LLM extraction response shape), the budget guard, SQLite
-persistence (including a live `RANK() OVER (...)` window-function query),
-and a full offline end-to-end pipeline run.
+inventing a required level), Persian/English required-vs-preferred phrase
+detection (including line-level cues overriding a section's default, and
+real-full-page-extraction edge cases — bare headers, marketing-prose
+boundaries, dash-collapsed experience ranges), Skill Gap aggregation,
+Skill Unlock simulation, Near-Term Achievable Fit assumptions/blockers,
+cross-source deduplication, cross-query deduplication (Tavily), Portfolio
+Gap Solver bundle logic, Apply-Now/Build-First classification, fixture
+parsing (deterministic extraction + Tavily response shape + Anthropic
+response shape + LLM extraction response shape), the real-market-sample
+fixture (completeness gating, no committed full posting text, $0/zero-
+live-call replay), the Streamlit Sample/Real dispatch logic, the budget
+guard, SQLite persistence (including a live `RANK() OVER (...)`
+window-function query), and a full offline end-to-end pipeline run.
 
 ## Limitations
 
 - Sample-mode data is synthetic — see [`docs/data-quality.md`](docs/data-quality.md).
-- Live discovery is implemented and offline-validated, but the first real
-  live call has not yet completed end-to-end (blocked by the dev sandbox's
-  network policy, not a code issue) — see [Live API status](#live-api-status).
+- The real market sample (`data/fixtures/real_market_sample_20260902.json`)
+  is real but small: one day's, one 8-query capture, 8 of 39 jobs enriched
+  — see [Real market sample results](#real-market-sample-results-2026-09-02).
 - Discovery, even live, is a sample of a search index, not a census of the
   Iranian job market — no number here should be read as a market-size claim.
 - Current/Achievable Fit are explainable estimates over structured data,
