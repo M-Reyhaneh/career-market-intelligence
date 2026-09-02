@@ -44,3 +44,38 @@ def test_job_can_have_multiple_families():
     )
     ids = {f.family_id for f in families}
     assert len(ids) >= 2
+
+
+def test_classification_is_evidence_based_not_query_based():
+    """classify_job_career_families() has no `discovery_query` parameter at
+    all — it is structurally impossible for it to use "which query found
+    this job" as evidence. This locks in the product requirement that a
+    job found via a "Python Developer" search but whose own title/snippet
+    describe an LLM/RAG role classifies as generative_ai (from its own
+    content), never as python_automation just because that's what was
+    searched for.
+    """
+    job_title = "Python Developer"  # the search term that found this job
+    job_snippet = "Python Developer to build RAG pipelines, integrate LLM APIs, and design prompt engineering workflows."
+    families = classify_job_career_families("j8", job_title, f"{job_title} {job_snippet}")
+    ids = {f.family_id for f in families}
+    assert "generative_ai" in ids
+
+
+def test_ai_specialist_query_can_still_attach_generative_ai_from_content():
+    """Mirrors the product spec's second example: a job discovered via an
+    "AI Specialist" search whose snippet describes LLM/RAG work must still
+    pick up generative_ai as an attached family from that evidence — the
+    classifier has no `discovery_query` input at all, so this comes purely
+    from title+snippet, never from "which search term found it".
+    (Whether generic ai_engineering or generative_ai wins as *primary* is
+    a separate title-vs-skill-weight tuning question, out of scope here —
+    see docs/scoring.md.)
+    """
+    families = classify_job_career_families(
+        "j9",
+        "AI Specialist",
+        "AI Specialist - design and ship LLM-powered features, retrieval-augmented generation (RAG), prompt engineering.",
+    )
+    ids = {f.family_id for f in families}
+    assert "generative_ai" in ids

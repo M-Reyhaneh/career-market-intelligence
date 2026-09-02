@@ -1,0 +1,54 @@
+{
+  "_comment": "Hand-built fixture approximating Tavily's documented Search API response shape ({query, answer, results: [{title, url, content, score, raw_content}], response_time}). NOT a captured real response until the first live run in this session confirms the shape. Used to unit-test src/collection/tavily_provider.parse_tavily_response() and cross-query dedup offline, before any live Tavily call is made. Company/content text is fabricated/synthetic, not real postings.",
+  "responses": {
+    "ai_specialist_fa": {
+      "query": "متخصص هوش مصنوعی",
+      "answer": null,
+      "results": [
+        {
+          "title": "استخدام متخصص هوش مصنوعی - شرکت داده‌پردازان",
+          "url": "https://jobinja.ir/companies/dadeh-pardazan/jobs/20011",
+          "content": "به دنبال متخصص هوش مصنوعی با تسلط بر یادگیری عمیق و Python هستیم. آشنایی با PyTorch و SQL مزیت محسوب می‌شود.",
+          "score": 0.91,
+          "raw_content": null
+        },
+        {
+          "title": "AI Specialist - FinTech Co",
+          "url": "https://jobvision.ir/jobs/view/70099",
+          "content": "AI Specialist needed with strong Python and machine learning background. SQL and Docker familiarity a plus.",
+          "score": 0.85,
+          "raw_content": null
+        }
+      ],
+      "response_time": 1.12
+    },
+    "ai_engineer_en": {
+      "query": "AI Engineer",
+      "answer": null,
+      "results": [
+        {
+          "title": "AI Specialist - FinTech Co",
+          "url": "https://jobvision.ir/jobs/view/70099",
+          "content": "AI Specialist needed with strong Python and machine learning background. SQL and Docker familiarity a plus.",
+          "score": 0.80,
+          "raw_content": null
+        },
+        {
+          "title": "AI Engineer - CloudCo",
+          "url": "https://jobinja.ir/companies/cloudco/jobs/20099",
+          "content": "AI Engineer role requiring Docker, FastAPI, and deep learning expertise. Python required.",
+          "score": 0.88,
+          "raw_content": null
+        },
+        {
+          "title": "Generic News Article about AI",
+          "url": "https://example-news.com/article/ai-trends",
+          "content": "This is a news article about AI trends, not a job posting.",
+          "score": 0.40,
+          "raw_content": null
+        }
+      ],
+      "response_time": 0.98
+    }
+  }
+}
