@@ -1,6 +1,7 @@
 # Project Status Checkpoint
 
-Last updated: Tavily live-discovery migration session.
+Last updated: First live Tavily discovery validation session (completes the
+milestone the prior session was blocked on by network policy).
 
 ## What has been completed
 
@@ -93,85 +94,98 @@ generated answers or raw content, `search_depth="basic"`, configurable
 integration for Tavily, and evidence-based (not query-based) career-family
 classification.
 
+## This session — first live Tavily validation (COMPLETE)
+
+Ran from a Claude Code on the web environment whose network policy allows
+`api.tavily.com` (the prior dev-sandbox session was blocked by a 403 policy
+denial on that host — see git history for that session's notes). No code
+changes were needed; this session only executed the already-implemented
+milestone:
+
+- Connectivity to `api.tavily.com` confirmed (HTTP 200) before spending any
+  credits; the key was loaded from the environment into a gitignored
+  `.env` and never printed (`Settings.safe_repr()` reported
+  `tavily_api_key=SET` only).
+- `python -m pytest -q` run **before** the live call: 116/116 passed
+  (baseline confirmed clean).
+- `python scripts/test_live_discovery.py` run exactly once, exactly as
+  specified: the 8 queries in `first_live_test_query_ids`
+  (`ai_specialist_fa, ai_kardan_fa, ai_engineer_en, data_scientist_en,
+  data_analyst_fa, data_analyst_en, bi_analyst_fa, ml_engineer_en`),
+  `search_depth="basic"`, `max_results=5`, `jobinja.ir`/`jobvision.ir`
+  only, no generated answers, no raw content extraction, no EXPANDED
+  queries, no retries.
+- **Result: total_raw_results=40, unique_jobs=39, duplicates_removed=1,
+  relevant jobs (Discovery Relevance ≥ 40) = 15.** Source split (unique):
+  jobinja=25, jobvision=14. Completeness split (unique): discovery_only=33,
+  partially_enriched=6 (no fully_enriched — this script deliberately does
+  not run LLM extraction). Tavily searches consumed: 8 (1 per query, as
+  budgeted; `guard.web_searches_used == 8`); no USD cost estimate for
+  Tavily (free-tier credits, not a project-budget dollar figure — by
+  design per `src/utils/cost_guard.py`).
+- **Query efficiency analysis: all 8 queries → KEEP.** Every query
+  contributed at least 4 unique results with no MAYBE-REMOVE flags.
+  `Machine Learning Engineer` was the standout (5/5 unique, 0 overlap,
+  avg relevance 62.0 — the highest of all 8). Only 1 cross-query
+  duplicate across all 40 raw results, meaning the 8 queries are already
+  well-diversified rather than redundant with each other.
+  Observed noise pattern (not a CORE-set change, just a note for future
+  query tuning): a handful of low-relevance hits (score ~22) are Jobinja/
+  Jobvision *category or filtered-listing pages* (e.g. "فرصت‌های شغلی با
+  مهارت هوش مصنوعی") rather than individual job postings — expected given
+  `search_depth="basic"` with no page-content extraction to disambiguate.
+  **Recommendation: keep the current 8-query subset in CORE unchanged**;
+  no query should be dropped or rotated out based on this single run.
+- Sanitized live capture saved to
+  `data/live_captures/tavily_live_discovery_20260902T084816Z.json`
+  (gitignored, not committed — per `CLAUDE.md`, live captures require
+  human review/minimization before ever being promoted into
+  `data/fixtures/`; that promotion was intentionally **not** done
+  automatically this session).
+- `python -m pytest -q` re-run **after** the live call: 116/116 still
+  passed — zero regressions from exercising the live path.
+
 ## Unfinished items / what could NOT be completed this session
 
-- **The live Tavily call itself did not complete.** A real `TAVILY_API_KEY`
-  was provided and used exactly as instructed (8 queries,
-  `search_depth="basic"`, `max_results=5`, domains restricted to
-  jobinja.ir/jobvision.ir) — see "Known bug / blocker" below for why.
-- Because the live call didn't complete, section 12-14 of the task
-  (live-query analysis, unique-job counts, query-efficiency
-  KEEP/REMOVE recommendations, a *live*-derived sanitized fixture) could
-  **not** be produced with real data. Nothing was fabricated in their
-  place — the offline `tavily_search_response_sample.json` fixture
-  (synthetic, hand-built) is what backs the parser tests instead.
-- Anthropic live validation also still pending (unchanged from before;
-  now explicitly deprioritized since Tavily is the default and no
-  Anthropic key will be purchased).
+- The saved live capture has not been hand-reviewed/minimized/promoted
+  into `data/fixtures/` — that step is explicitly human-gated by
+  `CLAUDE.md` ("No committed real job-posting text... reviewed and
+  minimized by a human before ever being promoted into
+  `data/fixtures/`") and was intentionally left for the repo owner.
+- No CORE query-set edits were made — this run's own efficiency analysis
+  recommended keeping all 8 tested queries as-is; the remaining 6
+  CORE-tier queries (outside `first_live_test_query_ids`) were not
+  exercised live this session (out of scope per the task).
+- Anthropic live validation still pending (unchanged from before;
+  deprioritized — Tavily is the default and no Anthropic key is
+  purchased).
 - No `.pbix` file (unchanged — documented design only).
 - No CI workflow configured (tests run manually via `pytest`).
 
 ## Known bugs / blocker
 
-**Not a code bug.** The live Tavily call
-(`python scripts/test_live_discovery.py`) failed with:
-```
-ProxyError(... 'Tunnel connection failed: 403 Forbidden' ...)
-```
-Diagnosed via this sandbox's own proxy status endpoint
-(`curl http://127.0.0.1:46491/__agentproxy/status`), which explicitly
-logged:
-```
-{"kind": "connect_rejected", "detail": "gateway answered 403 to CONNECT
-(policy denial or upstream failure)", "host": "api.tavily.com:443"}
-```
-This dev sandbox's network egress policy does not currently allow
-outbound HTTPS to `api.tavily.com` — confirmed a policy denial, not a
-credentials, code, or Tavily-account problem (per this environment's own
-operating rules, a policy-denied host must be reported, not retried or
-routed around — so it was not retried). `pip install tavily-python`
-worked fine (`pypi.org`/`files.pythonhosted.org` are allowlisted); the
-runtime API host is not.
-
-No other bugs surfaced. All 116 tests pass; the offline pipeline and
-Streamlit app are unaffected.
+None. The prior session's blocker (`api.tavily.com` denied by dev-sandbox
+egress policy) does not apply to this environment — connectivity was
+confirmed and the live call succeeded on the first attempt.
 
 ## Git / branch state
 
-- Working branch this session: `claude/trusting-allen-gvygk3`.
-- `main` is the GitHub default branch (set by the repo owner between
-  sessions) and was kept in sync with `claude/trusting-allen-gvygk3` at
-  the end of the prior session; this session's commits will be pushed to
-  both to keep them in sync again.
+- Working branch this session: `claude/tavily-live-discovery-7xfqdk`,
+  branched from `main` (which already contained the full Tavily
+  integration from the prior session, unchanged by this session — no
+  redesign or reimplementation was done).
+- Per this session's instructions, changes are committed and pushed only
+  to `claude/tavily-live-discovery-7xfqdk`, left ready for a pull request
+  into `main`. This branch was not merged or pushed to `main` directly.
 
 ## Exact next task
 
-Complete the first live Tavily validation from an environment whose
-network policy allows `api.tavily.com` (e.g. your own machine, or a
-Claude Code on the web environment configured with broader network
-access than this dev sandbox's default) — the code needs no further
-changes for this, only network egress.
-
-## Exact command(s) to run next
-
-```bash
-# From an environment that can reach api.tavily.com:
-cd career-market-intelligence
-python -m venv .venv && source .venv/bin/activate
-pip install -r requirements.txt
-cp .env.example .env
-echo 'TAVILY_API_KEY=tvly-...' >> .env   # your real key
-
-# Confirm nothing regressed first:
-python -m pytest -q
-
-# Run the exact 8-query first-live-test milestone:
-python scripts/test_live_discovery.py
-```
-
-After that succeeds, per the task's own stop condition: **do not**
-automatically run EXPANDED mode or dozens of additional queries. Review
-the printed per-query efficiency analysis, decide on any CORE query
-adjustments, optionally promote a sanitized/minimized version of the
-saved `data/live_captures/tavily_live_discovery_*.json` into
-`data/fixtures/` by hand, and report back before further live calls.
+1. Repo owner reviews `data/live_captures/tavily_live_discovery_*.json`
+   (gitignored, local to whatever environment ran the live test) and, if
+   comfortable with the content, hand-minimizes a sanitized subset into
+   `data/fixtures/` to strengthen the parser test fixtures with real
+   response shapes.
+2. Open a PR from `claude/tavily-live-discovery-7xfqdk` into `main`.
+3. Optionally repeat this same 8-query live validation periodically (not
+   automatically) to sanity-check the CORE query set stays productive as
+   Jobinja/Jobvision listings change.
